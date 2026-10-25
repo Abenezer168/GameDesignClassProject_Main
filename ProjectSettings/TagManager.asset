@@ -3,7 +3,12 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 3
-  tags: []
+  tags:
+  - Coin
+  - DataShard
+  - Obstacle
+  - Enemy
+  - Bullet
   layers:
   - Default
   - TransparentFX

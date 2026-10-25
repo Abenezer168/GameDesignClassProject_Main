@@ -12,11 +12,10 @@ GameObject:
   - component: {fileID: 305298150572181780}
   - component: {fileID: 2760323550596943083}
   - component: {fileID: 1962501176060671729}
-  - component: {fileID: 3305986385731368665}
   - component: {fileID: 7146727619085066765}
   m_Layer: 0
   m_Name: Bolt
-  m_TagString: Untagged
+  m_TagString: Bullet
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -168,20 +167,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!114 &3305986385731368665
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4899003002389890378}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a95bfb734b6094e13a78ea8a8bc0cd9f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Projectile
-  speed: 7.5
-  lifeTime: 4
 --- !u!114 &7146727619085066765
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1,83 +1,64 @@
+// UnityEngine gives us PlayerPrefs, Unity's simple built-in save system.
 using UnityEngine;
 
-// Saves and loads the player's progress using PlayerPrefs (Unity's simple built-in save system).
-// It is a static class, so any script can call it directly, for example SaveManager.GetTotalCoins().
+// SaveManager saves and loads the player's progress so it is still there after closing the game.
+// It uses PlayerPrefs, which stores small values (numbers and text) under a name, called a "key".
+// "static" means there is only one SaveManager for the whole game and it does not need a GameObject:
+// any script can just write SaveManager.GetTotalCoins() to use it.
 public static class SaveManager
 {
     // ---------------- Coins ----------------
 
-    // Total coins the player owns (shown and spent in the Shop)
-    public static int GetTotalCoins()
-    {
-        return PlayerPrefs.GetInt("TotalCoins", 0);
-    }
+    // Gives back (returns) the total number of saved coins. "int" means a whole number.
+    // PlayerPrefs.GetInt("TotalCoins", 0) reads the number saved under the key "TotalCoins";
+    // if nothing has been saved yet, it gives back 0.
+    public static int GetTotalCoins() { return PlayerPrefs.GetInt("TotalCoins", 0); }
 
-    // Adds the coins from one run to the saved total
-    public static void AddCoins(int amount)
-    {
-        PlayerPrefs.SetInt("TotalCoins", GetTotalCoins() + amount);
-        PlayerPrefs.Save();
-    }
+    // Adds the coins from one run to the saved total. "amount" is the number passed in by the caller.
+    // It reads the current total, adds the amount, and saves the result under "TotalCoins".
+    public static void AddCoins(int amount) { PlayerPrefs.SetInt("TotalCoins", GetTotalCoins() + amount); }
 
-    // Takes coins away if the player has enough. Returns true if it worked.
+    // Takes coins away, for example when buying in the Shop. "bool" means it gives back true or false:
+    // true if the coins were spent, false if there were not enough.
     public static bool SpendCoins(int amount)
     {
-        if (GetTotalCoins() < amount)
-        {
-            return false;
-        }
+        // If the saved total is smaller than the price, stop here and give back false (nothing is spent).
+        if (GetTotalCoins() < amount) return false;
+
+        // Otherwise save the new, smaller total.
         PlayerPrefs.SetInt("TotalCoins", GetTotalCoins() - amount);
-        PlayerPrefs.Save();
+
+        // Tell the caller that it worked.
         return true;
     }
 
     // ---------------- Data Shard ----------------
 
-    public static bool HasDataShard(string levelName)
-    {
-        return PlayerPrefs.GetInt("DataShard_" + levelName, 0) == 1;
-    }
+    // Is the Data Shard of this level saved? "level" is the level's name, for example "Level1",
+    // so the key becomes "DataShard_Level1". A saved shard is stored as 1, so "== 1" gives back true or false.
+    public static bool HasDataShard(string level) { return PlayerPrefs.GetInt("DataShard_" + level, 0) == 1; }
 
-    public static void SaveDataShard(string levelName)
-    {
-        PlayerPrefs.SetInt("DataShard_" + levelName, 1);
-        PlayerPrefs.Save();
-    }
+    // Saves that the Data Shard of this level was collected, by storing 1 under its key.
+    public static void SaveDataShard(string level) { PlayerPrefs.SetInt("DataShard_" + level, 1); }
 
-    // ---------------- Shop: extra hearts ----------------
+    // ---------------- Extra health bar (Shop) ----------------
 
-    public static int GetExtraHearts()
-    {
-        return PlayerPrefs.GetInt("ExtraHearts", 0);
-    }
+    // How many extra health bars are waiting to be used (0 or 1). Read by the player at the start of a level.
+    public static int GetExtraHealthBars() { return PlayerPrefs.GetInt("ExtraHealthBars", 0); }
 
-    public static void AddExtraHeart()
-    {
-        PlayerPrefs.SetInt("ExtraHearts", GetExtraHearts() + 1);
-        PlayerPrefs.Save();
-    }
+    // Buys one extra health bar: the saved number goes up by 1. Called by the Shop.
+    public static void AddExtraHealthBar() { PlayerPrefs.SetInt("ExtraHealthBars", GetExtraHealthBars() + 1); }
 
-    // ---------------- Options: volume (0 = silent, 1 = full) ----------------
+    // Uses up the extra health bar: the saved number goes back to 0.
+    // Called by the GameManager when a run ends, so a bought bar only lasts one run.
+    public static void RemoveExtraHealthBar() { PlayerPrefs.SetInt("ExtraHealthBars", 0); }
 
-    public static float GetMusicVolume()
-    {
-        return PlayerPrefs.GetFloat("MusicVolume", 0.6f);
-    }
+    // ---------------- Volume (Options) ----------------
 
-    public static void SetMusicVolume(float volume)
-    {
-        PlayerPrefs.SetFloat("MusicVolume", volume);
-        PlayerPrefs.Save();
-    }
+    // The music volume from 0 (silent) to 1 (full). If nothing is saved yet, 0.6 is used.
+    // GetFloat reads a number with decimals.
+    public static float GetMusicVolume() { return PlayerPrefs.GetFloat("MusicVolume", 0.6f); }
 
-    public static float GetSoundVolume()
-    {
-        return PlayerPrefs.GetFloat("SoundVolume", 0.8f);
-    }
-
-    public static void SetSoundVolume(float volume)
-    {
-        PlayerPrefs.SetFloat("SoundVolume", volume);
-        PlayerPrefs.Save();
-    }
+    // Saves the music volume chosen with the slider in Options.
+    public static void SetMusicVolume(float volume) { PlayerPrefs.SetFloat("MusicVolume", volume); }
 }

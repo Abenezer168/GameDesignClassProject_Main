@@ -1,85 +1,42 @@
 # The Data Heist: How the Code Works
 
-This guide explains every script in `Assets/DataHeist/Scripts/` in plain language.
+This guide explains the 9 scripts in `Assets/DataHeist/Scripts/` in plain language.
 
 ## The big picture
 
 * The **player** has a `Rigidbody2D`, so Unity's physics engine handles gravity and landing on the rooftops.
-* Coins, obstacles, enemies, bullets and the Data Shard have **trigger colliders**. When the player touches one, Unity calls `OnTriggerEnter2D()` on that object, and the object decides what happens (add a coin, take damage, and so on).
-* The **GameManager** keeps track of the run (coins, Data Shard, game over), and the **UIManager** shows it on screen.
-* **SaveManager** stores progress between runs with `PlayerPrefs`.
+* Coins, the Data Shard, trash cans, barriers, enemies and bullets have **trigger colliders** and a **tag** (`Coin`, `DataShard`, `Obstacle`, `Enemy`, `Bullet`). When the player touches one, Unity calls `OnTriggerEnter2D()` in `PlayerController`, which checks the tag and decides what happens.
+* The **GameManager** runs the level (coins, Data Shard, camera, screen, game over), and **SaveManager** stores progress between runs with `PlayerPrefs`.
 
-## Player scripts
+## PlayerController.cs (everything the player does)
+* **Running:** `FixedUpdate()` sets the sideways speed to `moveSpeed` at every physics step, so the player always runs to the right.
+* **Jumping:** Space or Up Arrow calls `Jump()`. On the ground (or less than 0.1 s after running off an edge) it jumps with `jumpForce`. In the air it double jumps with `doubleJumpForce`, but only if `canDoubleJump` is true, which happens once `coinsForDoubleJump` (30) coins are collected in the run. The double jump comes back on landing.
+* **Sliding:** S or Down Arrow makes the hit box shorter for `slideTime`, so the player fits under barriers and bullets. `CanStandUp()` checks there is room before standing up again.
+* **Attacking:** J or left-click starts an attack for `attackTime`. While it lasts, `HitEnemies()` destroys anything tagged `Enemy` in a box in front of the player.
+* **Touching things:** `OnTriggerEnter2D()`: a `Coin` or the `DataShard` is collected, a `Bullet` is removed and hurts, an `Enemy` or `Obstacle` hurts.
+* **Health:** one health bar holds `maxHealth` (3). `healthBars` is 2 if the extra bar was bought in the Shop. `TakeDamage()` removes 1 health and starts `safeTime` (1.25 s) during which the player can't be hurt again. At 0 health, or after falling between the roofs, the run ends.
+* **Animation:** `Animate()` shows the run, jump, fall, slide or attack pictures, 12 per second.
 
-### PlayerController.cs
-Runs, jumps, double jumps and slides.
-* `FixedUpdate()` sets the horizontal speed to `moveSpeed` every physics step, so the player always runs to the right.
-* `Update()` checks the ground with `Physics2D.OverlapBox` at the `groundCheck` point, then reads the keyboard:
-  * **Space on the ground** (or within `coyoteTime`, 0.1 s after running off an edge) calls `Jump(jumpForce)`.
-  * **Space in the air** jumps again only if `canDoubleJump` is true and the double jump hasn't been used since landing.
-  * **Letting go of Space early** halves the upward speed, so a tap gives a small hop.
-  * **S / Down Arrow on the ground** starts a slide. The collider is made shorter so the player fits under barriers and bullets. When `slideTime` runs out, `CanStandUp()` checks the space above, and the player only stands up if it's empty.
-* **Double jump unlock:** `canDoubleJump` becomes true once `GameManager.instance.coinCount` reaches `coinsForDoubleJump` (30). It stays true for the rest of the run, and a new run starts with it false again.
-* `UpdateAnimation()` picks the run, jump, fall, slide or attack frames and flips through them.
+## EnemyController.cs (drones and guards)
+* `enemyType` picks the kind: a **ScoutDrone** flies left and right and bobs, a **Guard** stands still.
+* While the player is 6 to 15 units in front, the enemy fires a bullet every `shootInterval` seconds: it creates `bulletPrefab` at `firePoint` (chest height), sends it flying to the left and removes it after 4 seconds.
 
-### PlayerAttack.cs
-Press **J** or **left-click** to attack.
-* An attack lasts `attackDuration` (0.25 s), and you have to wait `attackCooldown` (0.35 s) before the next one.
-* While attacking, `HitEnemies()` uses `Physics2D.OverlapBoxAll` to find everything in a box in front of the player. Any object with an `EnemyController` is destroyed.
+## GameManager.cs (runs the level)
+* `coinCount`, `hasDataShard` and `isGameOver` describe the current run. `AddCoin()` and `CollectDataShard()` are called by the player.
+* Every frame it writes `Coins: 25     Data Shard: 0/1`, sizes the two health bars (the second one only shows if it was bought, and empties first), and in `LateUpdate()` moves the camera a little ahead of the player.
+* **Escape** pauses and resumes. At the `finishLine` the level is complete if the Data Shard was collected, otherwise it's game over.
+* `GameOver()` and `LevelComplete()` save the run's coins once, use up the bought health bar, and show their screen. `RetryLevel()`, `LoadNextLevel()` and `LoadMainMenu()` are called by the buttons.
+* `PlaySound()` plays a sound effect.
 
-### PlayerHealth.cs
-* Starts with `maxHealth` (3) plus any extra hearts bought in the Shop.
-* `TakeDamage()` removes health, starts a `damageCooldown` of 1.25 s and makes the player blink. During the cooldown, more damage is ignored, so one collision only costs one health point.
-* Falling below `fallLimit` or reaching 0 health calls `GameManager.instance.GameOver()`.
+## SaveManager.cs (saving)
+A `static` class with small functions around `PlayerPrefs`: `GetTotalCoins / AddCoins / SpendCoins`, `HasDataShard / SaveDataShard`, `GetExtraHealthBars / AddExtraHealthBar / RemoveExtraHealthBar`, and the music volume.
 
-## Things in the level
-
-### Coin.cs
-On `OnTriggerEnter2D` with the player: `GameManager.instance.AddCoin()`, then the coin destroys itself. The `collected` bool makes sure a coin can never count twice.
-
-### Obstacle.cs
-Used by trash cans and barriers. Touching one calls `PlayerHealth.TakeDamage(1)`. Trash cans are short (jump over them), and a barrier's collider starts above the ground (slide under it).
-
-### EnemyController.cs
-One script for both enemy types, chosen with the `enemyType` setting:
-* **ScoutDrone:** moves left and right around its start position with `Mathf.Sin`, and bobs up and down.
-* **Gunner:** stays in place. While the player is between `minShootDistance` (6) and `shootRange` (15) in front of it, it fires a bullet every `shootInterval` (1.45 s) from its `firePoint`.
-* Touching either one hurts the player. `Die()` (called by `PlayerAttack`) destroys it.
-
-### Projectile.cs
-The gunner's bullet. It moves left at `speed` each frame, hurts the player on touch and removes itself after `lifeTime` seconds. Bullets fly at chest height, so you can jump over them or slide under them.
-
-### DataShard.cs
-On touch: `GameManager.instance.CollectDataShard()`. Its collider is tall, so you collect it even while jumping.
-
-## Game flow
-
-### GameManager.cs
-* `coinCount`, `hasDataShard` and `isGameOver` describe the current run.
-* **Escape** pauses (`Time.timeScale = 0`) and resumes.
-* When the player passes the `finishLine`, the level is complete if the Data Shard was collected, otherwise it's game over.
-* `GameOver()` and `LevelComplete()` save this run's coins **once** with `SaveManager.AddCoins()`. `LevelComplete()` also saves the Data Shard.
-* `RetryLevel()`, `LoadNextLevel()` and `LoadMainMenu()` are called by the buttons on the end screens.
-* `PlaySound()` plays a sound effect at the volume chosen in Options.
-
-### UIManager.cs
-* Every frame it writes the one line at the top of the screen: `Coins: 25     Health: 3     Data Shard: 0/1`.
-* `ShowPause()`, `ShowGameOver()` and `ShowLevelComplete()` turn the panels on and fill in their text.
-
-### SaveManager.cs
-A `static` class (no GameObject needed) with small functions around `PlayerPrefs`:
-`GetTotalCoins / AddCoins / SpendCoins`, `HasDataShard / SaveDataShard`, `GetExtraHearts / AddExtraHeart`, and the music and sound volumes.
-
-### CameraFollow.cs
-Follows the player sideways with a `lookAhead` so you can see what's coming, and smoothly follows up and down. The sky and city pictures are children of the camera, so the background stays still.
-
-## Menus
-
-* **ButtonManagerScript.cs** (in `Assets/Scripts/`, written by our team): `LoadGameScene("SceneName")` loads a scene and `QuitGame()` exits. Every menu button uses it.
-* **ShopMenu.cs:** shows the saved coins and sells an extra heart for 100 coins (maximum 2).
-* **OptionsMenu.cs:** two sliders that save the music and sound volume. The music changes right away.
-* **MusicPlayer.cs:** sets each scene's music to the saved volume.
-* **SimpleAnimation.cs:** flips through a list of sprites. Used by coins, drones, gunners, bullets and the Data Shard.
+## Menus and sound
+* **ButtonManagerScript.cs** (written by our team): `LoadGameScene("SceneName")` loads a scene and `QuitGame()` exits. Every menu button uses it.
+* **ShopMenu.cs:** sells one extra health bar for 100 coins. It lasts for one run.
+* **OptionsMenu.cs:** one slider that saves the music volume.
+* **SceneAudio.cs:** one in every scene. Sets the music to the saved volume and adds a click sound to every button.
+* **SimpleAnimation.cs:** flips through pictures for coins, drones, guards, bullets and the Data Shard.
 
 ## Numbers you can change in the Inspector
 
@@ -89,8 +46,12 @@ Follows the player sideways with a `lookAhead` so you can see what's coming, and
 | Player | `jumpForce` | 15.5 | Height of a normal jump |
 | Player | `doubleJumpForce` | 14 | Height of the double jump |
 | Player | `coinsForDoubleJump` | 30 | Coins needed to unlock the double jump |
-| Player | `maxHealth` | 3 | Starting health |
-| Player | `damageCooldown` | 1.25 | Seconds of safety after a hit |
+| Player | `maxHealth` | 3 | Health in one health bar |
+| Player | `safeTime` | 1.25 | Seconds of safety after a hit |
 | Player | `attackRange` | 1.8 | How far the attack reaches |
-| Gunner | `shootInterval` | 1.45 | Seconds between shots |
-| ShopMenu | `extraHeartPrice` | 100 | Price of an extra heart |
+| Scout drone / Guard | `shootInterval` | 2.5 / 2 | Seconds between shots |
+| ShopMenu | `healthBarPrice` | 100 | Price of the extra health bar |
+
+## Sound
+
+All sounds are free CC0 files downloaded from **Kenney.nl** (sound effects) and **OpenGameArt.org** (music). They live in `Art/Audio/SFX` and `Art/Audio/Music`; `Art/Audio/CREDITS.txt` lists which file came from where.
