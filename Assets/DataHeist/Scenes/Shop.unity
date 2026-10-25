@@ -404,7 +404,7 @@ GameObject:
   - component: {fileID: 271258494}
   - component: {fileID: 271258495}
   m_Layer: 0
-  m_Name: HeartsText
+  m_Name: HealthBarsText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -560,7 +560,6 @@ GameObject:
   m_Component:
   - component: {fileID: 473317300}
   - component: {fileID: 473317299}
-  - component: {fileID: 473317298}
   m_Layer: 0
   m_Name: Music
   m_TagString: Untagged
@@ -568,18 +567,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &473317298
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 473317297}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7af64b746f465483b88d0190da2fe675, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MusicPlayer
 --- !u!82 &473317299
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1032,7 +1019,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: 'Price: 100 coins'
+  m_Text: 'Price: 100 coins (it lasts for one run)'
 --- !u!222 &772639952
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1169,12 +1156,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShopMenu
   coinsText: {fileID: 629974053}
-  heartsText: {fileID: 271258495}
+  healthBarsText: {fileID: 271258495}
   messageText: {fileID: 188019096}
-  extraHeartPrice: 100
-  maxExtraHearts: 2
+  healthBarPrice: 100
   soundEffects: {fileID: 990857425}
-  buySound: {fileID: 8300000, guid: b7db8ce3264d14b408dfff5f041f4ede, type: 3}
+  buySound: {fileID: 8300000, guid: 6b51195eb351b4794b0a0c18b6c06e40, type: 3}
 --- !u!4 &990857427
 Transform:
   m_ObjectHideFlags: 0
@@ -1658,7 +1644,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 990857426}
         m_TargetAssemblyTypeName: ShopMenu, Assembly-CSharp
-        m_MethodName: BuyExtraHeart
+        m_MethodName: BuyHealthBar
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1791,7 +1777,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: 'Extra Heart: +1 health at the start of each run'
+  m_Text: 'Extra Health Bar: a second health bar for your next run'
 --- !u!222 &1727384198
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1892,6 +1878,52 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1989314823
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1989314825}
+  - component: {fileID: 1989314824}
+  m_Layer: 0
+  m_Name: SceneAudio
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1989314824
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1989314823}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fea9a22fec78f42fba569ee9e99a791b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSounds
+  music: {fileID: 473317299}
+  clickSound: {fileID: 8300000, guid: 5d80a4372558849ba8332d319c701beb, type: 3}
+--- !u!4 &1989314825
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1989314823}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1902,3 +1934,4 @@ SceneRoots:
   - {fileID: 162791940}
   - {fileID: 524917650}
   - {fileID: 990857427}
+  - {fileID: 1989314825}
