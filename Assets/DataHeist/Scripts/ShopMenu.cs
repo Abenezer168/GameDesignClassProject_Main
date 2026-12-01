@@ -12,6 +12,7 @@ public class ShopMenu : MonoBehaviour
 
     // The price of the extra health bar in coins. "int" is a whole number. Can be changed in the Inspector.
     public int healthBarPrice = 100;
+    public int shieldPrice = 50; //annex code
 
     // The AudioSource that plays the "bought" sound.
     public AudioSource soundEffects;
@@ -64,4 +65,18 @@ public class ShopMenu : MonoBehaviour
         // Every run has 1 health bar, plus 1 if an extra bar was bought, for example "Health bars: 2 / 2".
         healthBarsText.text = "Health bars: " + (1 + SaveManager.GetExtraHealthBars()) + " / 2";
     }
+    //annex code
+    public void BuyShield()
+{
+    if (SaveManager.HasShield() == false)
+    {
+        if (SaveManager.GetTotalCoins() >= 50)
+        {
+            SaveManager.BuyShield();
+        }
+    }
+
+    UpdateText();
+}
+
 }
