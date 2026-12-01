@@ -61,4 +61,28 @@ public static class SaveManager
 
     // Saves the music volume chosen with the slider in Options.
     public static void SetMusicVolume(float volume) { PlayerPrefs.SetFloat("MusicVolume", volume); }
+   //Annex code
+    public static bool HasShield()
+{
+    return PlayerPrefs.GetInt("Shield", 0) == 1;
+}
+
+public static void BuyShield()
+{
+    int coins = GetTotalCoins();
+
+    if (coins >= 50)
+    {
+        SpendCoins(50);
+        PlayerPrefs.SetInt("Shield", 1);
+        PlayerPrefs.Save();
+    }
+}
+
+public static void RemoveShield()
+{
+    PlayerPrefs.SetInt("Shield", 0);
+    PlayerPrefs.Save();
+}
+
 }

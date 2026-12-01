@@ -172,6 +172,7 @@ public class GameManager : MonoBehaviour
         // The bought health bar only lasts one run, so use it up.
         SaveManager.RemoveExtraHealthBar();
         // Save that this level's Data Shard was collected. The level's name is the scene's name ("Level1").
+        SaveManager.RemoveShield();
         SaveManager.SaveDataShard(SceneManager.GetActiveScene().name);
         // Play the level complete sound.
         PlaySound(levelCompleteSound);

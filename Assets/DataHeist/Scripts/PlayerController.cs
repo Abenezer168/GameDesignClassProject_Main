@@ -9,6 +9,8 @@ using UnityEngine.InputSystem;
 // OnTriggerEnter2D() on it automatically.
 public class PlayerController : MonoBehaviour
 {
+    public bool shieldActive = false; //Annex code
+    public GameObject lowHealthText;
     // [Header("...")] only adds a bold title above the next fields in the Inspector, to keep them organised.
     // "public" fields appear in the Inspector, where their numbers can be changed without touching the code.
     [Header("Running and jumping")]
@@ -91,6 +93,14 @@ public class PlayerController : MonoBehaviour
     // Update() is called by Unity once every frame (about 60 times a second).
     void Update()
     {
+        if (playerHealth == 1)//annex code
+        {
+         lowHealthText.SetActive(true);
+        }
+         else
+        {
+         lowHealthText.SetActive(false);
+        }
         // If the run is over, switch off the player's physics (so it freezes) and stop here.
         // "return" leaves the function straight away.
         if (GameManager.instance.isGameOver) { rb.simulated = false; return; }
@@ -261,6 +271,10 @@ public class PlayerController : MonoBehaviour
     // Removes 1 health, unless the player is still safe after the last hit.
     void TakeDamage()
     {
+        if (shieldActive)
+        {
+            return;
+        }
         // Still in the safe time after a hit, or the run is already over: do nothing.
         if (hurtTimer > 0f || GameManager.instance.isGameOver) return;
         // Lose 1 health.
