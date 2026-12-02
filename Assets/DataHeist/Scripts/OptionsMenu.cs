@@ -1,34 +1,30 @@
-// UnityEngine gives us Unity's basic types (MonoBehaviour, AudioSource).
 using UnityEngine;
-// UnityEngine.UI gives us the user-interface types, here the Slider.
 using UnityEngine.UI;
 
-// OptionsMenu runs the Options page: one slider for the music volume.
-// It sits on the "OptionsMenu" object in the Options scene. ": MonoBehaviour" makes it a Unity component.
+// The Options page: one slider for the music volume and one for the sound effects.
 public class OptionsMenu : MonoBehaviour
 {
-    // The music slider on the page. It is dragged into this slot in the Inspector.
-    public Slider musicSlider;
+    public Slider musicSlider, soundSlider;
+    public AudioSource music;             // the menu music, so the change is heard right away
 
-    // The AudioSource that plays the menu music, so a volume change can be heard right away.
-    public AudioSource music;
-
-    // Start() is called by Unity once, when the Options page opens.
     void Start()
     {
-        // Move the music slider to the saved music volume.
-        // "SetValueWithoutNotify" moves the slider without running SetMusicVolume below.
+        // Show the saved volumes (without calling the Set functions below).
         musicSlider.SetValueWithoutNotify(SaveManager.GetMusicVolume());
+        soundSlider.SetValueWithoutNotify(SaveManager.GetSoundVolume());
     }
 
-    // Called by the music slider every time it is moved (this is set in the slider's "On Value Changed"
-    // list in the Inspector). "volume" is the slider's new value, from 0 to 1.
+    // Called by the music slider when it moves. "volume" is from 0 to 1.
     public void SetMusicVolume(float volume)
     {
-        // Save the new music volume so it is used in every scene and next time the game starts.
         SaveManager.SetMusicVolume(volume);
-
-        // Change the volume of the music that is playing right now, so the player hears the change.
         music.volume = volume;
+    }
+
+    // Called by the sound slider when it moves. The new volume is used by the button clicks
+    // and in the next scene that loads.
+    public void SetSoundVolume(float volume)
+    {
+        SaveManager.SetSoundVolume(volume);
     }
 }

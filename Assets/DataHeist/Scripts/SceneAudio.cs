@@ -1,54 +1,95 @@
-// UnityEngine gives us Unity's basic types (MonoBehaviour, AudioSource, AudioClip, GameObject).
 using UnityEngine;
-// UnityEngine.UI gives us the user-interface types, here Button.
 using UnityEngine.UI;
 
-// SceneAudio takes care of sound in a scene. There is one on the "SceneAudio" object in every scene.
-// It does two jobs: it sets the music to the volume chosen in Options,
-// and it makes every button play a click sound when it is pressed.
+// Sound for the whole scene (one SceneAudio in every scene):
+//   - Music: fades in at the start, fades out when the run ends, can change to new music (the boss fight),
+//     and sounds muffled while the game is paused.
+//   - Ambience: a quiet background loop (wind and city on the roofs, a machine hum inside the tower).
+//   - A click sound on every button.
 public class SceneAudio : MonoBehaviour
 {
-    // The AudioSource on the "Music" object, which plays this scene's music.
+    // Any script can reach it with SceneAudio.instance.
+    public static SceneAudio instance;
+
     public AudioSource music;
-
-    // The click sound (an audio file), dragged in in the Inspector.
+    public AudioSource ambience;          // optional: empty in the menus
     public AudioClip clickSound;
+    public float fadeTime = 1.5f;         // seconds a music fade takes
 
-    // The AudioSource that plays the clicks. It is created on the first click (see PlayClick).
-    // "static" means it is shared and remembered even after a new scene loads.
+    // Plays the clicks. "static" = shared and kept when a new scene loads.
     static AudioSource clickPlayer;
 
-    // Start() is called by Unity once, when the scene starts.
+    bool fadingOut;                       // true when the music should go silent
+    AudioClip nextMusic;                  // music to start after the old music has faded out
+    AudioLowPassFilter muffle;            // cuts the high sounds, for the "muffled" pause effect
+
+    void Awake()
+    {
+        instance = this;
+    }
+
     void Start()
     {
-        // Set the music's volume to the value saved in Options.
-        music.volume = SaveManager.GetMusicVolume();
+        music.volume = 0f;                // start silent, then fade in (see Update)
+        muffle = music.gameObject.AddComponent<AudioLowPassFilter>();
+        muffle.cutoffFrequency = 22000f;  // 22000 = not muffled
 
-        // FindObjectsByType<Button> finds every Button in the scene. "FindObjectsInactive.Include" also
-        // finds the hidden ones, such as the buttons on the Pause and Game Over screens.
-        // "foreach" repeats the code inside { } once for each button found.
+        if (ambience != null) ambience.volume = 0.5f * SaveManager.GetSoundVolume();
+
+        // Find every button in the scene (also hidden ones, like on the Pause screen) and add the click.
         foreach (Button button in FindObjectsByType<Button>(FindObjectsInactive.Include, FindObjectsSortMode.None))
-        {
-            // Add PlayClick to the list of functions the button runs when it is clicked.
             button.onClick.AddListener(PlayClick);
+    }
+
+    void Update()
+    {
+        // The volume the music should have right now.
+        float target = SaveManager.GetMusicVolume();
+        if (fadingOut || nextMusic != null) target = 0f;
+
+        // Move the volume a little towards the target every frame, so a full fade takes fadeTime seconds.
+        // "unscaled" time keeps working while the game is paused.
+        float step = SaveManager.GetMusicVolume() / fadeTime * Time.unscaledDeltaTime;
+        music.volume = Mathf.MoveTowards(music.volume, target, step);
+
+        // Changing music: once the old music is silent, start the new one (it then fades in).
+        if (nextMusic != null && music.volume == 0f)
+        {
+            music.clip = nextMusic;
+            music.Play();
+            nextMusic = null;
         }
     }
 
-    // Runs every time any button is clicked.
+    // ---------- Called by other scripts ----------
+
+    public void FadeOutMusic() { fadingOut = true; }
+
+    public void ChangeMusic(AudioClip clip) { nextMusic = clip; }
+
+    public void ChangeAmbience(AudioClip clip)
+    {
+        if (ambience == null) return;
+        ambience.clip = clip;
+        ambience.Play();
+    }
+
+    // Muffled music while paused: only the low sounds get through.
+    public void Muffle(bool on)
+    {
+        if (on) muffle.cutoffFrequency = 700f;
+        else muffle.cutoffFrequency = 22000f;
+    }
+
     void PlayClick()
     {
-        // "== null" means "doesn't exist yet". This is true only on the very first click of the game.
+        // The first time: make an object that plays the clicks. DontDestroyOnLoad keeps it when a new scene
+        // loads, so the click of a button like Play is not cut off.
         if (clickPlayer == null)
         {
-            // Create a new empty GameObject called "ClickSoundPlayer" and give it an AudioSource to play sounds.
             clickPlayer = new GameObject("ClickSoundPlayer").AddComponent<AudioSource>();
-
-            // Normally every object is deleted when a new scene loads. DontDestroyOnLoad keeps this one,
-            // so a click on a button that loads another scene (like Play) is not cut off.
             DontDestroyOnLoad(clickPlayer.gameObject);
         }
-
-        // Play the click once.
-        clickPlayer.PlayOneShot(clickSound);
+        clickPlayer.PlayOneShot(clickSound, SaveManager.GetSoundVolume());
     }
 }
