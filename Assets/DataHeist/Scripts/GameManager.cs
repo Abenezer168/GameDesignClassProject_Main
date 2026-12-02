@@ -1,228 +1,215 @@
-// UnityEngine gives us Unity's basic types (MonoBehaviour, Transform, Vector3, Mathf, Time...).
 using UnityEngine;
-// UnityEngine.InputSystem lets us read the keyboard (here the Escape key).
 using UnityEngine.InputSystem;
-// UnityEngine.SceneManagement lets us load scenes (retry, next level, main menu).
 using UnityEngine.SceneManagement;
-// UnityEngine.UI gives us the Text type used for the words on screen.
 using UnityEngine.UI;
 
-// GameManager runs one level. It keeps track of the coins and the Data Shard, moves the camera,
-// updates the health bars and text on screen, and handles pause, game over and level complete.
-// It sits on the "GameManager" object in the Level1 scene.
+// Runs the level: coins, Data Shard, camera, health bars, sounds, pause, game over and level complete.
 public class GameManager : MonoBehaviour
 {
-    // "static" means this variable belongs to the GameManager type itself, not to one object.
-    // We store the level's GameManager here, so any script can reach it by writing GameManager.instance.
+    // Any script can reach the GameManager with GameManager.instance.
     public static GameManager instance;
 
-    // [Header("...")] only adds a bold title above the next fields in the Inspector, to keep them organised.
     [Header("Level")]
-    // The player's script. Used to read the player's position and health.
     public PlayerController player;
-    // An object placed at the end of the level. Reaching its x position ends the level.
-    public Transform finishLine;
-    // The camera's Transform, so we can move the camera.
+    public Transform finishLine;          // reaching this x ends the level
     public Transform gameCamera;
-    // The scene to load with the Next Level button. Empty ("") because Level 1 is the last level.
-    public string nextLevelName = "";
-
-    [Header("Sounds")]
-    // The AudioSource that plays all the sound effects.
-    public AudioSource soundEffects;
-    // The sounds for collecting a coin, collecting the Data Shard, game over and level complete.
-    public AudioClip coinSound, dataShardSound, gameOverSound, levelCompleteSound;
+    public string nextLevelName = "";     // empty = no next level
 
     [Header("Screen")]
-    // The text at the top right, for example "Coins: 25     Data Shard: 0/1".
-    public Text statusText;
-    // The red parts ("Fill") of the first and the second health bar. Their width shows the health left.
-    public RectTransform healthBarFill, healthBarFill2;
-    // The whole second health bar. Only shown if an extra health bar was bought in the Shop.
-    public GameObject healthBar2;
-    // The three pop-up screens, and the Next Level button on the Level Complete screen.
+    public Text statusText;                               // "Coins: 25     Data Shard: 0/1"
+    public RectTransform healthBarFill, healthBarFill2;   // red parts of the health bars
+    public GameObject healthBar2;                         // second bar (only if bought)
     public GameObject pausePanel, gameOverPanel, levelCompletePanel, nextLevelButton;
-    // The two texts on the Game Over screen: why the run ended, and the coins collected.
     public Text gameOverReasonText, gameOverCoinsText;
-    // The three texts on the Level Complete screen: coins this run, total saved coins, and the Data Shard.
     public Text levelCompleteCoinsText, levelCompleteTotalText, levelCompleteShardText;
+    public Text itemsText;                                // Shop items still active, under the health bars
+    public Text lowHealthText;                            // "LOW HEALTH!" when only 1 health is left
+
+    [Header("Sounds")]
+    public AudioSource soundEffects;                      // plays all the sound effects
+    public AudioClip coinSound, dataShardSound, gameOverSound, levelCompleteSound, unlockSound;
 
     [Header("This run")]
-    // Coins collected in this run. "int" is a whole number; it starts at 0.
     public int coinCount;
-    // true once the Data Shard has been collected. "bool" is true or false; it starts as false.
     public bool hasDataShard;
-    // true once the run has ended (game over or level complete). Other scripts check this to stop.
-    public bool isGameOver;
+    public bool isGameOver;               // other scripts stop when this is true
+    public bool hasKeycard;               // Level 2: opens the vault door
 
-    // Awake() is called by Unity first, even before Start(), when the level loads.
+    [Header("Escape (Level 2)")]
+    public float escapeTime = 0f;         // seconds to reach the exit after taking the Data Shard (0 = no escape)
+    public AudioClip escapeMusic;
+    public Image alarmLight;              // a red picture over the whole screen that flashes during the escape
+    float escapeTimer;
+    bool escaping;
+
+    float cameraHeight;                   // the camera stays at this height
+
+    // Awake runs before Start.
     void Awake()
     {
-        // Store this GameManager in "instance", so every other script can find it.
         instance = this;
-        // Time.timeScale is the game's speed: 1 = normal, 0 = frozen. Make sure the game is not still
-        // frozen from a pause in an earlier run.
-        Time.timeScale = 1f;
+        Time.timeScale = 1f;              // make sure the game isn't still paused
     }
 
-    // Start() is called by Unity once, when the level starts.
     void Start()
     {
-        // SetActive(false) hides an object. In the editor all three screens are visible so they can be edited;
-        // when the game starts they are hidden until they are needed.
-        // Hide the Pause screen.
         pausePanel.SetActive(false);
-        // Hide the Game Over screen.
         gameOverPanel.SetActive(false);
-        // Hide the Level Complete screen.
         levelCompletePanel.SetActive(false);
+        cameraHeight = gameCamera.position.y;
+        soundEffects.volume = SaveManager.GetSoundVolume();
     }
 
-    // Update() is called by Unity once every frame.
     void Update()
     {
-        // ---------- Screen ----------
-        // Write the coin and shard text. The + joins text and numbers. "(hasDataShard ? "1/1" : "0/1")" means:
-        // if hasDataShard is true use "1/1", otherwise use "0/1".
+        // Text and health bars
         statusText.text = "Coins: " + coinCount + "     Data Shard: " + (hasDataShard ? "1/1" : "0/1");
-        // Two whole-number variables: the player's health right now, and how much health one bar holds (3).
+        itemsText.text = "";
+        if (player.hasMagnet) itemsText.text += "MAGNET  ";
+        if (player.hasBoots) itemsText.text += "BOOTS  ";
+        if (hasKeycard) itemsText.text += "KEYCARD";
+
+        // Escape: show the seconds left and flash the red alarm light.
+        if (escaping)
+        {
+            statusText.text = "Coins: " + coinCount + "     ESCAPE: " + Mathf.CeilToInt(escapeTimer);
+            alarmLight.color = new Color(1f, 0f, 0f, 0.12f + 0.12f * Mathf.Sin(Time.time * 8f));
+        }
         int health = player.playerHealth, perBar = player.maxHealth;
-        // First bar: shows the first 3 health. Mathf.Clamp keeps the value between 0 and 3; dividing by 3 gives
-        // a number from 0 to 1, which becomes the width of the red part (1 = full, 0.5 = half, 0 = empty).
-        healthBarFill.localScale = new Vector3(Mathf.Clamp(health, 0, perBar) / (float)perBar, 1f, 1f);
-        // Second bar: shows the health above 3 (health - 3), so with 6 health it is full and it empties first.
-        healthBarFill2.localScale = new Vector3(Mathf.Clamp(health - perBar, 0, perBar) / (float)perBar, 1f, 1f);
-        // Show the second bar only if the player has 2 health bars this run. "==" asks "is it equal?".
+        healthBarFill.localScale = new Vector3(Mathf.Clamp(health, 0, perBar) / (float)perBar, 1f, 1f);   // 1 = full, 0 = empty
+        //healthBarFill2.localScale = new Vector3(Mathf.Clamp(health - perBar, 0, perBar) / (float)perBar, 1f, 1f);
         healthBar2.SetActive(player.healthBars == 2);
 
-        // If the run has ended, nothing else needs to happen: stop here.
+        // Low health warning: blinks while only 1 health is left.
+        bool lowHealth = health == 1 && !isGameOver;
+        lowHealthText.gameObject.SetActive(lowHealth);
+        if (lowHealth) lowHealthText.enabled = (int)(Time.time * 3f) % 2 == 0;
+
         if (isGameOver) return;
-        // Was Escape pressed this frame? (Keyboard.current is the keyboard; "!= null" checks that one exists.)
+
+        // Escape timer: out of time = caught.
+        if (escaping)
+        {
+            escapeTimer -= Time.deltaTime;
+            if (escapeTimer <= 0f) GameOver("Security caught you!");
+        }
+
+        // Escape = pause / resume
         if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
         {
-            // If the game is frozen (paused), resume it; otherwise pause it.
             if (Time.timeScale == 0f) ResumeGame(); else PauseGame();
         }
-        // If the player has not reached the finish line yet, stop here for this frame.
+
+        // At the finish line: win with the Data Shard, lose without it.
         if (player.transform.position.x < finishLine.position.x) return;
-        // The player reached the finish: with the Data Shard the level is complete, without it the run is over.
         if (hasDataShard) LevelComplete(); else GameOver("You missed the Data Shard!");
     }
 
-    // LateUpdate() is called by Unity every frame, after all Update() functions. It's the right moment to move
-    // the camera, because the player has already moved this frame.
+    // LateUpdate runs after the player has moved: follow the player, 4 units ahead, at a fixed height.
     void LateUpdate()
     {
-        // Where the player is now.
-        Vector3 target = player.transform.position;
-        // The height we want: 2 units above the player, but never lower than -1 (so the camera doesn't follow
-        // the player down into a gap). Mathf.Lerp moves a little of the way there each frame, which looks smooth.
-        float y = Mathf.Lerp(gameCamera.position.y, Mathf.Max(target.y + 2f, -1f), 4f * Time.deltaTime);
-        // Place the camera 4 units ahead of the player (so you can see what's coming), at that height.
-        // -10 keeps the camera in front of the 2D scene.
-        gameCamera.position = new Vector3(target.x + 4f, y, -10f);
+        gameCamera.position = new Vector3(player.transform.position.x + 4f, cameraHeight, -10f);
     }
 
-    // Called by PlayerController when the player touches a coin. "public" so other scripts can call it.
+    // ---------- Called by PlayerController ----------
+
     public void AddCoin()
     {
-        // Add 1 to the coin count ("++" means "add one").
         coinCount++;
-        // Play the coin sound.
         PlaySound(coinSound);
+        if (coinCount == player.coinsForDoubleJump && !player.hasBoots) PlaySound(unlockSound);   // double jump unlocked
     }
 
-    // Called by PlayerController when the player touches the Data Shard.
     public void CollectDataShard()
     {
-        // Remember that the shard was collected.
         hasDataShard = true;
-        // Play the shard sound.
         PlaySound(dataShardSound);
+
+        // Level 2: start the escape (timer, red alarm light, escape music).
+        if (escapeTime > 0f)
+        {
+            escaping = true;
+            escapeTimer = escapeTime;
+            SceneAudio.instance.ChangeMusic(escapeMusic);
+        }
     }
 
-    // Ends the run as a loss. "reason" is the text shown on the screen, for example "You fell!".
+    // ---------- Sounds (any script can use this) ----------
+
+    // Plays a sound effect once. "!= null" means a sound was given.
+    // The pitch changes a tiny bit every time, so repeated sounds (steps, coins, punches) never sound copy-pasted.
+    public void PlaySound(AudioClip clip)
+    {
+        if (clip == null) return;
+        soundEffects.pitch = Random.Range(0.95f, 1.05f);
+        soundEffects.PlayOneShot(clip);
+    }
+
+    // ---------- End of the run ----------
+
     public void GameOver(string reason)
     {
-        // If the run already ended, don't do it twice (this stops coins being saved twice).
-        if (isGameOver) return;
-        // Mark the run as over. The player and enemies check this and stop.
+        if (isGameOver) return;           // only once
         isGameOver = true;
-        // Add this run's coins to the saved total, so they can be spent in the Shop.
+        StopAlarm();
         SaveManager.AddCoins(coinCount);
-        // The bought health bar only lasts one run, so use it up.
-        SaveManager.RemoveExtraHealthBar();
-        // Play the game over sound.
+        SaveManager.UseUpItems();         // things bought in the Shop last one run
+        StopMusic();
         PlaySound(gameOverSound);
-        // Show why the run ended.
         gameOverReasonText.text = reason;
-        // Show how many coins were collected.
         gameOverCoinsText.text = "Coins Collected: " + coinCount;
-        // Show the Game Over screen.
         gameOverPanel.SetActive(true);
     }
 
-    // Ends the run as a win. Only called from Update(), when the player reaches the finish with the shard.
     void LevelComplete()
     {
-        // Mark the run as over.
         isGameOver = true;
-        // Add this run's coins to the saved total.
+        StopAlarm();
         SaveManager.AddCoins(coinCount);
-        // The bought health bar only lasts one run, so use it up.
-        SaveManager.RemoveExtraHealthBar();
-        // Save that this level's Data Shard was collected. The level's name is the scene's name ("Level1").
+        SaveManager.UseUpItems();
         SaveManager.SaveDataShard(SceneManager.GetActiveScene().name);
-        // Play the level complete sound.
+        StopMusic();
         PlaySound(levelCompleteSound);
-        // Show the coins collected in this run.
         levelCompleteCoinsText.text = "Coins Collected: " + coinCount;
-        // Show all saved coins (including this run's).
         levelCompleteTotalText.text = "Total Coins: " + SaveManager.GetTotalCoins();
-        // The level can only be completed with the shard, so this always says Yes.
         levelCompleteShardText.text = "Data Shard Collected: Yes";
-        // Show the Next Level button only if there is a next level ("!=" means "is not equal to").
         nextLevelButton.SetActive(nextLevelName != "");
-        // Show the Level Complete screen.
         levelCompletePanel.SetActive(true);
     }
 
-    // Plays a sound effect. The player, the enemies and the GameManager all use this.
-    public void PlaySound(AudioClip clip)
+    void StopAlarm()
     {
-        // Only if a sound was given ("!= null" means "exists"): play it once.
-        if (clip != null) soundEffects.PlayOneShot(clip);
+        escaping = false;
+        if (alarmLight != null) alarmLight.color = Color.clear;
     }
 
-    // Pauses the game (called when Escape is pressed).
+    void StopMusic()
+    {
+        SceneAudio.instance.FadeOutMusic();   // the music fades out while the jingle plays
+    }
+
+    // ---------- Buttons ----------
+
     public void PauseGame()
     {
-        // Freeze the game: movement, physics and timers stop.
-        Time.timeScale = 0f;
-        // Show the Pause screen.
+        Time.timeScale = 0f;              // 0 = frozen
         pausePanel.SetActive(true);
+        SceneAudio.instance.Muffle(true); // muffled music while paused
     }
 
-    // Resumes the game. Called by the Resume button, or when Escape is pressed again.
     public void ResumeGame()
     {
-        // Unfreeze the game.
-        Time.timeScale = 1f;
-        // Hide the Pause screen.
+        Time.timeScale = 1f;              // 1 = normal speed
         pausePanel.SetActive(false);
+        SceneAudio.instance.Muffle(false);
     }
 
-    // Called by the Retry button: loads the current scene again, which starts the level from the beginning.
     public void RetryLevel() { SceneManager.LoadScene(SceneManager.GetActiveScene().name); }
-    // Called by the Next Level button: loads the scene named in nextLevelName.
     public void LoadNextLevel() { SceneManager.LoadScene(nextLevelName); }
 
-    // Called by the Main Menu buttons (on the Pause, Game Over and Level Complete screens).
     public void LoadMainMenu()
     {
-        // Unfreeze the game first, in case it was paused (the main menu has no GameManager to do it).
-        Time.timeScale = 1f;
-        // Load the main menu scene.
+        Time.timeScale = 1f;              // unpause first
         SceneManager.LoadScene("MainMenu");
     }
 }

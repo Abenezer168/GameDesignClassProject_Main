@@ -12,18 +12,20 @@ Everything the game uses is inside `Assets/DataHeist/`:
 
 ```
 Assets/DataHeist/
-├── Scenes/      MainMenu (first scene), Level1, Shop, Options
-├── Scripts/     PlayerController, EnemyController, GameManager, SaveManager, SceneAudio,
-│                ShopMenu, OptionsMenu, SimpleAnimation, ButtonManagerScript
+├── Scenes/      MainMenu (first scene), Level1, Level2, Shop, Options
+├── Scripts/     PlayerController, Bodyguard, EnemyController, FallingObstacle, HealthCoin,
+│                SoundZone, LaserBeam, GlassFloor, Keycard, VaultDoor, GameManager, SaveManager, SceneAudio, ShopMenu, OptionsMenu,
+│                SimpleAnimation, ButtonManagerScript, PlayerShieldAbility, CoinGate, GateWarning
 ├── Art/
-│   ├── Characters/  kai (the player), guard (enemy)
+│   ├── Characters/  kai (the player), guard (enemy), bodyguard (Level 2)
 │   ├── Enemies/     scout drone, bullet
 │   ├── Pickups/     coin (byte), Data Shard
 │   ├── Obstacles/   trash can, barrier, finish pad
-│   ├── Tiles/       rooftops and building walls
+│   ├── Tiles/       rooftops, building walls, glass tower and tower hallway
+│   ├── Decor/       screens, server racks, cameras, signs and alarm lights inside the tower
 │   ├── Parallax/    sky and city background
 │   ├── Fonts/       PressStart2P pixel font
-│   └── Audio/       Music, SFX, CREDITS.txt
+│   └── Audio/       Music, SFX, Ambience, CREDITS.txt
 ├── Prefabs/     Bolt (bullet), NoFriction (player physics material)
 └── README_DataHeist.md   what every script does
 ```
@@ -36,21 +38,24 @@ Everything in a level is a normal GameObject you can see in the Hierarchy and ed
 
 - **Player:** `Rigidbody2D`, `BoxCollider2D` (with the `NoFriction` material) and `PlayerController`. Its `GroundCheck` child sits at the feet.
 - **Rooftops:** one object per roof with a `BoxCollider2D` on the **Ground** layer (layer 6).
-- **Coins**, **Obstacles** (trash cans and barriers on the **Obstacle** layer, layer 7), **Enemies** (4 scout drones and 3 guards), the **DataShard** and the **FinishLine**.
+- **Coins**, **Obstacles** (trash cans and barriers on the **Obstacle** layer, layer 7), **Enemies** (drones and guards; in Level 2 also the bodyguards), the **DataShard** and the **FinishLine**.
+- **SoundZones** (Level 2): empty objects with `SoundZone`; when the player runs past one it plays a sound, or changes the music or the ambience.
+- **Level 2 only:** **Building** (the tower's pictures: back wall, upper floors, doors, screens, servers, cameras, alarm lights). The tower's `Ceiling` and `FrontWall` are under **Rooftops** with solid colliders on the Ground layer, so Kai can't jump over the bodyguards.
 - **GameManager** (also moves the camera and updates the HUD), **HUD** (canvas with the text, health bars and screens), **Music**, **SceneAudio**, **Main Camera** (the background pictures are its children).
 
-To add a coin, duplicate an existing coin and move it. The same works for trash cans, barriers and enemies. An enemy's `FirePoint` child sets where its bullets start.
+To add a coin, duplicate an existing coin and move it. The same works for trash cans, barriers, enemies, bodyguards and sound zones. An enemy's `FirePoint` child sets where its bullets start.
 
 ## Conventions
 
 - Keep scripts short and easy to explain. Prefer `Start()`, `Update()`, `OnTriggerEnter2D()`, simple fields and `if` statements.
 - Pickups, obstacles, enemies and bullets use **trigger** colliders. Only the rooftops are solid.
-- Objects are recognised by **tag**: `Coin`, `DataShard`, `Obstacle`, `Enemy`, `Bullet`. `PlayerController.OnTriggerEnter2D()` checks the tag and decides what happens; new coins, obstacles or enemies just need the right tag.
-- Damage always goes through `PlayerController.TakeDamage()`, which has the safe time after a hit.
-- Saved data always goes through `SaveManager` (PlayerPrefs keys: `TotalCoins`, `ExtraHealthBars`, `DataShard_<level>`, `MusicVolume`).
-- Coins from a run are saved once, when the run ends (Game Over or Level Complete).
+- Objects are recognised by **tag**: `Coin`, `DataShard`, `Obstacle`, `Enemy`, `Bullet`. `PlayerController.OnTriggerEnter2D()` checks the tag and decides what happens; new coins, obstacles or enemies just need the right tag. Bodyguards are the exception: a solid collider and the `Bodyguard` script, found by Kai's punch.
+- Damage always goes through `PlayerController.TakeDamage()`, which has the safe time after a hit and the Shield.
+- Sound effects go through `GameManager.instance.PlaySound(clip)`; the clip is a field filled in the Inspector. Button clicks come from `SceneAudio`, the Shop's buy sound from `ShopMenu`.
+- Saved data always goes through `SaveManager` (PlayerPrefs keys: `TotalCoins`, `DataShard_<level>`, `Item_HealthBar`, `Item_Shield`, `Item_Magnet`, `Item_Boots`, `MusicVolume`, `SoundVolume`).
+- Coins from a run are saved once, when the run ends (Game Over or Level Complete). Shop items are used up at the same moment.
 - A `MonoBehaviour` must live in a `.cs` file with the same name as the class, or the scene loses the reference.
 
 ## Testing
 
-Play the game from `MainMenu` in the editor and check the Console for errors. Things worth checking after a change: all four menu buttons, the HUD line, coins, the double jump at 30 coins, sliding under a barrier, attacking a drone, a drone's bullet, the Data Shard, Game Over, Retry, Level Complete and that coins appear in the Shop.
+Play the game from `MainMenu` in the editor and check the Console for errors. Things worth checking after a change: all menu buttons, the HUD line, coins, the double jump at 30 coins, sliding under a barrier, touching a drone, a drone's bullet, the Data Shard, Game Over, Retry, Level Complete, Next Level, that coins appear in the Shop, each Shop item, the Shield (E), both coin gates with and without enough coins, the low health warning, and in Level 2 punching a bodyguard (F) and beating the Head of Security.

@@ -1,294 +1,268 @@
-// UnityEngine gives us Unity's basic types (MonoBehaviour, Rigidbody2D, Vector2, Physics2D, Time...).
 using UnityEngine;
-// UnityEngine.InputSystem lets us read the keyboard and the mouse.
 using UnityEngine.InputSystem;
 
-// PlayerController is everything the player (Kai) does: run, jump, double jump, slide, attack,
-// collect coins and the Data Shard, and get hurt. It sits on the "Player" object in the Level1 scene.
-// ": MonoBehaviour" makes it a Unity component, so Unity calls Start(), Update(), FixedUpdate() and
-// OnTriggerEnter2D() on it automatically.
+// The player (Kai): runs, jumps, slides, swims, punches, collects coins and gets hurt.
 public class PlayerController : MonoBehaviour
 {
-    // [Header("...")] only adds a bold title above the next fields in the Inspector, to keep them organised.
-    // "public" fields appear in the Inspector, where their numbers can be changed without touching the code.
     [Header("Running and jumping")]
-    // Running speed to the right, in Unity units per second. "float" is a number with decimals ("f" marks it).
-    public float moveSpeed = 7.5f;
-    // The upward speed given by a normal jump. Bigger = higher jump.
-    public float jumpForce = 15.5f;
-    // The upward speed given by the double jump.
-    public float doubleJumpForce = 14f;
-    // How many coins must be collected in a run before the double jump works. "int" is a whole number.
-    public int coinsForDoubleJump = 30;
-    // true once enough coins are collected. "bool" is true or false. It is worked out again every frame.
-    public bool canDoubleJump;
-    // How long one slide lasts, in seconds.
-    public float slideTime = 0.6f;
+    public float moveSpeed = 7.5f;       // running speed (units per second)
+    public float jumpForce = 15.5f;      // upward speed of a jump
+    public float doubleJumpForce = 14f;  // upward speed of the double jump
+    public int coinsForDoubleJump = 30;  // coins needed to unlock the double jump
+    public bool canDoubleJump;           // true once enough coins are collected
+    public float slideTime = 0.6f;       // how long a slide lasts (seconds)
 
-    [Header("Attack")]
-    // How far in front of the player the attack reaches, in units.
-    public float attackRange = 1.8f;
-    // How long one attack lasts, in seconds. During this time enemies in front are destroyed.
-    public float attackTime = 0.25f;
+    [Header("Swimming")]
+    public float swimSpeed = 4f;         // speed in water
+    public float swimForce = 8f;         // upward speed of one swim stroke
+    public float waterGravity = 1.5f;    // gravity in water (lower = sink slower)
+
+    [Header("Punching (F key)")]
+    public float punchRange = 0.8f;      // size of the punch (a circle in front of Kai)
+    public float punchTime = 0.3f;       // how long the punch pictures show
 
     [Header("Health")]
-    // How much health one health bar holds.
-    public int maxHealth = 3;
-    // How many health bars the player has this run: 1, or 2 if an extra bar was bought in the Shop.
-    public int healthBars = 1;
-    // The player's health right now. The GameManager reads it to draw the health bars.
-    public int playerHealth;
-    // After a hit, the player can't be hurt again for this many seconds.
-    public float safeTime = 1.25f;
+    public int maxHealth = 3;            // health in one bar
+    public int healthBars = 1;           // 1, or 2 with the bar bought in the Shop
+    public int playerHealth;             // health right now
+    public float safeTime = 1.25f;       // can't be hurt again for this long after a hit
+
+    [Header("Shop items (bought in the Shop, last one run)")]
+    public bool hasShield;               // E switches on a force field (see PlayerShieldAbility)
+    public bool shieldActive;            // true while the force field is on: no damage
+    public bool hasMagnet;               // pulls nearby coins
+    public bool hasBoots;                // double jump from the start
+    public float magnetRange = 4f;       // how close a coin must be to fly to Kai
 
     [Header("Ground check")]
-    // An empty child object at the player's feet, used to check for ground.
-    public Transform groundCheck;
-    // Which layers count as ground (the rooftops are on the "Ground" layer).
-    public LayerMask groundLayer;
-    // Which layers the player can't stand up inside after a slide (ground and obstacles such as barriers).
-    public LayerMask ceilingLayers;
+    public Transform groundCheck;        // empty object at the player's feet
+    public LayerMask groundLayer;        // what counts as ground (the rooftops)
+    public LayerMask ceilingLayers;      // what can block standing up after a slide
 
     [Header("Pictures and sounds")]
-    // Lists of pictures for each animation ("Sprite[]" means a list of sprites): running, jumping up,
-    // falling, sliding and attacking.
-    public Sprite[] runFrames, jumpFrames, fallFrames, slideFrames, attackFrames;
-    // The sound effects for jumping, double jumping, sliding, attacking, destroying an enemy and getting hurt.
-    public AudioClip jumpSound, doubleJumpSound, slideSound, attackSound, enemyDestroyedSound, hurtSound;
+    public Sprite[] runFrames, jumpFrames, fallFrames, slideFrames, punchFrames;
+    public AudioClip jumpSound, doubleJumpSound, slideSound, punchSound, hurtSound, shieldSound, landSound;
+    public AudioClip[] footstepSounds;   // a few different steps, one is picked at random
 
-    // The fields below have no "public", so they are only used inside this script and don't show in the Inspector.
-    // The player's physics body (it makes the player fall, land and move).
-    Rigidbody2D rb;
-    // The player's hit box (its size changes when sliding).
-    BoxCollider2D box;
-    // The part that draws the player's picture.
-    SpriteRenderer picture;
-    // The hit box size when standing, remembered so it can be put back after a slide.
-    Vector2 standSize;
-    // What the player is doing right now: standing on a roof, has used the double jump, is sliding.
-    bool onGround, usedDoubleJump, sliding;
-    // Timers in seconds: time in the air, time left of the slide, of the attack, of the safe time after a hit,
-    // and a timer for the animation.
-    float airTimer, slideTimer, attackTimer, hurtTimer, animationTimer;
+    // Private: only this script uses these.
+    Rigidbody2D rb;                      // physics body
+    BoxCollider2D box;                   // hit box
+    SpriteRenderer picture;              // draws the player
+    Vector2 standSize;                   // hit box size when standing
+    float normalGravity;                 // gravity on the roof
+    bool onGround, usedDoubleJump, sliding, inWater;
+    float airTimer, slideTimer, hurtTimer, punchTimer, animationTimer, redFlashTimer;
+    int lastFrame;                       // the picture shown last frame (for the footsteps)
 
-    // Start() is called by Unity once, when the level starts.
     void Start()
     {
-        // GetComponent finds another component on this same GameObject. Find the physics body.
         rb = GetComponent<Rigidbody2D>();
-        // Find the hit box.
         box = GetComponent<BoxCollider2D>();
-        // Find the picture.
         picture = GetComponent<SpriteRenderer>();
-        // Remember how big the hit box is when standing.
         standSize = box.size;
-        // Every run has 1 health bar, plus 1 if an extra bar was bought in the Shop.
-        healthBars = 1 + SaveManager.GetExtraHealthBars();
-        // Start with every bar full: 3 health per bar (3 or 6 in total).
+        normalGravity = rb.gravityScale;
+
+        // 1 health bar, plus 1 if one was bought in the Shop.
+        healthBars = 1;
+        if (SaveManager.HasItem("HealthBar")) healthBars = 2;
         playerHealth = maxHealth * healthBars;
+
+        // The other things bought in the Shop.
+        hasShield = SaveManager.HasItem("Shield");
+        hasMagnet = SaveManager.HasItem("Magnet");
+        hasBoots = SaveManager.HasItem("Boots");
     }
 
-    // Update() is called by Unity once every frame (about 60 times a second).
     void Update()
     {
-        // If the run is over, switch off the player's physics (so it freezes) and stop here.
-        // "return" leaves the function straight away.
+        // Run over: freeze the player.
         if (GameManager.instance.isGameOver) { rb.simulated = false; return; }
 
-        // ---------- Timers ----------
-        // Is the player standing on a roof? Physics2D.OverlapBox checks if any ground is in a small box at
-        // the feet, and "&& rb.linearVelocity.y <= 0.1f" makes sure we are not moving upward (just jumped).
-        // "&&" means "and".
+        // Standing on a roof? (ground under the feet and not moving up)
+        bool wasOnGround = onGround;
         onGround = Physics2D.OverlapBox(groundCheck.position, new Vector2(0.5f, 0.1f), 0f, groundLayer) && rb.linearVelocity.y <= 0.1f;
-        // On the ground: reset the air timer, and give the double jump back.
+        if (onGround && !wasOnGround && airTimer > 0.3f) GameManager.instance.PlaySound(landSound);   // landed after a jump
         if (onGround) { airTimer = 0f; usedDoubleJump = false; }
-        // Time.deltaTime is the time since the last frame (about 1/60 of a second).
-        // Add it to the air timer ("+=" means "add to").
+
+        // Timers
         airTimer += Time.deltaTime;
-        // Count the slide timer down ("-=" means "subtract from").
         slideTimer -= Time.deltaTime;
-        // Count the attack timer down.
-        attackTimer -= Time.deltaTime;
-        // Count the safe time after a hit down.
         hurtTimer -= Time.deltaTime;
-        // The double jump is unlocked when the coins collected this run are at least 30 (">=" means "at least").
-        canDoubleJump = GameManager.instance.coinCount >= coinsForDoubleJump;
+        punchTimer -= Time.deltaTime;
+        redFlashTimer -= Time.deltaTime;
 
-        // ---------- Keys ----------
-        // The keyboard. "Keyboard.current" can be null (missing) if there is no keyboard, so we check for that.
+        // Double jump: with Rocket Boots, or after collecting 30 coins.
+        canDoubleJump = hasBoots || GameManager.instance.coinCount >= coinsForDoubleJump;
+
+        // Keys: Space/Up = jump, S/Down = slide, F = punch
         Keyboard key = Keyboard.current;
-        // Space or Up Arrow pressed this frame: jump. "||" means "or". "wasPressedThisFrame" is true only on the
-        // frame the key goes down, so holding the key doesn't jump again and again.
         if (key != null && (key.spaceKey.wasPressedThisFrame || key.upArrowKey.wasPressedThisFrame)) Jump();
-        // S or Down Arrow pressed this frame: slide.
         if (key != null && (key.sKey.wasPressedThisFrame || key.downArrowKey.wasPressedThisFrame)) StartSlide();
-        // J pressed this frame: attack.
-        if (key != null && key.jKey.wasPressedThisFrame) StartAttack();
-        // Left mouse button clicked this frame: attack.
-        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame) StartAttack();
+        if (key != null && key.fKey.wasPressedThisFrame) Punch();
 
-        // ---------- Every frame ----------
-        // If sliding, the slide time is over and there is room above the head: stand up.
+        // Stand up when the slide is over and there is room.
         if (sliding && slideTimer <= 0f && CanStandUp()) StopSlide();
-        // While an attack is going on, destroy any enemy in front.
-        if (attackTimer > 0f) HitEnemies();
-        // If the player fell below y = -9 (into a gap between the roofs): no health left, end the run.
+
+        // Coin Magnet: every coin close to Kai flies towards him.
+        if (hasMagnet) PullCoins();
+
+        // Fell into a gap between the roofs.
         if (transform.position.y < -9f) { playerHealth = 0; GameManager.instance.GameOver("You fell!"); }
-        // Show the right picture for what the player is doing.
+
         Animate();
     }
 
-    // FixedUpdate() is called by Unity at every physics step (a fixed number of times per second).
-    // Physics changes, like setting a speed, belong here.
+    // Physics step: always move to the right (slower in water).
     void FixedUpdate()
     {
-        // While the run is not over ("!" means "not"): set the sideways speed to moveSpeed, so the player always
-        // runs to the right, and keep the up/down speed (rb.linearVelocity.y) as it is, so gravity still works.
-        if (!GameManager.instance.isGameOver) rb.linearVelocity = new Vector2(moveSpeed, rb.linearVelocity.y);
+        if (GameManager.instance.isGameOver) return;
+        float speed = moveSpeed;
+        if (inWater) speed = swimSpeed;
+        rb.linearVelocity = new Vector2(speed, rb.linearVelocity.y);
     }
 
-    // Called when Space or Up Arrow is pressed.
+    // ---------- Moves ----------
+
     void Jump()
     {
-        // If sliding under something (no room to stand up), the player can't jump: stop here.
-        if (sliding && !CanStandUp()) return;
-        // Stand up first (does nothing if not sliding).
+        // In water a jump is a swim stroke (as many as you like).
+        if (inWater) { rb.linearVelocity = new Vector2(swimSpeed, swimForce); GameManager.instance.PlaySound(jumpSound); return; }
+
+        if (sliding && !CanStandUp()) return;   // stuck under something
         StopSlide();
-        // On the ground, or less than 0.1 seconds after running off an edge (this small extra time is often
-        // called "coyote time" and makes jumping at edges fairer).
-        if (airTimer < 0.1f)
+
+        if (airTimer < 0.1f)   // on the ground (or just ran off an edge)
         {
-            // Give the player an upward speed of jumpForce, while keeping the running speed.
             rb.linearVelocity = new Vector2(moveSpeed, jumpForce);
-            // Set the air timer high so this "ground jump" can't happen again in the air.
             airTimer = 1f;
-            // Play the jump sound.
             GameManager.instance.PlaySound(jumpSound);
         }
-        // Otherwise we are in the air: double jump, but only if it is unlocked and not used yet.
-        else if (canDoubleJump && !usedDoubleJump)
+        else if (canDoubleJump && !usedDoubleJump)   // in the air: double jump
         {
-            // Give the player an upward speed again, for a second jump in the air.
             rb.linearVelocity = new Vector2(moveSpeed, doubleJumpForce);
-            // Remember that the double jump is used; it comes back when the player lands.
             usedDoubleJump = true;
-            // Play the double jump sound.
             GameManager.instance.PlaySound(doubleJumpSound);
         }
     }
 
-    // Called when S or Down Arrow is pressed.
     void StartSlide()
     {
-        // Only slide when standing on the ground and not already sliding.
         if (!onGround || sliding) return;
-        // Now sliding.
         sliding = true;
-        // Start the slide timer.
         slideTimer = slideTime;
-        // Make the hit box 45% as tall, so the player fits under barriers and bullets.
+        // Shrink the hit box to 45% height so the player fits under things.
         box.size = new Vector2(standSize.x, standSize.y * 0.45f);
-        // Move the shorter box down so it still sits on the ground.
         box.offset = new Vector2(0f, box.size.y / 2f);
-        // Play the slide sound.
         GameManager.instance.PlaySound(slideSound);
     }
 
-    // Ends the slide and makes the player stand up.
     void StopSlide()
     {
-        // Not sliding any more.
         sliding = false;
-        // Full-height hit box again.
         box.size = standSize;
-        // Put the box back in its standing position.
         box.offset = new Vector2(0f, standSize.y / 2f);
     }
 
-    // Is there room above the player's head to stand up? Gives back (returns) true or false.
+    // True if nothing is above the head.
     bool CanStandUp()
     {
-        // The space above the sliding player, where the upper body would be when standing.
         Vector2 above = (Vector2)transform.position + new Vector2(0f, standSize.y * 0.75f);
-        // Check that space for ground or obstacles. OverlapBox finds something if the space is blocked;
-        // "!" turns that around, so this gives back true when the space is empty.
         return !Physics2D.OverlapBox(above, new Vector2(standSize.x * 0.9f, standSize.y * 0.5f), 0f, ceilingLayers);
     }
 
-    // Called when J or the left mouse button is pressed.
-    void StartAttack()
+    // Punch: hits every bodyguard inside a small circle just in front of Kai.
+    void Punch()
     {
-        // If an attack is already going on, don't start another one.
-        if (attackTimer > 0f) return;
-        // Start the attack; it lasts attackTime seconds.
-        attackTimer = attackTime;
-        // Play the attack sound.
-        GameManager.instance.PlaySound(attackSound);
-    }
+        if (punchTimer > 0f || sliding) return;   // one punch at a time
+        punchTimer = punchTime;
+        GameManager.instance.PlaySound(punchSound);
 
-    // Destroys every enemy in a box in front of the player. Called every frame while attacking.
-    void HitEnemies()
-    {
-        // The centre of the attack box: a little in front of the player, about chest high.
-        Vector2 center = (Vector2)transform.position + new Vector2(0.3f + attackRange / 2f, 1f);
-        // Physics2D.OverlapBoxAll gives back a list of every collider inside the box.
-        // "foreach" repeats the code inside { } once for each of them ("hit" is the current one).
-        foreach (Collider2D hit in Physics2D.OverlapBoxAll(center, new Vector2(attackRange, 2f), 0f))
+        Vector2 fist = (Vector2)transform.position + new Vector2(0.7f, 0.7f);   // in front of Kai, at chest height
+        foreach (Collider2D thing in Physics2D.OverlapCircleAll(fist, punchRange))
         {
-            // Only enemies matter. If this one doesn't have the tag "Enemy", "continue" skips to the next one.
-            if (!hit.CompareTag("Enemy")) continue;
-            // Destroy the enemy (removes it from the game).
-            Destroy(hit.gameObject);
-            // Play the explosion sound.
-            GameManager.instance.PlaySound(enemyDestroyedSound);
+            Bodyguard guard = thing.GetComponent<Bodyguard>();
+            if (guard != null) guard.TakeHit();
         }
     }
 
-    // OnTriggerEnter2D() is called by Unity when the player starts touching a trigger collider.
-    // "other" is the collider that was touched. Its tag tells us what it is.
-    void OnTriggerEnter2D(Collider2D other)
+    // Coin Magnet: move each coin that is close a little closer to Kai every frame.
+    void PullCoins()
     {
-        // A coin: remove it from the level and add 1 coin.
-        if (other.CompareTag("Coin")) { Destroy(other.gameObject); GameManager.instance.AddCoin(); }
-        // The Data Shard: remove it from the level and tell the GameManager it was collected.
-        if (other.CompareTag("DataShard")) { Destroy(other.gameObject); GameManager.instance.CollectDataShard(); }
-        // A bullet: remove the bullet and lose health.
-        if (other.CompareTag("Bullet")) { Destroy(other.gameObject); TakeDamage(); }
-        // An enemy (drone, guard) or an obstacle (trash can, barrier): lose health.
-        if (other.CompareTag("Enemy") || other.CompareTag("Obstacle")) TakeDamage();
+        Vector3 chest = transform.position + new Vector3(0f, 0.6f, 0f);
+        foreach (GameObject coin in GameObject.FindGameObjectsWithTag("Coin"))
+        {
+            if (Vector2.Distance(coin.transform.position, chest) < magnetRange)
+                coin.transform.position = Vector3.MoveTowards(coin.transform.position, chest, 15f * Time.deltaTime);
+        }
     }
 
-    // Removes 1 health, unless the player is still safe after the last hit.
-    void TakeDamage()
+    // ---------- Touching things ----------
+
+    // Unity calls this when the player touches a trigger. The tag says what it is.
+    void OnTriggerEnter2D(Collider2D other)
     {
-        // Still in the safe time after a hit, or the run is already over: do nothing.
-        if (hurtTimer > 0f || GameManager.instance.isGameOver) return;
-        // Lose 1 health.
-        playerHealth -= 1;
-        // Start the safe time, so one touch can't remove health twice.
-        hurtTimer = safeTime;
-        // Play the hurt sound.
+        if (other.CompareTag("Coin")) { Destroy(other.gameObject); GameManager.instance.AddCoin(); }
+        if (other.CompareTag("DataShard")) { Destroy(other.gameObject); GameManager.instance.CollectDataShard(); }
+        if (other.CompareTag("Bullet")) { Destroy(other.gameObject); TakeDamage(); }
+        if (other.CompareTag("Enemy") || other.CompareTag("Obstacle")) TakeDamage();
+
+        // The pool is on Unity's "Water" layer: start swimming.
+        if (other.gameObject.layer == LayerMask.NameToLayer("Water")) { inWater = true; rb.gravityScale = waterGravity; }
+    }
+
+    // Unity calls this when the player stops touching a trigger.
+    void OnTriggerExit2D(Collider2D other)
+    {
+        if (other.gameObject.layer == LayerMask.NameToLayer("Water")) { inWater = false; rb.gravityScale = normalGravity; }
+    }
+
+    // A bodyguard's punch. It does not use the health bar: each bodyguard counts his own punches
+    // (5 = Kai is knocked out). Returns false if the Shield blocked the punch.
+    public bool HitByBodyguard()
+    {
+        if (shieldActive) { GameManager.instance.PlaySound(shieldSound); return false; }
+        redFlashTimer = 0.2f;
         GameManager.instance.PlaySound(hurtSound);
-        // No health left: end the run.
+        return true;
+    }
+
+    // Lose 1 health (not again during the safe time).
+    public void TakeDamage()
+    {
+        if (hurtTimer > 0f || GameManager.instance.isGameOver) return;
+        hurtTimer = safeTime;
+
+        // While the Shield's force field is on, every hit is blocked.
+        if (shieldActive) { GameManager.instance.PlaySound(shieldSound); return; }
+
+        playerHealth -= 1;
+        GameManager.instance.PlaySound(hurtSound);
         if (playerHealth <= 0) GameManager.instance.GameOver("Out of health!");
     }
 
-    // Picks and shows the right picture for what the player is doing, like a flip book.
+    // ---------- Pictures ----------
+
+    // Pick the pictures for what the player is doing, then flip through them like a flip book.
     void Animate()
     {
-        // Use the running pictures by default.
         Sprite[] frames = runFrames;
-        // Attacking: use the attack pictures.
-        if (attackTimer > 0f) frames = attackFrames;
-        // Sliding: use the slide pictures.
+        if (punchTimer > 0f) frames = punchFrames;
         else if (sliding) frames = slideFrames;
-        // In the air and moving up: use the jump pictures.
-        else if (!onGround && rb.linearVelocity.y > 0) frames = jumpFrames;
-        // In the air and moving down: use the fall pictures.
-        else if (!onGround) frames = fallFrames;
-        // Add the time since the last frame to the animation timer.
+        else if (inWater) frames = jumpFrames;                                 // swim strokes
+        else if (!onGround && rb.linearVelocity.y > 0) frames = jumpFrames;   // going up
+        else if (!onGround) frames = fallFrames;                               // coming down
+
         animationTimer += Time.deltaTime;
-        // Show 12 pictures per second. "%" (remainder) makes it start again from the first picture after the last.
-        picture.sprite = frames[(int)(animationTimer * 12f) % frames.Length];
+        int frame = (int)(animationTimer * 12f) % frames.Length;   // 12 pictures per second
+        picture.sprite = frames[frame];
+
+        // Footsteps: a quiet step each time a foot touches the roof (run pictures 0 and 4).
+        if (frames == runFrames && onGround && frame != lastFrame && (frame == 0 || frame == 4) && footstepSounds.Length > 0)
+            GameManager.instance.PlaySound(footstepSounds[Random.Range(0, footstepSounds.Length)]);
+        lastFrame = frame;
+
+        // Red for a moment after a bodyguard's punch.
+        if (redFlashTimer > 0f) picture.color = new Color(1f, 0.4f, 0.4f);
+        else picture.color = Color.white;
     }
 }

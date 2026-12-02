@@ -1,75 +1,66 @@
-// UnityEngine gives us Unity's basic types (MonoBehaviour, Vector3, Mathf, Time, GameObject...).
 using UnityEngine;
 
-// An "enum" is a short list of named choices. EnemyType lists the two kinds of enemy.
-// In the Inspector it shows as a drop-down menu called "Enemy Type".
-public enum EnemyType { ScoutDrone, Guard }
+// The kinds of enemy (a drop-down called "Enemy Type" in the Inspector).
+public enum EnemyType { ScoutDrone, Guard, Bomber, Turret }
 
-// EnemyController moves an enemy and makes it shoot bullets at the player.
-// Every scout drone and guard in Level 1 has this component; "enemyType" decides which kind it is.
-// (Touching an enemy, or being hit by a bullet, is handled by PlayerController, using the tags "Enemy" and "Bullet".)
+// Moves an enemy and makes it shoot at the player.
+//   ScoutDrone - floats around and shoots left
+//   Guard      - stands still and shoots left
+//   Bomber     - hovers still and drops bombs straight down
+//   Turret     - hangs from the ceiling and shoots straight down (the shots stop above the floor: slide under them)
 public class EnemyController : MonoBehaviour
 {
-    // Which kind of enemy this is: ScoutDrone or Guard. Chosen in the Inspector.
     public EnemyType enemyType;
+    public GameObject bulletPrefab;       // Bolt (or Bomb for the bomber)
+    public Transform firePoint;           // where bullets appear
+    public float shootInterval = 1.45f;   // seconds between shots
+    public AudioClip shootSound;          // played for each shot
 
-    // The bullet to copy each time the enemy shoots. It is the "Bolt" prefab from Assets/DataHeist/Prefabs.
-    public GameObject bulletPrefab;
-
-    // An empty child object marking where bullets appear (at the player's chest height).
-    public Transform firePoint;
-
-    // Seconds between shots. Drones use 2.5, guards 2 (set on each object in the Inspector).
-    public float shootInterval = 1.45f;
-
-    // The sound played for each shot.
-    public AudioClip shootSound;
-
-    // Where the enemy was when the level started. Movement is measured from this point.
-    // No "public": these are only used inside this script and don't show in the Inspector.
     Vector3 startPosition;
-
-    // Counts down to the next shot. Starts at 0, so the first shot comes as soon as the player is in range.
     float shootTimer;
 
-    // Start() is called by Unity once, when the level starts.
     void Start()
     {
-        // Remember the starting position. "transform" is this object's position, rotation and size.
         startPosition = transform.position;
     }
 
-    // Update() is called by Unity once every frame.
     void Update()
     {
+        // Where the player is, and how far the player is in front of this enemy.
+        float playerX = GameManager.instance.player.transform.position.x;
+        float distance = transform.position.x - playerX;
+
         // ---------- Move ----------
-        // Mathf.Sin gives a number that moves smoothly between -1 and 1 as time passes, which makes a gentle
-        // back-and-forth motion. A scout drone moves left and right by up to 1 unit (the x part)
-        // and up and down by up to 0.15 units (the y part), around its starting position.
-        if (enemyType == EnemyType.ScoutDrone) transform.position = startPosition + new Vector3(Mathf.Sin(Time.time * 2f), Mathf.Sin(Time.time * 3f) * 0.15f, 0f);
-        // (a Guard does not move, so there is no line for it)
+        // A scout drone floats left/right (1 unit) and up/down (0.15 units). Mathf.Sin goes smoothly from -1 to 1.
+        if (enemyType == EnemyType.ScoutDrone)
+            transform.position = startPosition + new Vector3(Mathf.Sin(Time.time * 2f), Mathf.Sin(Time.time * 3f) * 0.15f, 0f);
+        // GUNNER (Guard): no move line, so the gunner stands still. The bomber also stays in place.
 
         // ---------- Shoot ----------
-        // How far the player is in front of the enemy, from left to right. Positive = the player is to the left,
-        // still coming towards the enemy. GameManager.instance.player is the player, found through the GameManager.
-        float distance = transform.position.x - GameManager.instance.player.transform.position.x;
-        // Only shoot while the player is between 6 and 15 units in front, and the run is not over.
-        // "||" means "or". "return" stops Update here for this frame.
-        if (distance < 6f || distance > 15f || GameManager.instance.isGameOver) return;
-        // Count the timer down by the time since the last frame (Time.deltaTime, about 1/60 of a second).
+        // GUNNER (Guard): everything below is the gunner's shooting code. It is the "normal" shooter,
+        // so it uses these shared lines with no extra gunner-only code.
+        // Shoot while the player is 6 to 13 units in front (on screen). The bomber: 0 to 12.
+        float nearest = 6f;
+        float farthest = 13f;
+        if (enemyType == EnemyType.Bomber || enemyType == EnemyType.Turret) { nearest = 0f; farthest = 12f; }
+        if (distance < nearest || distance > farthest || GameManager.instance.isGameOver) return;
+
+        // Wait for the timer (the gunner's Shoot Interval is 2 seconds in the Inspector).
         shootTimer -= Time.deltaTime;
-        // Not yet time to shoot: stop here for this frame.
         if (shootTimer > 0f) return;
-        // Time to shoot: Instantiate makes a copy of the bullet prefab at the fire point.
-        // Quaternion.identity means "no rotation".
-        GameObject bullet = Instantiate(bulletPrefab, firePoint.position, Quaternion.identity);
-        // Give the bullet's physics body a speed of 7.5 units per second to the left (negative x = left).
-        bullet.GetComponent<Rigidbody2D>().linearVelocity = new Vector2(-7.5f, 0f);
-        // Delete the bullet after 4 seconds, so missed bullets don't pile up.
-        Destroy(bullet, 4f);
-        // Play the shot sound (through the GameManager).
-        GameManager.instance.PlaySound(shootSound);
-        // Start the timer again, so the next shot comes after shootInterval seconds.
         shootTimer = shootInterval;
+
+        // Make a copy of the bullet at the fire point (for the gunner: a Bolt at chest height).
+        GameObject bullet = Instantiate(bulletPrefab, firePoint.position, Quaternion.identity);
+        GameManager.instance.PlaySound(shootSound);
+
+        // Normal bullets (gunner and scout drone) fly straight left. Bombs fall straight down and vanish at the roof.
+        Vector2 velocity = new Vector2(-7.5f, 0f);
+        float lifetime = 4f;
+        if (enemyType == EnemyType.Bomber) { velocity = new Vector2(0f, -6f); lifetime = 0.32f; }
+        if (enemyType == EnemyType.Turret) { velocity = new Vector2(0f, -9f); lifetime = 0.23f; bullet.transform.Rotate(0f, 0f, 90f); }
+
+        bullet.GetComponent<Rigidbody2D>().linearVelocity = velocity;
+        Destroy(bullet, lifetime);        // remove it later so missed bullets don't pile up
     }
 }

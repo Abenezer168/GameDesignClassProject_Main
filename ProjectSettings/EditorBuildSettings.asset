@@ -12,6 +12,9 @@ EditorBuildSettings:
     path: Assets/DataHeist/Scenes/Level1.unity
     guid: 182aa19eb22824385a52285eb63a5273
   - enabled: 1
+    path: Assets/DataHeist/Scenes/Level2.unity
+    guid: a0706232008014e30bc571e3522cff5b
+  - enabled: 1
     path: Assets/DataHeist/Scenes/Shop.unity
     guid: b8c1ad81f8eda42faa4b8667a2cf4802
   - enabled: 1
