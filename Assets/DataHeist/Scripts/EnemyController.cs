@@ -18,10 +18,13 @@ public class EnemyController : MonoBehaviour
 
     Vector3 startPosition;
     float shootTimer;
+    SpriteRenderer picture;
 
     void Start()
     {
         startPosition = transform.position;
+        picture = GetComponent<SpriteRenderer>();
+        shootTimer = 0.5f;                // the first shot also gets its red warning flash
     }
 
     void Update()
@@ -36,6 +39,14 @@ public class EnemyController : MonoBehaviour
             transform.position = startPosition + new Vector3(Mathf.Sin(Time.time * 2f), Mathf.Sin(Time.time * 3f) * 0.15f, 0f);
         // GUNNER (Guard): no move line, so the gunner stands still. The bomber also stays in place.
 
+        // Switched off by Cipher's System Override: no shooting, shown in dim cyan.
+        if (GameManager.instance.player.IsSwitchedOff(transform.position))
+        {
+            picture.color = new Color(0.3f, 0.8f, 0.9f, 0.6f);
+            shootTimer = Mathf.Max(shootTimer, 0.5f);   // a warning flash again before the next shot
+            return;
+        }
+
         // ---------- Shoot ----------
         // GUNNER (Guard): everything below is the gunner's shooting code. It is the "normal" shooter,
         // so it uses these shared lines with no extra gunner-only code.
@@ -43,7 +54,11 @@ public class EnemyController : MonoBehaviour
         float nearest = 6f;
         float farthest = 13f;
         if (enemyType == EnemyType.Bomber || enemyType == EnemyType.Turret) { nearest = 0f; farthest = 12f; }
-        if (distance < nearest || distance > farthest || GameManager.instance.isGameOver) return;
+        if (distance < nearest || distance > farthest || GameManager.instance.isGameOver) { picture.color = Color.white; return; }
+
+        // Warning: flash red for the last 0.4 seconds before each shot, so the player can react.
+        bool aboutToShoot = shootTimer < 0.4f && (int)(Time.time * 12f) % 2 == 0;
+        picture.color = aboutToShoot ? new Color(1f, 0.35f, 0.35f) : Color.white;
 
         // Wait for the timer (the gunner's Shoot Interval is 2 seconds in the Inspector).
         shootTimer -= Time.deltaTime;

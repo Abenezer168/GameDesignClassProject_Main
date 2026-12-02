@@ -12,6 +12,7 @@ public class Keycard : MonoBehaviour
         if (!other.CompareTag("Player")) return;
         GameManager.instance.hasKeycard = true;
         GameManager.instance.PlaySound(pickupSound);
+        GameManager.instance.ShowNotice("KEYCARD ACQUIRED", new Color(1f, 0.85f, 0.2f));
         Destroy(gameObject);
     }
 }

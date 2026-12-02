@@ -17,5 +17,6 @@ public class VaultDoor : MonoBehaviour
         GetComponent<SpriteRenderer>().sprite = openPicture;
         GetComponent<BoxCollider2D>().enabled = false;   // the way is clear
         GameManager.instance.PlaySound(openSound);
+        GameManager.instance.ShowNotice("VAULT UNLOCKED", new Color(1f, 0.85f, 0.2f));
     }
 }
