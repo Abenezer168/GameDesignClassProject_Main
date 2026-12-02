@@ -40,6 +40,26 @@ public static class SaveManager
         PlayerPrefs.SetInt("Item_Boots", 0);
     }
 
+    // ---------- Campaign (saved after the network shutdown in Level 3) ----------
+
+    public static bool IsGameComplete() { return PlayerPrefs.GetInt("GameComplete", 0) == 1; }
+
+    public static void SaveGameComplete() { PlayerPrefs.SetInt("GameComplete", 1); PlayerPrefs.Save(); }
+
+    // ---------- Characters (picked on the character page) ----------
+
+    public static string GetCharacter() { return PlayerPrefs.GetString("Character", "Kai"); }
+
+    public static void SetCharacter(string name) { PlayerPrefs.SetString("Character", name); PlayerPrefs.Save(); }
+
+    // Kai is free from the start. Cipher unlocks after Level 1, Titan after Level 2.
+    public static bool IsCharacterUnlocked(string name)
+    {
+        if (name == "Cipher") return HasDataShard("Level1");
+        if (name == "Titan") return HasDataShard("Level2");
+        return true;
+    }
+
     // ---------- Volume (0 to 1) ----------
 
     public static float GetMusicVolume() { return PlayerPrefs.GetFloat("MusicVolume", 0.6f); }

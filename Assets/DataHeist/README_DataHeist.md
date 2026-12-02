@@ -64,12 +64,21 @@ An empty object in the level. When the player runs past its x position it does i
 * `GameOver()` and `LevelComplete()` save the run's coins once, use up everything bought in the Shop, play their sound and show their screen. `RetryLevel()`, `LoadNextLevel()` and `LoadMainMenu()` are called by the buttons.
 * `PlaySound(clip)` plays a sound effect once, each time at a slightly different pitch (`Random.Range(0.95f, 1.05f)`) so repeated sounds never sound copy-pasted. Any script can use it.
 * Pausing muffles the music and the end of a run fades it out, both through `SceneAudio`.
+* `ShowNotice(message, color)` shows a short message in the middle of the screen for 2.5 seconds (DATA SHARD SECURED, KEYCARD ACQUIRED, ...). `ShowBossBar(name, health, maxHealth)` / `HideBossBar()` show a boss's health at the bottom; a `Bodyguard` with a `bossName` (the Head of Security) and the Guardian use it.
+* `nextMissionTitle` is written on the Level Complete screen as "UNLOCKED: ...".
+* **Checkpoint:** `SaveCheckpoint(x)` remembers an x position in a `static` variable, which keeps its value when Retry reloads the scene, so `Start()` puts Kai back there. Finishing the level or going to the menu clears it.
+* **Level 3:** if the `shutdown` field is filled, `LevelComplete()` plays the `ShutdownSequence` instead of showing the Level Complete screen.
 
 ## SaveManager.cs (saving)
-A `static` class with small functions around `PlayerPrefs`: `GetTotalCoins / AddCoins / SpendCoins`, `HasDataShard / SaveDataShard`, `HasItem / GiveItem / UseUpItems` for the Shop items (`HealthBar`, `Shield`, `Magnet`, `Boots`), and the music and sound volumes.
+A `static` class with small functions around `PlayerPrefs`: `GetCharacter / SetCharacter` and `IsCharacterUnlocked` (Kai always, Cipher after Level 1's shard, Titan after Level 2's), `GetTotalCoins / AddCoins / SpendCoins`, `HasDataShard / SaveDataShard`, `IsGameComplete / SaveGameComplete` (after the network shutdown), `HasItem / GiveItem / UseUpItems` for the Shop items (`HealthBar`, `Shield`, `Magnet`, `Boots`), and the music and sound volumes.
 
 ## Menus and sound
-* **ButtonManagerScript.cs** (written by our team): `LoadGameScene("SceneName")` loads a scene and `QuitGame()` exits. Every menu button uses it. On the Main Menu, the LEVEL 2 button can only be pressed once Level 1 is complete.
+* **ButtonManagerScript.cs** (written by our team): `LoadGameScene("SceneName")` loads a scene and `QuitGame()` exits. Every menu button uses it.
+* **MainMenu.cs:** the home page. `Start()` shows the saved coins. `ShowMissions()` (the Play Game button) hides the home page and opens the Missions page, `ShowMainButtons()` comes back. `Update()` keeps a button selected so the arrow keys always work.
+* **CharacterSelect.cs:** the character page. The `characters` list holds each character's name, ability, description, unlock text, colour and running pictures. `Open(level, title)` starts on the character picked last time. A locked character (`SaveManager.IsCharacterUnlocked`) is dark with a lock and `Play()` refuses it; otherwise `Play()` saves the choice (`SaveManager.SetCharacter`) and loads the mission. Each card is a Button that calls `Choose(card number)`.
+* **MainMenu.cs** also switches to the character page (`ShowCharacters(level)`), and `ShowMissionsAt(level)` goes back with that mission in the middle. Next Level in a level sets the static `MainMenu.nextMission`, so the menu opens straight on the character page for the next mission.
+* **MissionSelect.cs:** the Missions page. The `missions` list holds each mission's title, scene, description, difficulty and picture. The selected mission is the big card in the middle, the ones before and after are the side cards. `IsUnlocked(i)` is true for Mission 1, and for the others once the Data Shard of the mission before was saved (`SaveManager.HasDataShard`). Left/Right (or A/D) change the mission, Enter starts it (`ButtonManagerScript.LoadGameScene`), Escape goes back. A locked mission shows a lock and "Finish MISSION 0N to unlock this mission."
+* **MenuButton.cs:** on each home page button. The selected button (mouse over it, or picked with the arrow keys) turns cyan with dark text and an arrow.
 * **ShopMenu.cs:** four items, each lasting one run. Each Buy button calls its own function (`BuyHealthBar()`, `BuyShield()`, ...), and they all use `BuyItem()`.
 * **OptionsMenu.cs:** two sliders that save the music volume and the sound effects volume.
 * **SceneAudio.cs:** one in every scene (reach it with `SceneAudio.instance`). The music fades in over `fadeTime` seconds, `FadeOutMusic()` fades it out, `ChangeMusic(clip)` fades out and starts new music, and `Muffle(true)` adds a low-pass filter (only low sounds get through) while paused. It also plays the `ambience` loop and adds a click sound to every button.
@@ -79,6 +88,31 @@ A `static` class with small functions around `PlayerPrefs`: `GetTotalCoins / Add
 * **Part 1, the rooftops (x 0 to 229):** glass and neon roofs at night, with gaps, trash cans, barriers, a falling steel block, drones, a bomber and a guard.
 * **Part 1 also has** a glass bridge (x 27 to 31) that breaks under Kai.
 * **Part 2, inside the tower (x 229 to 512):** Kai runs through the door into a hallway with a low ceiling (a solid `Ceiling` object on the Ground layer, so he can't jump over the bodyguards). Moving lasers, ceiling turrets and three bodyguards are on the way, then an air vent full of coins and the Head of Security. He drops the keycard that opens the vault door (x 394) to the Data Shard (x 400). Then the escape: 14 seconds to reach the exit (x 470) past more lasers, a barrier, a falling block and a turret.
+
+## Level 3: The Final Shutdown
+* **01 Approach (x 0 to 290):** five rooftops in a red lockdown sky, with trash cans, barriers, a falling block, drones, a bomber and a gunner.
+* **02 Entrance (x 290 to 340) and 03 Corridor (x 340 to 480):** inside the tower (low ceiling): cameras, lasers, a gunner, then bodyguards, falling metal, a turret and a health coin.
+* **04 Data center (x 480 to 620):** rows of servers and four `ElectricFloor` strips, a turret, a laser and a bodyguard. The `Checkpoint` beacon is at x 616.
+* **05 Guardian (x 620 to 700) and 06 Shutdown chamber (x 700 to 745):** the boss (x 690), then the terminal and the finish (x 745).
+
+**ElectricFloor.cs:** repeats off (`offTime`) -> sparks, a warning (`warningTime`) -> on (`onTime`). While it is on, standing on it costs 1 health. `startDelay` makes strips next to each other take turns.
+
+**Guardian.cs:** the final boss. It waits until Kai is `startRange` away, then repeats three steps. Each one is shown for `warningTime` before it happens:
+1. **Low shot:** the low cannon flashes, then a bolt flies along the floor. Jump.
+2. **Laser:** the dashed `laserPreview` blinks, then the `laser` (tag Obstacle, on the Obstacle layer) is on for `laserTime`. Slide: because the laser is on the Obstacle layer, Kai stays down until it switches off, like under a barrier.
+3. **Core open:** the `shield` (a solid wall) turns off for `coreTime`. `TakeHit()` (called by Kai's punch) only counts now, up to `hitsPerOpening`. Then the shield comes back and pushes Kai in front of it.
+
+At 0 `health` it hides the boss bar and turns on `dropOnDefeat` (the final Data Shard).
+
+**ShutdownSequence.cs:** the shards slide together into the key, the progress bar fills over 3 seconds, "NETWORK SHUTDOWN SUCCESSFUL", `SaveManager.SaveGameComplete()`, then the `Ending` scene loads.
+
+**Ending.cs:** a timeline driven by `time`: captions (`captions` / `captionTimes`), news headlines, the sky tinted from night to dawn, fireworks, then the `credits` text moves up. Any of Escape/Enter/Space/click goes back to the main menu. The credits are a normal Text object in the `Ending` scene: edit the names there.
+
+## Characters and abilities (PlayerController.cs)
+* `looks` holds the pictures of Kai, Cipher and Titan. In `Start()` the player reads the saved character and copies that character's pictures into `runFrames`, `jumpFrames` and the others, so the animation code is the same for everyone. Cipher and Titan are recoloured copies of Kai's pictures (`Art/Characters/cipher`, `Art/Characters/titan`), so their hit box and jump are exactly Kai's.
+* **W** calls `UseAbility()`. `abilityRecharge` counts down the recharge and `ShowAbility()` writes the HUD line (`abilityText`) and draws the ring (`abilityEffect`).
+* **Cipher, System Override:** sets `overrideTimer`. While it is above 0, `IsSwitchedOff(position)` is true for anything within `overrideRange`. `EnemyController` (no shooting, dim cyan) and `LaserBeam` (no collider, faded) ask it every frame; touching a switched-off enemy doesn't hurt. The pulse also pulls in coins like the Coin Magnet.
+* **Titan, Power Strike:** `PowerStrike()` looks for everything in a circle in front of him. A bodyguard and the Guardian take two hits, drones/gunners/turrets (`EnemyController`) are removed, and objects named `TrashCan` or `Barrier` break.
 
 ## Numbers you can change in the Inspector
 
@@ -101,6 +135,11 @@ A `static` class with small functions around `PlayerPrefs`: `GetTotalCoins / Add
 | ShopMenu | `healthBarPrice`, `shieldPrice`, `magnetPrice`, `bootsPrice` | 100, 100, 75, 60 | Shop prices |
 | ShieldManager | `shieldTime` / `cooldownTime` | 5 / 15 | Seconds the Shield is on / recharging |
 | CoinGate | `requiredCoins` | 50 and 100 | Coins needed to pass each gate |
+| Player | `overrideTime` / `overrideCooldown` / `overrideRange` | 3 / 15 / 8 | Cipher's pulse: seconds on, recharge, reach |
+| Player | `strikeCooldown` / `strikeRange` | 12 / 2.2 | Titan's Power Strike: recharge, shockwave size |
+| Guardian | `health` / `hitsPerOpening` | 9 / 3 | Punches to beat it / punches per core opening |
+| Guardian | `warningTime`, `laserTime`, `coreTime`, `pause` | 0.9, 0.7, 3, 1.1 | Seconds for the warning, the laser, the open core, the rest |
+| ElectricFloor | `offTime` / `warningTime` / `onTime` | 1.4 / 0.7 / 1.1 | Seconds in each state |
 
 ## Sound
 

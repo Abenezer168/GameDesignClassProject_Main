@@ -20,6 +20,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/DataHeist/Scenes/Options.unity
     guid: 071df62bc85284f2b82b6a81a945e2bc
+  - enabled: 1
+    path: Assets/DataHeist/Scenes/Level3.unity
+    guid: 88d79bf8e1e6f4639ad0bb489b8efd3f
+  - enabled: 1
+    path: Assets/DataHeist/Scenes/Ending.unity
+    guid: c6cb574bb53f94aa0bbbf7c2375a6b22
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

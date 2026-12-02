@@ -14,12 +14,14 @@ public class Bodyguard : MonoBehaviour
     public float walkSpeed = 2.5f;        // units per second
     public int coinReward = 5;            // coins Kai gets for beating him
     public GameObject dropOnDefeat;       // optional: something he drops (the Head of Security drops the keycard)
+    public string bossName = "";         // optional: a name here shows his health bar on screen (the Head of Security)
 
     [Header("Pictures and sounds")]
     public Sprite[] standFrames, punchFrames;
     public AudioClip hitSound, defeatedSound;
 
     SpriteRenderer picture;
+    int maxHealth;
     int hitsOnKai;                        // how many times he has punched Kai
     float punchTimer = 0.6f;              // a short wait before his first punch
     float flashTimer;                     // red flash after being hit
@@ -28,6 +30,7 @@ public class Bodyguard : MonoBehaviour
     void Start()
     {
         picture = GetComponent<SpriteRenderer>();
+        maxHealth = health;
     }
 
     void Update()
@@ -47,6 +50,7 @@ public class Bodyguard : MonoBehaviour
         PlayerController player = GameManager.instance.player;
         float distance = transform.position.x - player.transform.position.x;
         if (distance > noticeRange || distance < -0.5f) return;   // Kai is not here (yet)
+        if (bossName != "") GameManager.instance.ShowBossBar(bossName, health, maxHealth);
 
         // Walk towards Kai until Kai is in reach.
         if (distance > reach)
@@ -80,6 +84,7 @@ public class Bodyguard : MonoBehaviour
         if (health <= 0)
         {
             GameManager.instance.PlaySound(defeatedSound);
+            if (bossName != "") GameManager.instance.HideBossBar();
             GameManager.instance.coinCount += coinReward;
             if (dropOnDefeat != null)
             {

@@ -11,6 +11,11 @@ public class LaserBeam : MonoBehaviour
 
     void Update()
     {
+        // Switched off by Cipher's System Override: the beam fades and can't hurt.
+        bool off = GameManager.instance.player.IsSwitchedOff(transform.position);
+        foreach (Collider2D part in GetComponentsInChildren<Collider2D>()) part.enabled = !off;
+        foreach (SpriteRenderer part in GetComponentsInChildren<SpriteRenderer>()) part.color = new Color(1f, 1f, 1f, off ? 0.2f : 1f);
+
         // Mathf.Sin goes smoothly from -1 to 1 and back. "(... + 1) / 2" turns that into 0 to 1,
         // and Mathf.Lerp turns 0 to 1 into a height between lowest and highest.
         float upDown = (Mathf.Sin(Time.time * speed) + 1f) / 2f;
