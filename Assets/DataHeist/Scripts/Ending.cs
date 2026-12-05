@@ -46,18 +46,34 @@ public class Ending : MonoBehaviour
 
         Keyboard key = Keyboard.current;
         bool skip = key != null && (key.escapeKey.wasPressedThisFrame || key.enterKey.wasPressedThisFrame || key.spaceKey.wasPressedThisFrame);
-        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame) skip = true;
-        if (skip || time >= endTime) { SceneManager.LoadScene("MainMenu"); return; }
+        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+        {
+            skip = true;
+        }
+        if (skip || time >= endTime)
+        {
+            SceneManager.LoadScene("MainMenu");
+            return;
+        }
 
         float black = Mathf.Max(1f - time, (time - (endTime - 2f)) / 2f);
         blackScreen.color = new Color(0f, 0f, 0f, Mathf.Clamp01(black));
 
         float sunrise = Mathf.Clamp01((time - 11f) / 7f);
-        foreach (Image picture in skyline) picture.color = Color.Lerp(night, dawn, sunrise);
+        foreach (Image picture in skyline)
+        {
+            picture.color = Color.Lerp(night, dawn, sunrise);
+        }
         dawnGlow.color = new Color(1f, 0.55f, 0.3f, 0.45f * sunrise);
 
         int current = -1;
-        for (int i = 0; i < captionTimes.Length; i++) if (time >= captionTimes[i]) current = i;
+        for (int i = 0; i < captionTimes.Length; i++)
+        {
+            if (time >= captionTimes[i])
+            {
+                current = i;
+            }
+        }
         if (current >= 0 && time < creditsStart)
         {
             caption.text = captions[current];
@@ -66,8 +82,21 @@ public class Ending : MonoBehaviour
             caption.color = new Color(1f, 1f, 1f, fade);
             newsBanner.color = new Color(1f, 0.22f, 0.6f, fade);
         }
-        else { caption.text = ""; newsBanner.text = ""; }
-        caption.fontSize = current == captions.Length - 1 ? 30 : 18;
+        else
+        {
+            caption.text = "";
+            newsBanner.text = "";
+        }
+
+        // The last caption is bigger.
+        if (current == captions.Length - 1)
+        {
+            caption.fontSize = 30;
+        }
+        else
+        {
+            caption.fontSize = 18;
+        }
 
         for (int i = 0; i < fireworks.Length; i++)
         {
@@ -84,7 +113,10 @@ public class Ending : MonoBehaviour
             }
         }
 
-        if (time > creditsStart) credits.anchoredPosition += new Vector2(0f, creditsSpeed * Time.deltaTime);
+        if (time > creditsStart)
+        {
+            credits.anchoredPosition += new Vector2(0f, creditsSpeed * Time.deltaTime);
+        }
 
         skipHint.color = new Color(1f, 1f, 1f, 0.35f + 0.25f * Mathf.Sin(time * 3f));
     }

@@ -450,7 +450,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fea9a22fec78f42fba569ee9e99a791b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ButtonSounds
+  m_EditorClassIdentifier: Assembly-CSharp::SceneAudio
   music: {fileID: 551716170}
   ambience: {fileID: 0}
   clickSound: {fileID: 8300000, guid: 5d80a4372558849ba8332d319c701beb, type: 3}

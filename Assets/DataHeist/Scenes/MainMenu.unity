@@ -580,7 +580,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 128408259}
-  - component: {fileID: 128408258}
   - component: {fileID: 128408260}
   m_Layer: 0
   m_Name: ButtonManager
@@ -589,19 +588,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &128408258
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 128408257}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0ebce573f4b6bb346817101f53be417a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ButtonManagerScript
-  level2Button: {fileID: 0}
 --- !u!4 &128408259
 Transform:
   m_ObjectHideFlags: 0
@@ -632,10 +618,118 @@ MonoBehaviour:
   coinsText: {fileID: 1560295560}
   homePage: {fileID: 1429926127}
   missionsPage: {fileID: 1037369228}
-  missionSelect: {fileID: 1037369230}
   charactersPage: {fileID: 788111569}
-  characterSelect: {fileID: 788111571}
   firstButton: {fileID: 138367304}
+  characters:
+  - name: Kai
+    ability: DOUBLE JUMP
+    description: The original runner. Every runner unlocks the double jump after
+      30 coins in a run; Kai is the all-rounder with no W ability to worry about.
+    unlockText: 
+    color: {r: 0.60784316, g: 0.48235294, b: 1, a: 1}
+    runFrames:
+    - {fileID: 21300000, guid: b43f4633df13743d2abac64b4f3ba988, type: 3}
+    - {fileID: 21300000, guid: ad678daed92004e96be79afc27f297aa, type: 3}
+    - {fileID: 21300000, guid: 6b87b080385a4406a9ea6b273ff669c9, type: 3}
+    - {fileID: 21300000, guid: 6d1427b4f0a0246629d20586efee0fdc, type: 3}
+    - {fileID: 21300000, guid: 99d5a2d3926bf4feb90e1c6d7bf5b7ed, type: 3}
+    - {fileID: 21300000, guid: f8e992652d2954e3eaa37208269d6f52, type: 3}
+    - {fileID: 21300000, guid: 9c4150b2b57eb4a069292652b373f85a, type: 3}
+    - {fileID: 21300000, guid: f771bda354fbb43f9ab3630317e86ce7, type: 3}
+  - name: Cipher
+    ability: SYSTEM OVERRIDE
+    description: 'Press W: a 3-second pulse switches off nearby drones, turrets and
+      lasers and pulls in coins. Recharges in 15 seconds.'
+    unlockText: COMPLETE MISSION 01
+    color: {r: 0.13725491, g: 0.8627451, b: 0.9098039, a: 1}
+    runFrames:
+    - {fileID: 21300000, guid: de6ff1c82ba64675beddbc782829de6b, type: 3}
+    - {fileID: 21300000, guid: c26ac5cecd3e430cb8d743bdd9478240, type: 3}
+    - {fileID: 21300000, guid: 977814ae64f24e59aa99ebf8463b594a, type: 3}
+    - {fileID: 21300000, guid: 305564aebb674a478b6bfc347e85af5f, type: 3}
+    - {fileID: 21300000, guid: ab350dd65ab84162b8e7ff635dd23e24, type: 3}
+    - {fileID: 21300000, guid: f30b1aaf49f349b79b7a7cfe91933871, type: 3}
+    - {fileID: 21300000, guid: 30d297c532b04d06ab25a208240cc34e, type: 3}
+    - {fileID: 21300000, guid: 7a2fa1c8d26243478eea27e5b0d077ec, type: 3}
+  - name: Titan
+    ability: POWER STRIKE
+    description: 'Press W: a punch that counts twice, with a shockwave that knocks
+      out drones and breaks trash cans and barriers. Recharges in 12 seconds.'
+    unlockText: COMPLETE MISSION 02
+    color: {r: 1, g: 0.5372549, b: 0.3019608, a: 1}
+    runFrames:
+    - {fileID: 21300000, guid: e9e34552f9e549478caeb994ac0bb000, type: 3}
+    - {fileID: 21300000, guid: 320fe75e9dce4deb9cb904b8f00b42c7, type: 3}
+    - {fileID: 21300000, guid: af3e1ff085cf4313ba63af64e03eb3c6, type: 3}
+    - {fileID: 21300000, guid: 5f75b184f46648339170f37c557b92ab, type: 3}
+    - {fileID: 21300000, guid: 76701b797dec490e85adb0f033ff7d87, type: 3}
+    - {fileID: 21300000, guid: b879467428914fd89cb43e34a922389f, type: 3}
+    - {fileID: 21300000, guid: 80a38fe24b124381a132ec4787eb5bdd, type: 3}
+    - {fileID: 21300000, guid: bbdb81981a2f4245989d57d1e66564b6, type: 3}
+  cardFrames:
+  - {fileID: 644681210}
+  - {fileID: 204521112}
+  - {fileID: 311709443}
+  cardPictures:
+  - {fileID: 1158020926}
+  - {fileID: 775291765}
+  - {fileID: 789129195}
+  cardNames:
+  - {fileID: 1740797199}
+  - {fileID: 1307089057}
+  - {fileID: 590598755}
+  cardAbilities:
+  - {fileID: 158939410}
+  - {fileID: 1816591772}
+  - {fileID: 718416626}
+  cardLocks:
+  - {fileID: 954121238}
+  - {fileID: 1548075038}
+  - {fileID: 1704919334}
+  missionText: {fileID: 991616167}
+  infoTitle: {fileID: 946030843}
+  infoText: {fileID: 1852295252}
+  playText: {fileID: 2015621993}
+  missions:
+  - title: NEON ROOFTOPS
+    sceneName: Level1
+    description: Cross the neon rooftops of Sector 7. Dodge drones and guards, collect
+      Data Bytes to open the security gates and grab the first Data Shard.
+    difficulty: 0
+    picture: {fileID: 21300000, guid: 3883274b7092c41a0b51fa909d1fec25, type: 3}
+  - title: HALCYON TOWER
+    sceneName: Level2
+    description: Break into Halcyon Tower. Fight past the bodyguards, take the keycard
+      from the Head of Security and escape with the second Data Shard.
+    difficulty: 1
+    picture: {fileID: 21300000, guid: 8e5e7c93ddfd643f18c93dfe6da3013e, type: 3}
+  - title: THE FINAL SHUTDOWN
+    sceneName: Level3
+    description: Race to the Central Network Tower. Beat the Guardian, recover the
+      final Data Shard and shut down Halcyon's network to free the city.
+    difficulty: 2
+    picture: {fileID: 21300000, guid: 011c62d73f16641f299d5a9e87cd1abf, type: 3}
+  titleText: {fileID: 1151925432}
+  centerPicture: {fileID: 1018549461}
+  centerNumber: {fileID: 159094432}
+  centerInfo: {fileID: 2134755291}
+  startText: {fileID: 2075777117}
+  centerLock: {fileID: 1178996428}
+  leftCard: {fileID: 96493930}
+  rightCard: {fileID: 1362783802}
+  leftTitle: {fileID: 1008745541}
+  rightTitle: {fileID: 1670650405}
+  leftNumber: {fileID: 1650582233}
+  rightNumber: {fileID: 511831577}
+  leftInfo: {fileID: 1293553793}
+  rightInfo: {fileID: 1683255676}
+  leftPicture: {fileID: 2123456129}
+  rightPicture: {fileID: 1847311881}
+  leftLock: {fileID: 1697339904}
+  rightLock: {fileID: 2097244724}
+  descriptionText: {fileID: 1741841989}
+  shardsText: {fileID: 1179828707}
+  shardsBarFill: {fileID: 777279451}
 --- !u!1 &138367304
 GameObject:
   m_ObjectHideFlags: 0
@@ -1560,9 +1654,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 788111571}
-        m_TargetAssemblyTypeName: CharacterSelect, Assembly-CSharp
-        m_MethodName: Choose
+      - m_Target: {fileID: 128408260}
+        m_TargetAssemblyTypeName: MainMenu, Assembly-CSharp
+        m_MethodName: ChooseCharacter
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2014,9 +2108,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1037369230}
-        m_TargetAssemblyTypeName: MissionSelect, Assembly-CSharp
-        m_MethodName: Previous
+      - m_Target: {fileID: 128408260}
+        m_TargetAssemblyTypeName: MainMenu, Assembly-CSharp
+        m_MethodName: PreviousMission
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2678,9 +2772,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 788111571}
-        m_TargetAssemblyTypeName: CharacterSelect, Assembly-CSharp
-        m_MethodName: Back
+      - m_Target: {fileID: 128408260}
+        m_TargetAssemblyTypeName: MainMenu, Assembly-CSharp
+        m_MethodName: BackToMissions
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3023,9 +3117,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 788111571}
-        m_TargetAssemblyTypeName: CharacterSelect, Assembly-CSharp
-        m_MethodName: Choose
+      - m_Target: {fileID: 128408260}
+        m_TargetAssemblyTypeName: MainMenu, Assembly-CSharp
+        m_MethodName: ChooseCharacter
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4147,8 +4241,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: MissionSelect, Assembly-CSharp
-        m_MethodName: Previous
+        m_TargetAssemblyTypeName: MainMenu, Assembly-CSharp
+        m_MethodName: PreviousMission
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4358,7 +4452,6 @@ GameObject:
   - component: {fileID: 788111570}
   - component: {fileID: 788111573}
   - component: {fileID: 788111572}
-  - component: {fileID: 788111571}
   m_Layer: 0
   m_Name: CharactersPage
   m_TagString: Untagged
@@ -4396,90 +4489,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &788111571
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 788111569}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7c4ed4ad1f1a4fc0a2947a12105e1141, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CharacterSelect
-  characters:
-  - name: Kai
-    ability: DOUBLE JUMP
-    description: The original runner. Every runner unlocks the double jump after
-      30 coins in a run; Kai is the all-rounder with no W ability to worry about.
-    unlockText: 
-    color: {r: 0.60784316, g: 0.48235294, b: 1, a: 1}
-    runFrames:
-    - {fileID: 21300000, guid: b43f4633df13743d2abac64b4f3ba988, type: 3}
-    - {fileID: 21300000, guid: ad678daed92004e96be79afc27f297aa, type: 3}
-    - {fileID: 21300000, guid: 6b87b080385a4406a9ea6b273ff669c9, type: 3}
-    - {fileID: 21300000, guid: 6d1427b4f0a0246629d20586efee0fdc, type: 3}
-    - {fileID: 21300000, guid: 99d5a2d3926bf4feb90e1c6d7bf5b7ed, type: 3}
-    - {fileID: 21300000, guid: f8e992652d2954e3eaa37208269d6f52, type: 3}
-    - {fileID: 21300000, guid: 9c4150b2b57eb4a069292652b373f85a, type: 3}
-    - {fileID: 21300000, guid: f771bda354fbb43f9ab3630317e86ce7, type: 3}
-  - name: Cipher
-    ability: SYSTEM OVERRIDE
-    description: 'Press W: a 3-second pulse switches off nearby drones, turrets and
-      lasers and pulls in coins. Recharges in 15 seconds.'
-    unlockText: COMPLETE MISSION 01
-    color: {r: 0.13725491, g: 0.8627451, b: 0.9098039, a: 1}
-    runFrames:
-    - {fileID: 21300000, guid: de6ff1c82ba64675beddbc782829de6b, type: 3}
-    - {fileID: 21300000, guid: c26ac5cecd3e430cb8d743bdd9478240, type: 3}
-    - {fileID: 21300000, guid: 977814ae64f24e59aa99ebf8463b594a, type: 3}
-    - {fileID: 21300000, guid: 305564aebb674a478b6bfc347e85af5f, type: 3}
-    - {fileID: 21300000, guid: ab350dd65ab84162b8e7ff635dd23e24, type: 3}
-    - {fileID: 21300000, guid: f30b1aaf49f349b79b7a7cfe91933871, type: 3}
-    - {fileID: 21300000, guid: 30d297c532b04d06ab25a208240cc34e, type: 3}
-    - {fileID: 21300000, guid: 7a2fa1c8d26243478eea27e5b0d077ec, type: 3}
-  - name: Titan
-    ability: POWER STRIKE
-    description: 'Press W: a punch that counts twice, with a shockwave that knocks
-      out drones and breaks trash cans and barriers. Recharges in 12 seconds.'
-    unlockText: COMPLETE MISSION 02
-    color: {r: 1, g: 0.5372549, b: 0.3019608, a: 1}
-    runFrames:
-    - {fileID: 21300000, guid: e9e34552f9e549478caeb994ac0bb000, type: 3}
-    - {fileID: 21300000, guid: 320fe75e9dce4deb9cb904b8f00b42c7, type: 3}
-    - {fileID: 21300000, guid: af3e1ff085cf4313ba63af64e03eb3c6, type: 3}
-    - {fileID: 21300000, guid: 5f75b184f46648339170f37c557b92ab, type: 3}
-    - {fileID: 21300000, guid: 76701b797dec490e85adb0f033ff7d87, type: 3}
-    - {fileID: 21300000, guid: b879467428914fd89cb43e34a922389f, type: 3}
-    - {fileID: 21300000, guid: 80a38fe24b124381a132ec4787eb5bdd, type: 3}
-    - {fileID: 21300000, guid: bbdb81981a2f4245989d57d1e66564b6, type: 3}
-  buttonManager: {fileID: 128408258}
-  mainMenu: {fileID: 128408260}
-  cardFrames:
-  - {fileID: 644681210}
-  - {fileID: 204521112}
-  - {fileID: 311709443}
-  cardPictures:
-  - {fileID: 1158020926}
-  - {fileID: 775291765}
-  - {fileID: 789129195}
-  cardNames:
-  - {fileID: 1740797199}
-  - {fileID: 1307089057}
-  - {fileID: 590598755}
-  cardAbilities:
-  - {fileID: 158939410}
-  - {fileID: 1816591772}
-  - {fileID: 718416626}
-  cardLocks:
-  - {fileID: 954121238}
-  - {fileID: 1548075038}
-  - {fileID: 1704919334}
-  missionText: {fileID: 991616167}
-  infoTitle: {fileID: 946030843}
-  infoText: {fileID: 1852295252}
-  playText: {fileID: 2015621993}
 --- !u!114 &788111572
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4601,8 +4610,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: MissionSelect, Assembly-CSharp
-        m_MethodName: Previous
+        m_TargetAssemblyTypeName: MainMenu, Assembly-CSharp
+        m_MethodName: PreviousMission
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4733,9 +4742,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 788111571}
-        m_TargetAssemblyTypeName: CharacterSelect, Assembly-CSharp
-        m_MethodName: Choose
+      - m_Target: {fileID: 128408260}
+        m_TargetAssemblyTypeName: MainMenu, Assembly-CSharp
+        m_MethodName: ChooseCharacter
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4923,8 +4932,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 128408258}
-        m_TargetAssemblyTypeName: ButtonManagerScript, Assembly-CSharp
+      - m_Target: {fileID: 128408260}
+        m_TargetAssemblyTypeName: MainMenu, Assembly-CSharp
         m_MethodName: LoadGameScene
         m_Mode: 5
         m_Arguments:
@@ -5170,9 +5179,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1037369230}
-        m_TargetAssemblyTypeName: MissionSelect, Assembly-CSharp
-        m_MethodName: Next
+      - m_Target: {fileID: 128408260}
+        m_TargetAssemblyTypeName: MainMenu, Assembly-CSharp
+        m_MethodName: NextMission
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -5780,8 +5789,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 128408258}
-        m_TargetAssemblyTypeName: ButtonManagerScript, Assembly-CSharp
+      - m_Target: {fileID: 128408260}
+        m_TargetAssemblyTypeName: MainMenu, Assembly-CSharp
         m_MethodName: LoadGameScene
         m_Mode: 5
         m_Arguments:
@@ -5955,7 +5964,6 @@ GameObject:
   - component: {fileID: 1037369229}
   - component: {fileID: 1037369232}
   - component: {fileID: 1037369231}
-  - component: {fileID: 1037369230}
   m_Layer: 0
   m_Name: MissionsPage
   m_TagString: Untagged
@@ -5997,59 +6005,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1037369230
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1037369228}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8ad5e99fa3344ae7918e6a103d1182f9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MissionSelect
-  missions:
-  - title: NEON ROOFTOPS
-    sceneName: Level1
-    description: Cross the neon rooftops of Sector 7. Dodge drones and guards, collect
-      Data Bytes to open the security gates and grab the first Data Shard.
-    difficulty: 0
-    picture: {fileID: 21300000, guid: 3883274b7092c41a0b51fa909d1fec25, type: 3}
-  - title: HALCYON TOWER
-    sceneName: Level2
-    description: Break into Halcyon Tower. Fight past the bodyguards, take the keycard
-      from the Head of Security and escape with the second Data Shard.
-    difficulty: 1
-    picture: {fileID: 21300000, guid: 8e5e7c93ddfd643f18c93dfe6da3013e, type: 3}
-  - title: THE FINAL SHUTDOWN
-    sceneName: Level3
-    description: Race to the Central Network Tower. Beat the Guardian, recover the
-      final Data Shard and shut down Halcyon's network to free the city.
-    difficulty: 2
-    picture: {fileID: 21300000, guid: 011c62d73f16641f299d5a9e87cd1abf, type: 3}
-  mainMenu: {fileID: 128408260}
-  titleText: {fileID: 1151925432}
-  centerPicture: {fileID: 1018549461}
-  centerNumber: {fileID: 159094432}
-  centerInfo: {fileID: 2134755291}
-  startText: {fileID: 2075777117}
-  centerLock: {fileID: 1178996428}
-  leftCard: {fileID: 96493930}
-  rightCard: {fileID: 1362783802}
-  leftTitle: {fileID: 1008745541}
-  rightTitle: {fileID: 1670650405}
-  leftNumber: {fileID: 1650582233}
-  rightNumber: {fileID: 511831577}
-  leftInfo: {fileID: 1293553793}
-  rightInfo: {fileID: 1683255676}
-  leftPicture: {fileID: 2123456129}
-  rightPicture: {fileID: 1847311881}
-  leftLock: {fileID: 1697339904}
-  rightLock: {fileID: 2097244724}
-  descriptionText: {fileID: 1741841989}
-  shardsText: {fileID: 1179828707}
-  shardsBarFill: {fileID: 777279451}
 --- !u!114 &1037369231
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6439,8 +6394,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: MissionSelect, Assembly-CSharp
-        m_MethodName: Previous
+        m_TargetAssemblyTypeName: MainMenu, Assembly-CSharp
+        m_MethodName: PreviousMission
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -6706,8 +6661,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 128408258}
-        m_TargetAssemblyTypeName: ButtonManagerScript, Assembly-CSharp
+      - m_Target: {fileID: 128408260}
+        m_TargetAssemblyTypeName: MainMenu, Assembly-CSharp
         m_MethodName: QuitGame
         m_Mode: 1
         m_Arguments:
@@ -9368,9 +9323,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1037369230}
-        m_TargetAssemblyTypeName: MissionSelect, Assembly-CSharp
-        m_MethodName: Next
+      - m_Target: {fileID: 128408260}
+        m_TargetAssemblyTypeName: MainMenu, Assembly-CSharp
+        m_MethodName: NextMission
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -10073,7 +10028,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fea9a22fec78f42fba569ee9e99a791b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ButtonSounds
+  m_EditorClassIdentifier: Assembly-CSharp::SceneAudio
   music: {fileID: 524917651}
   ambience: {fileID: 0}
   clickSound: {fileID: 8300000, guid: 5d80a4372558849ba8332d319c701beb, type: 3}
@@ -10255,8 +10210,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1037369230}
-        m_TargetAssemblyTypeName: MissionSelect, Assembly-CSharp
+      - m_Target: {fileID: 128408260}
+        m_TargetAssemblyTypeName: MainMenu, Assembly-CSharp
         m_MethodName: StartMission
         m_Mode: 1
         m_Arguments:
@@ -10600,9 +10555,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 788111571}
-        m_TargetAssemblyTypeName: CharacterSelect, Assembly-CSharp
-        m_MethodName: Play
+      - m_Target: {fileID: 128408260}
+        m_TargetAssemblyTypeName: MainMenu, Assembly-CSharp
+        m_MethodName: PlayGame
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -10961,9 +10916,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1037369230}
-        m_TargetAssemblyTypeName: MissionSelect, Assembly-CSharp
-        m_MethodName: Previous
+      - m_Target: {fileID: 128408260}
+        m_TargetAssemblyTypeName: MainMenu, Assembly-CSharp
+        m_MethodName: PreviousMission
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

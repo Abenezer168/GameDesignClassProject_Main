@@ -99,19 +99,28 @@ public class GameManager : MonoBehaviour
     }
 
     // Hides the boss bar.
-    public void HideBossBar() { bossBar.SetActive(false); }
+    public void HideBossBar()
+    {
+        bossBar.SetActive(false);
+    }
 
     // Called by a Checkpoint when the player runs past it.
     public void SaveCheckpoint(float x)
     {
-        if (checkpointScene == SceneManager.GetActiveScene().name && checkpointX >= x) return;
+        if (checkpointScene == SceneManager.GetActiveScene().name && checkpointX >= x)
+        {
+            return;
+        }
         checkpointScene = SceneManager.GetActiveScene().name;
         checkpointX = x;
         ShowNotice("CHECKPOINT", new Color(0.55f, 1f, 1f));
     }
 
     // Forgets the checkpoint (when the level is finished or left).
-    static void ClearCheckpoint() { checkpointScene = ""; }
+    static void ClearCheckpoint()
+    {
+        checkpointScene = "";
+    }
 
     // Updates the HUD, the escape timer and pause, and checks the finish line.
     void Update()
@@ -122,43 +131,88 @@ public class GameManager : MonoBehaviour
             Color c = noticeText.color;
             c.a = Mathf.Clamp01(noticeTimer / 0.5f);
             noticeText.color = c;
-            if (noticeTimer <= 0f) noticeText.gameObject.SetActive(false);
+            if (noticeTimer <= 0f)
+            {
+                noticeText.gameObject.SetActive(false);
+            }
         }
 
-        statusText.text = "Coins: " + coinCount + "     Data Shard: " + (hasDataShard ? "1/1" : "0/1");
+        string shardText = "0/1";
+        if (hasDataShard)
+        {
+            shardText = "1/1";
+        }
+        statusText.text = "Coins: " + coinCount + "     Data Shard: " + shardText;
+
         itemsText.text = "";
-        if (player.hasMagnet) itemsText.text += "MAGNET  ";
-        if (player.hasBoots) itemsText.text += "BOOTS  ";
-        if (hasKeycard) itemsText.text += "KEYCARD";
+        if (player.hasMagnet)
+        {
+            itemsText.text += "MAGNET  ";
+        }
+        if (player.hasBoots)
+        {
+            itemsText.text += "BOOTS  ";
+        }
+        if (hasKeycard)
+        {
+            itemsText.text += "KEYCARD";
+        }
 
         if (escaping)
         {
             statusText.text = "Coins: " + coinCount + "     ESCAPE: " + Mathf.CeilToInt(escapeTimer);
             alarmLight.color = new Color(1f, 0f, 0f, 0.12f + 0.12f * Mathf.Sin(Time.time * 8f));
         }
-        int health = player.playerHealth, perBar = player.maxHealth;
+        int health = player.playerHealth;
+        int perBar = player.maxHealth;
         healthBarFill.localScale = new Vector3(Mathf.Clamp(health, 0, perBar) / (float)perBar, 1f, 1f);
         healthBar2.SetActive(player.healthBars == 2);
 
         bool lowHealth = health == 1 && !isGameOver;
         lowHealthText.gameObject.SetActive(lowHealth);
-        if (lowHealth) lowHealthText.enabled = (int)(Time.time * 3f) % 2 == 0;
+        if (lowHealth)
+        {
+            lowHealthText.enabled = (int)(Time.time * 3f) % 2 == 0;
+        }
 
-        if (isGameOver) return;
+        if (isGameOver)
+        {
+            return;
+        }
 
         if (escaping)
         {
             escapeTimer -= Time.deltaTime;
-            if (escapeTimer <= 0f) GameOver("Security caught you!");
+            if (escapeTimer <= 0f)
+            {
+                GameOver("Security caught you!");
+            }
         }
 
         if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
         {
-            if (Time.timeScale == 0f) ResumeGame(); else PauseGame();
+            if (Time.timeScale == 0f)
+            {
+                ResumeGame();
+            }
+            else
+            {
+                PauseGame();
+            }
         }
 
-        if (player.transform.position.x < finishLine.position.x) return;
-        if (hasDataShard) LevelComplete(); else GameOver("You missed the Data Shard!");
+        if (player.transform.position.x < finishLine.position.x)
+        {
+            return;
+        }
+        if (hasDataShard)
+        {
+            LevelComplete();
+        }
+        else
+        {
+            GameOver("You missed the Data Shard!");
+        }
     }
 
     // Moves the camera after the player has moved: 4 units ahead, at a fixed height.
@@ -198,7 +252,10 @@ public class GameManager : MonoBehaviour
     // Plays a sound effect once. The pitch changes a tiny bit every time, so repeated sounds don't sound copy-pasted.
     public void PlaySound(AudioClip clip)
     {
-        if (clip == null) return;
+        if (clip == null)
+        {
+            return;
+        }
         soundEffects.pitch = Random.Range(0.95f, 1.05f);
         soundEffects.PlayOneShot(clip);
     }
@@ -206,7 +263,10 @@ public class GameManager : MonoBehaviour
     // Ends the run, saves the coins and shows the Game Over screen.
     public void GameOver(string reason)
     {
-        if (isGameOver) return;
+        if (isGameOver)
+        {
+            return;
+        }
         isGameOver = true;
         StopAlarm();
         SaveManager.AddCoins(coinCount);
@@ -231,13 +291,22 @@ public class GameManager : MonoBehaviour
         StopMusic();
         HideBossBar();
 
-        if (shutdown != null) { shutdown.Play(); return; }
+        // In The Final Shutdown, the shutdown screen plays instead.
+        if (shutdown != null)
+        {
+            shutdown.Play();
+            return;
+        }
 
         PlaySound(levelCompleteSound);
         levelCompleteCoinsText.text = "Coins Collected: " + coinCount;
         levelCompleteTotalText.text = "Total Coins: " + SaveManager.GetTotalCoins();
         levelCompleteShardText.text = "Data Shard Collected: Yes";
-        nextMissionText.text = nextMissionTitle == "" ? "" : "UNLOCKED:  " + nextMissionTitle;
+        nextMissionText.text = "";
+        if (nextMissionTitle != "")
+        {
+            nextMissionText.text = "UNLOCKED:  " + nextMissionTitle;
+        }
         nextLevelButton.SetActive(nextLevelName != "");
         noticeText.gameObject.SetActive(false);
         levelCompletePanel.SetActive(true);
@@ -247,7 +316,10 @@ public class GameManager : MonoBehaviour
     void StopAlarm()
     {
         escaping = false;
-        if (alarmLight != null) alarmLight.color = Color.clear;
+        if (alarmLight != null)
+        {
+            alarmLight.color = Color.clear;
+        }
     }
 
     // Fades the music out while the jingle plays.
@@ -273,7 +345,10 @@ public class GameManager : MonoBehaviour
     }
 
     // Retry button: loads the level again.
-    public void RetryLevel() { SceneManager.LoadScene(SceneManager.GetActiveScene().name); }
+    public void RetryLevel()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
 
     // Next Level button: opens the menu's character page for the next mission.
     public void LoadNextLevel()

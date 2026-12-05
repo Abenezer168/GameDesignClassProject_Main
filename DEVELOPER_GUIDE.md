@@ -32,24 +32,25 @@ The only other files in `Assets/` are `DefaultVolumeProfile.asset` and `Universa
 
 ## Scripts
 
-| What it does | Script |
+There are 15 scripts. Some scripts are used for a few similar objects; a drop-down or a tick box in the Inspector says which kind each object is.
+
+| Script | What it does |
 |---|---|
-| Running, jumping, sliding, swimming, punching, health, Shop items, the W abilities, the character's pictures | `PlayerController.cs` |
-| The Shield bought in the Shop (E key) | `PlayerShieldAbility.cs` |
-| Coins, Data Shard, camera, HUD, notices, boss bar, checkpoint, sounds, pause, Game Over, Level Complete | `GameManager.cs` |
-| Saved coins, Data Shards, Shop items, character, volume | `SaveManager.cs` |
-| Drones, guards, bombers and ceiling turrets | `EnemyController.cs` |
-| Bodyguards and the Head of Security | `Bodyguard.cs` |
-| The Security Guardian boss | `Guardian.cs` |
-| Obstacles: falling block, moving laser, glass bridge, electric floor | `FallingObstacle.cs`, `LaserBeam.cs`, `GlassFloor.cs`, `ElectricFloor.cs` |
-| Coin gates and their warnings (Level 1) | `CoinGate.cs`, `GateWarning.cs` |
-| Health coins, keycard, vault door, checkpoint | `HealthCoin.cs`, `Keycard.cs`, `VaultDoor.cs`, `Checkpoint.cs` |
-| Music, ambience and button clicks / sounds that change at a spot | `SceneAudio.cs` / `SoundZone.cs` |
-| Home page, mission page, character page, menu button colors | `MainMenu.cs`, `MissionSelect.cs`, `CharacterSelect.cs`, `MenuButton.cs` |
-| Shop and Options pages | `ShopMenu.cs`, `OptionsMenu.cs` |
-| Loading scenes and quitting from buttons | `ButtonManagerScript.cs` |
-| Level 3 shutdown screen / the ending and credits | `ShutdownSequence.cs` / `Ending.cs` |
-| Flip-book animation for coins, drones and bullets | `SimpleAnimation.cs` |
+| `PlayerController.cs` | Running, jumping, sliding, swimming, punching, health, Shop items, the Shield (E), the W abilities, the character's pictures |
+| `GameManager.cs` | Coins, Data Shard, camera, HUD, notices, boss bar, checkpoint, sounds, pause, Game Over, Level Complete |
+| `SaveManager.cs` | Saved coins, Data Shards, Shop items, character, volume |
+| `EnemyController.cs` | Enemy Type: Scout Drone, Guard, Bomber, Turret or Bodyguard (the Head of Security is a Bodyguard with a boss name) |
+| `Guardian.cs` | The Central Security Guardian, the final boss |
+| `Obstacle.cs` | Obstacle Type: Laser, Falling Block, Glass Floor or Electric Floor |
+| `CoinGate.cs` | The coin gates in Neon Rooftops, and (with Is Warning ticked) the warning area before each gate |
+| `LevelObject.cs` | Object Type: Health Coin, Checkpoint, Keycard or Vault Door |
+| `SceneAudio.cs` | Music, ambience and button clicks, and (with Is Sound Zone ticked) the spots that play a sound or change the music |
+| `MainMenu.cs` | The home page, the Missions page and the Character page, loading scenes and quitting |
+| `MenuButton.cs` | The colors of the main menu buttons |
+| `ShopAndOptions.cs` | The Shop scene and the Options scene |
+| `ShutdownSequence.cs` | The shutdown screen at the end of The Final Shutdown |
+| `Ending.cs` | The ending and the credits |
+| `SimpleAnimation.cs` | Flip-book animation for coins, drones and bullets |
 
 ## Scenes and Objects
 
@@ -58,7 +59,7 @@ Everything in a level is a normal GameObject you can see in the Hierarchy and ed
 - **Player:** `Rigidbody2D`, `BoxCollider2D` (with the `NoFriction` material) and `PlayerController`. Its `GroundCheck` child sits at the feet, and it has the `looks` list with the pictures of all three characters.
 - **Rooftops:** one object per roof with a `BoxCollider2D` on the **Ground** layer. Inside the towers, the `Ceiling` and `FrontWall` are solid too, so the player can't jump over the bodyguards.
 - **Coins**, **Obstacles**, **Enemies**, the **DataShard** and the **FinishLine**.
-- **SoundZones:** empty objects with `SoundZone`. When the player runs past one, it plays a sound or changes the music or ambience.
+- **SoundZones:** empty objects with `SceneAudio` and Is Sound Zone ticked. When the player runs past one, it plays a sound or changes the music or ambience.
 - **Level 3** also has **FinalShutdown** (the checkpoint and the terminal), the `CentralSecurityGuardian` under **Enemies**, the `ElectricFloor` strips and the `ShutdownPanel` in the HUD. Its DataShard starts switched off; the Guardian turns it on when beaten.
 - **GameManager**, **HUD** (the canvas with text, health bars and screens), **SceneAudio** and **Main Camera** (the background layers are its children).
 - **Menu flow:** Main Menu → Missions page → Character page → the level. All three pages are in the `MainMenu` scene.

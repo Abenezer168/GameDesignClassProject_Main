@@ -708,51 +708,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 271258492}
   m_CullTransparentMesh: 1
---- !u!1 &291759431
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 291759433}
-  - component: {fileID: 291759432}
-  m_Layer: 0
-  m_Name: ButtonManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &291759432
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 291759431}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0ebce573f4b6bb346817101f53be417a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ButtonManagerScript
-  level2Button: {fileID: 0}
---- !u!4 &291759433
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 291759431}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &372846366
 GameObject:
   m_ObjectHideFlags: 0
@@ -837,8 +792,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 291759432}
-        m_TargetAssemblyTypeName: ButtonManagerScript, Assembly-CSharp
+      - m_Target: {fileID: 990857426}
+        m_TargetAssemblyTypeName: ShopAndOptions, Assembly-CSharp
         m_MethodName: LoadGameScene
         m_Mode: 5
         m_Arguments:
@@ -1179,7 +1134,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 990857426}
-        m_TargetAssemblyTypeName: OptionsMenu, Assembly-CSharp
+        m_TargetAssemblyTypeName: ShopAndOptions, Assembly-CSharp
         m_MethodName: SetMusicVolume
         m_Mode: 0
         m_Arguments:
@@ -1327,9 +1282,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 990857424}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ff1a2d13e121e4c07a3e81adb38281d2, type: 3}
+  m_Script: {fileID: 11500000, guid: e86455fbeef104f5b80cd0278edef297, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::OptionsMenu
+  m_EditorClassIdentifier: Assembly-CSharp::ShopAndOptions
   musicSlider: {fileID: 629974052}
   soundSlider: {fileID: 2033792025}
   music: {fileID: 1135262049}
@@ -2035,7 +1990,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fea9a22fec78f42fba569ee9e99a791b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ButtonSounds
+  m_EditorClassIdentifier: Assembly-CSharp::SceneAudio
   music: {fileID: 1135262049}
   clickSound: {fileID: 8300000, guid: 5d80a4372558849ba8332d319c701beb, type: 3}
 --- !u!4 &1989314825
@@ -2122,7 +2077,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 990857426}
-        m_TargetAssemblyTypeName: OptionsMenu, Assembly-CSharp
+        m_TargetAssemblyTypeName: ShopAndOptions, Assembly-CSharp
         m_MethodName: SetSoundVolume
         m_Mode: 0
         m_Arguments:
@@ -2162,7 +2117,6 @@ SceneRoots:
   - {fileID: 53398177}
   - {fileID: 253777308}
   - {fileID: 1135262051}
-  - {fileID: 291759433}
   - {fileID: 119628928}
   - {fileID: 990857427}
   - {fileID: 1989314825}
