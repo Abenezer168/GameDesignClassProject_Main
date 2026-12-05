@@ -74,9 +74,10 @@ public class LevelObject : MonoBehaviour
         if (objectType == LevelObjectType.HealthCoin)
         {
             PlayerController player = other.GetComponent<PlayerController>();
-            if (player.playerHealth < player.maxHealth)
+            int fullHealth = player.maxHealth * player.healthBars;
+            if (player.playerHealth < fullHealth)
             {
-                player.playerHealth = Mathf.Min(player.playerHealth + healAmount, player.maxHealth);
+                player.playerHealth = Mathf.Min(player.playerHealth + healAmount, fullHealth);
             }
             GameManager.instance.PlaySound(healSound);
             Destroy(gameObject);

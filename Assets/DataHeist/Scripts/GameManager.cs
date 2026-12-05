@@ -166,6 +166,7 @@ public class GameManager : MonoBehaviour
         int health = player.playerHealth;
         int perBar = player.maxHealth;
         healthBarFill.localScale = new Vector3(Mathf.Clamp(health, 0, perBar) / (float)perBar, 1f, 1f);
+        healthBarFill2.localScale = new Vector3(Mathf.Clamp(health - perBar, 0, perBar) / (float)perBar, 1f, 1f);
         healthBar2.SetActive(player.healthBars == 2);
 
         bool lowHealth = health == 1 && !isGameOver;
