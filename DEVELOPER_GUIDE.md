@@ -28,7 +28,7 @@ Assets/DataHeist/
     └── UI/          mission pictures, cards and arrows for the menus
 ```
 
-The only other files in `Assets/` are `DefaultVolumeProfile.asset` and `UniversalRenderPipelineGlobalSettings.asset`, which the render pipeline needs. The `Screenshots/` folder in the project root is only used by the README.
+The only other files in `Assets/` are `DefaultVolumeProfile.asset` and `UniversalRenderPipelineGlobalSettings.asset`, which the render pipeline needs.
 
 ## Scripts
 
