@@ -337,6 +337,12 @@ MonoBehaviour:
   hasMagnet: 0
   hasBoots: 0
   magnetRange: 4
+  shield: {fileID: 1945600786}
+  shieldTimerText: {fileID: 1421105015}
+  shieldTime: 5
+  shieldCooldownTime: 15
+  shieldOnSound: {fileID: 8300000, guid: 848bd5bd996814260b7bd9d48fc101a7, type: 3}
+  shieldOffSound: {fileID: 8300000, guid: 0874b0c0ddfc4495a19f8cde868089f4, type: 3}
   characterName: Kai
   looks:
   - name: Kai
@@ -463,12 +469,6 @@ MonoBehaviour:
   - {fileID: 8300000, guid: d84716b064c2347009728cebe337923d, type: 3}
   - {fileID: 8300000, guid: 493e233c62a5042efb2810edd6bbb384, type: 3}
   - {fileID: 8300000, guid: 811390d1fb1634185b4ef7eed58cb16f, type: 3}
-  shield: {fileID: 1945600786}
-  shieldTimerText: {fileID: 1421105015}
-  shieldTime: 5
-  shieldCooldownTime: 15
-  shieldOnSound: {fileID: 8300000, guid: 848bd5bd996814260b7bd9d48fc101a7, type: 3}
-  shieldOffSound: {fileID: 8300000, guid: 0874b0c0ddfc4495a19f8cde868089f4, type: 3}
 --- !u!61 &13088894
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1633,17 +1633,17 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 9476cb9de1cfb492c9d15d1e22b637f3, type: 3}
-    m_FontSize: 20
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 27
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 14
+    m_MaxSize: 54
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 1
-    m_VerticalOverflow: 0
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: RESUME
 --- !u!222 &53398177
@@ -2653,17 +2653,17 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 9476cb9de1cfb492c9d15d1e22b637f3, type: 3}
-    m_FontSize: 20
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 27
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 14
+    m_MaxSize: 54
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 1
-    m_VerticalOverflow: 0
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: 
 --- !u!222 &128408259
@@ -3574,9 +3574,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a4fa014151504022bf9ee68f83e563e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CoinGate
+  isWarning: 1
+  requiredCoins: 50
+  glowParts: []
+  priceText: {fileID: 0}
+  openSound: {fileID: 0}
   gate: {fileID: 1303780028}
   warningText: {fileID: 1626924563}
-  isWarning: 1
 --- !u!61 &157603234
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -6589,12 +6593,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a4fa014151504022bf9ee68f83e563e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CoinGate
+  isWarning: 0
   requiredCoins: 50
   glowParts:
   - {fileID: 1897427024}
   - {fileID: 520270710}
   priceText: {fileID: 1960002799}
   openSound: {fileID: 8300000, guid: 8505b71da463b4ec2b292a5f6597ba51, type: 3}
+  gate: {fileID: 0}
+  warningText: {fileID: 0}
 --- !u!61 &258417638
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -6717,17 +6724,17 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 9476cb9de1cfb492c9d15d1e22b637f3, type: 3}
-    m_FontSize: 20
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 27
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 14
+    m_MaxSize: 54
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 1
-    m_VerticalOverflow: 0
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: NEXT LEVEL
 --- !u!222 &262351118
@@ -7036,17 +7043,17 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 9476cb9de1cfb492c9d15d1e22b637f3, type: 3}
-    m_FontSize: 20
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 27
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 14
+    m_MaxSize: 54
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 1
-    m_VerticalOverflow: 0
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: MAIN MENU
 --- !u!222 &271258495
@@ -10469,17 +10476,17 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 9476cb9de1cfb492c9d15d1e22b637f3, type: 3}
-    m_FontSize: 36
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 49
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 14
+    m_MaxSize: 54
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 1
-    m_VerticalOverflow: 0
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: PAUSED
 --- !u!222 &463374104
@@ -10835,17 +10842,17 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 9476cb9de1cfb492c9d15d1e22b637f3, type: 3}
-    m_FontSize: 20
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 27
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 14
+    m_MaxSize: 54
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 1
-    m_VerticalOverflow: 0
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: RETRY
 --- !u!222 &473317300
@@ -12704,17 +12711,17 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 9476cb9de1cfb492c9d15d1e22b637f3, type: 3}
-    m_FontSize: 20
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 27
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 14
+    m_MaxSize: 54
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 1
-    m_VerticalOverflow: 0
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: MAIN MENU
 --- !u!222 &524917652
@@ -16059,17 +16066,17 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 9476cb9de1cfb492c9d15d1e22b637f3, type: 3}
-    m_FontSize: 32
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 43
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 14
+    m_MaxSize: 54
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 1
-    m_VerticalOverflow: 0
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: LEVEL COMPLETE
 --- !u!222 &629974053
@@ -17625,6 +17632,19 @@ MonoBehaviour:
   firePoint: {fileID: 750271213}
   shootInterval: 2
   shootSound: {fileID: 8300000, guid: 925728650f0eb4d02a7a1da1fb693b4d, type: 3}
+  health: 3
+  hitsToKnockOut: 5
+  punchInterval: 0.8
+  noticeRange: 5
+  reach: 1
+  walkSpeed: 2.5
+  coinReward: 5
+  dropOnDefeat: {fileID: 0}
+  bossName: 
+  standFrames: []
+  punchFrames: []
+  hitSound: {fileID: 0}
+  defeatedSound: {fileID: 0}
 --- !u!50 &707206151
 Rigidbody2D:
   serializedVersion: 5
@@ -18572,17 +18592,17 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 9476cb9de1cfb492c9d15d1e22b637f3, type: 3}
-    m_FontSize: 18
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 24
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 14
+    m_MaxSize: 54
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 1
-    m_VerticalOverflow: 0
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: 
 --- !u!1 &777595834
@@ -24405,6 +24425,19 @@ MonoBehaviour:
   firePoint: {fileID: 740190674}
   shootInterval: 2.5
   shootSound: {fileID: 8300000, guid: 925728650f0eb4d02a7a1da1fb693b4d, type: 3}
+  health: 3
+  hitsToKnockOut: 5
+  punchInterval: 0.8
+  noticeRange: 5
+  reach: 1
+  walkSpeed: 2.5
+  coinReward: 5
+  dropOnDefeat: {fileID: 0}
+  bossName: 
+  standFrames: []
+  punchFrames: []
+  hitSound: {fileID: 0}
+  defeatedSound: {fileID: 0}
 --- !u!50 &958825978
 Rigidbody2D:
   serializedVersion: 5
@@ -24905,6 +24938,19 @@ MonoBehaviour:
   firePoint: {fileID: 1153057535}
   shootInterval: 0.8
   shootSound: {fileID: 8300000, guid: 925728650f0eb4d02a7a1da1fb693b4d, type: 3}
+  health: 3
+  hitsToKnockOut: 5
+  punchInterval: 0.8
+  noticeRange: 5
+  reach: 1
+  walkSpeed: 2.5
+  coinReward: 5
+  dropOnDefeat: {fileID: 0}
+  bossName: 
+  standFrames: []
+  punchFrames: []
+  hitSound: {fileID: 0}
+  defeatedSound: {fileID: 0}
 --- !u!50 &979997213
 Rigidbody2D:
   serializedVersion: 5
@@ -26473,17 +26519,17 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 9476cb9de1cfb492c9d15d1e22b637f3, type: 3}
-    m_FontSize: 16
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 22
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 14
+    m_MaxSize: 54
     m_Alignment: 3
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
-    m_VerticalOverflow: 0
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: 'SYSTEM OVERRIDE READY  [W]'
 --- !u!222 &1013930897
@@ -27951,9 +27997,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a4fa014151504022bf9ee68f83e563e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CoinGate
+  isWarning: 1
+  requiredCoins: 50
+  glowParts: []
+  priceText: {fileID: 0}
+  openSound: {fileID: 0}
   gate: {fileID: 258417637}
   warningText: {fileID: 1626924563}
-  isWarning: 1
 --- !u!61 &1050131817
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -28894,17 +28944,17 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 9476cb9de1cfb492c9d15d1e22b637f3, type: 3}
-    m_FontSize: 20
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 27
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 14
+    m_MaxSize: 54
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 1
-    m_VerticalOverflow: 0
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: MAIN MENU
 --- !u!222 &1135262051
@@ -30455,12 +30505,12 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 9476cb9de1cfb492c9d15d1e22b637f3, type: 3}
-    m_FontSize: 14
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 19
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 14
+    m_MaxSize: 54
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -30697,6 +30747,19 @@ MonoBehaviour:
   firePoint: {fileID: 622202663}
   shootInterval: 2.5
   shootSound: {fileID: 8300000, guid: 925728650f0eb4d02a7a1da1fb693b4d, type: 3}
+  health: 3
+  hitsToKnockOut: 5
+  punchInterval: 0.8
+  noticeRange: 5
+  reach: 1
+  walkSpeed: 2.5
+  coinReward: 5
+  dropOnDefeat: {fileID: 0}
+  bossName: 
+  standFrames: []
+  punchFrames: []
+  hitSound: {fileID: 0}
+  defeatedSound: {fileID: 0}
 --- !u!50 &1173641036
 Rigidbody2D:
   serializedVersion: 5
@@ -31517,12 +31580,12 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 9476cb9de1cfb492c9d15d1e22b637f3, type: 3}
-    m_FontSize: 22
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 30
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 14
+    m_MaxSize: 54
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -32987,12 +33050,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a4fa014151504022bf9ee68f83e563e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CoinGate
+  isWarning: 0
   requiredCoins: 100
   glowParts:
   - {fileID: 1903991604}
   - {fileID: 386637995}
   priceText: {fileID: 2069080145}
   openSound: {fileID: 8300000, guid: 8505b71da463b4ec2b292a5f6597ba51, type: 3}
+  gate: {fileID: 0}
+  warningText: {fileID: 0}
 --- !u!61 &1303780029
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -34629,17 +34695,17 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 9476cb9de1cfb492c9d15d1e22b637f3, type: 3}
-    m_FontSize: 16
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 22
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 14
+    m_MaxSize: 54
     m_Alignment: 3
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
-    m_VerticalOverflow: 0
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: 
 --- !u!114 &1386529702
@@ -34907,12 +34973,12 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 9476cb9de1cfb492c9d15d1e22b637f3, type: 3}
-    m_FontSize: 14
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 19
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 14
+    m_MaxSize: 54
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -35631,17 +35697,17 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 9476cb9de1cfb492c9d15d1e22b637f3, type: 3}
-    m_FontSize: 16
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 22
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 14
+    m_MaxSize: 54
     m_Alignment: 3
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
-    m_VerticalOverflow: 0
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: 'SHIELD READY  [E]'
 --- !u!222 &1421105016
@@ -37022,17 +37088,17 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 9476cb9de1cfb492c9d15d1e22b637f3, type: 3}
-    m_FontSize: 18
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 24
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 14
+    m_MaxSize: 54
     m_Alignment: 3
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
-    m_VerticalOverflow: 0
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: LOW HEALTH!
 --- !u!114 &1520238077
@@ -37726,17 +37792,17 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 9476cb9de1cfb492c9d15d1e22b637f3, type: 3}
-    m_FontSize: 36
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 49
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 14
+    m_MaxSize: 54
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 1
-    m_VerticalOverflow: 0
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: GAME OVER
 --- !u!222 &1538340177
@@ -40110,6 +40176,19 @@ MonoBehaviour:
   firePoint: {fileID: 788660250}
   shootInterval: 2.5
   shootSound: {fileID: 8300000, guid: 925728650f0eb4d02a7a1da1fb693b4d, type: 3}
+  health: 3
+  hitsToKnockOut: 5
+  punchInterval: 0.8
+  noticeRange: 5
+  reach: 1
+  walkSpeed: 2.5
+  coinReward: 5
+  dropOnDefeat: {fileID: 0}
+  bossName: 
+  standFrames: []
+  punchFrames: []
+  hitSound: {fileID: 0}
+  defeatedSound: {fileID: 0}
 --- !u!50 &1617799731
 Rigidbody2D:
   serializedVersion: 5
@@ -40282,17 +40361,17 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 9476cb9de1cfb492c9d15d1e22b637f3, type: 3}
-    m_FontSize: 18
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 24
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 14
+    m_MaxSize: 54
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
-    m_VerticalOverflow: 0
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: 'SECURITY GATE AHEAD: 50 COINS NEEDED  (YOU HAVE 0)'
 --- !u!114 &1626924564
@@ -40411,17 +40490,17 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 9476cb9de1cfb492c9d15d1e22b637f3, type: 3}
-    m_FontSize: 20
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 27
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 14
+    m_MaxSize: 54
     m_Alignment: 3
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
-    m_VerticalOverflow: 0
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: HEALTH
 --- !u!222 &1628204085
@@ -41492,17 +41571,17 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 9476cb9de1cfb492c9d15d1e22b637f3, type: 3}
-    m_FontSize: 20
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 27
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 14
+    m_MaxSize: 54
     m_Alignment: 5
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 1
-    m_VerticalOverflow: 0
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: 'Coins: 0     Data Shard: 0/1'
 --- !u!114 &1662048007
@@ -41613,17 +41692,17 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 9476cb9de1cfb492c9d15d1e22b637f3, type: 3}
-    m_FontSize: 18
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 24
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 14
+    m_MaxSize: 54
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 1
-    m_VerticalOverflow: 0
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: 
 --- !u!1 &1666180770
@@ -43652,17 +43731,17 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 9476cb9de1cfb492c9d15d1e22b637f3, type: 3}
-    m_FontSize: 18
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 24
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 14
+    m_MaxSize: 54
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 1
-    m_VerticalOverflow: 0
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: 
 --- !u!1 &1730065189
@@ -45441,6 +45520,19 @@ MonoBehaviour:
   firePoint: {fileID: 1579857623}
   shootInterval: 2.5
   shootSound: {fileID: 8300000, guid: 925728650f0eb4d02a7a1da1fb693b4d, type: 3}
+  health: 3
+  hitsToKnockOut: 5
+  punchInterval: 0.8
+  noticeRange: 5
+  reach: 1
+  walkSpeed: 2.5
+  coinReward: 5
+  dropOnDefeat: {fileID: 0}
+  bossName: 
+  standFrames: []
+  punchFrames: []
+  hitSound: {fileID: 0}
+  defeatedSound: {fileID: 0}
 --- !u!50 &1830347620
 Rigidbody2D:
   serializedVersion: 5
@@ -46243,12 +46335,12 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 9476cb9de1cfb492c9d15d1e22b637f3, type: 3}
-    m_FontSize: 12
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 16
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 14
+    m_MaxSize: 54
     m_Alignment: 1
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -47081,6 +47173,19 @@ MonoBehaviour:
   firePoint: {fileID: 2012422162}
   shootInterval: 2
   shootSound: {fileID: 8300000, guid: 925728650f0eb4d02a7a1da1fb693b4d, type: 3}
+  health: 3
+  hitsToKnockOut: 5
+  punchInterval: 0.8
+  noticeRange: 5
+  reach: 1
+  walkSpeed: 2.5
+  coinReward: 5
+  dropOnDefeat: {fileID: 0}
+  bossName: 
+  standFrames: []
+  punchFrames: []
+  hitSound: {fileID: 0}
+  defeatedSound: {fileID: 0}
 --- !u!50 &1891753353
 Rigidbody2D:
   serializedVersion: 5
@@ -48046,6 +48151,19 @@ MonoBehaviour:
   firePoint: {fileID: 1900001014}
   shootInterval: 2.5
   shootSound: {fileID: 8300000, guid: 925728650f0eb4d02a7a1da1fb693b4d, type: 3}
+  health: 3
+  hitsToKnockOut: 5
+  punchInterval: 0.8
+  noticeRange: 5
+  reach: 1
+  walkSpeed: 2.5
+  coinReward: 5
+  dropOnDefeat: {fileID: 0}
+  bossName: 
+  standFrames: []
+  punchFrames: []
+  hitSound: {fileID: 0}
+  defeatedSound: {fileID: 0}
 --- !u!114 &1900001012
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -48281,6 +48399,19 @@ MonoBehaviour:
   firePoint: {fileID: 1900001023}
   shootInterval: 0.5
   shootSound: {fileID: 0}
+  health: 3
+  hitsToKnockOut: 5
+  punchInterval: 0.8
+  noticeRange: 5
+  reach: 1
+  walkSpeed: 2.5
+  coinReward: 5
+  dropOnDefeat: {fileID: 0}
+  bossName: 
+  standFrames: []
+  punchFrames: []
+  hitSound: {fileID: 0}
+  defeatedSound: {fileID: 0}
 --- !u!114 &1900001021
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -48483,10 +48614,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44c96831cc75c4c8893db7e2d2629e53, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Obstacle
+  obstacleType: 1
+  lowest: 0.3
+  highest: 1.6
+  speed: 1.8
   dropDistance: 4.5
   fallHeight: 4.5
   fallSpeed: 20
-  obstacleType: 1
+  breakDelay: 0.4
+  crackSound: {fileID: 0}
+  breakSound: {fileID: 0}
+  offTime: 1.4
+  warningTime: 0.7
+  onTime: 1.1
+  startDelay: 0
+  offPicture: {fileID: 0}
+  warningFrames: []
+  onFrames: []
+  zapSound: {fileID: 0}
 --- !u!1 &1900003001
 GameObject:
   m_ObjectHideFlags: 0
@@ -48640,10 +48785,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44c96831cc75c4c8893db7e2d2629e53, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Obstacle
+  obstacleType: 1
+  lowest: 0.3
+  highest: 1.6
+  speed: 1.8
   dropDistance: 4.5
   fallHeight: 4.5
   fallSpeed: 20
-  obstacleType: 1
+  breakDelay: 0.4
+  crackSound: {fileID: 0}
+  breakSound: {fileID: 0}
+  offTime: 1.4
+  warningTime: 0.7
+  onTime: 1.1
+  startDelay: 0
+  offPicture: {fileID: 0}
+  warningFrames: []
+  onFrames: []
+  zapSound: {fileID: 0}
 --- !u!1 &1900003006
 GameObject:
   m_ObjectHideFlags: 0
@@ -48797,10 +48956,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44c96831cc75c4c8893db7e2d2629e53, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Obstacle
+  obstacleType: 1
+  lowest: 0.3
+  highest: 1.6
+  speed: 1.8
   dropDistance: 4.5
   fallHeight: 4.5
   fallSpeed: 20
-  obstacleType: 1
+  breakDelay: 0.4
+  crackSound: {fileID: 0}
+  breakSound: {fileID: 0}
+  offTime: 1.4
+  warningTime: 0.7
+  onTime: 1.1
+  startDelay: 0
+  offPicture: {fileID: 0}
+  warningFrames: []
+  onFrames: []
+  zapSound: {fileID: 0}
 --- !u!1 &1900004001
 GameObject:
   m_ObjectHideFlags: 0
@@ -49720,6 +49893,19 @@ MonoBehaviour:
   firePoint: {fileID: 1900007009}
   shootInterval: 2
   shootSound: {fileID: 8300000, guid: 925728650f0eb4d02a7a1da1fb693b4d, type: 3}
+  health: 3
+  hitsToKnockOut: 5
+  punchInterval: 0.8
+  noticeRange: 5
+  reach: 1
+  walkSpeed: 2.5
+  coinReward: 5
+  dropOnDefeat: {fileID: 0}
+  bossName: 
+  standFrames: []
+  punchFrames: []
+  hitSound: {fileID: 0}
+  defeatedSound: {fileID: 0}
 --- !u!114 &1900007007
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -49953,6 +50139,19 @@ MonoBehaviour:
   firePoint: {fileID: 1900007018}
   shootInterval: 2
   shootSound: {fileID: 8300000, guid: 925728650f0eb4d02a7a1da1fb693b4d, type: 3}
+  health: 3
+  hitsToKnockOut: 5
+  punchInterval: 0.8
+  noticeRange: 5
+  reach: 1
+  walkSpeed: 2.5
+  coinReward: 5
+  dropOnDefeat: {fileID: 0}
+  bossName: 
+  standFrames: []
+  punchFrames: []
+  hitSound: {fileID: 0}
+  defeatedSound: {fileID: 0}
 --- !u!114 &1900007016
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -50162,8 +50361,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b251173f4db94d7c948c45049267474c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelObject
+  objectType: 0
   healAmount: 2
   healSound: {fileID: 8300000, guid: 3ec25b31219214aedb0eb071a2bfd56a, type: 3}
+  pickupSound: {fileID: 0}
+  openPicture: {fileID: 0}
+  openSound: {fileID: 0}
 --- !u!1 &1900009001
 GameObject:
   m_ObjectHideFlags: 0
@@ -50326,8 +50529,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b251173f4db94d7c948c45049267474c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelObject
+  objectType: 0
   healAmount: 2
   healSound: {fileID: 8300000, guid: 3ec25b31219214aedb0eb071a2bfd56a, type: 3}
+  pickupSound: {fileID: 0}
+  openPicture: {fileID: 0}
+  openSound: {fileID: 0}
 --- !u!1 &1900009007
 GameObject:
   m_ObjectHideFlags: 0
@@ -50490,8 +50697,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b251173f4db94d7c948c45049267474c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelObject
+  objectType: 0
   healAmount: 2
   healSound: {fileID: 8300000, guid: 3ec25b31219214aedb0eb071a2bfd56a, type: 3}
+  pickupSound: {fileID: 0}
+  openPicture: {fileID: 0}
+  openSound: {fileID: 0}
 --- !u!1 &1900009013
 GameObject:
   m_ObjectHideFlags: 0
@@ -50654,8 +50865,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b251173f4db94d7c948c45049267474c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelObject
+  objectType: 0
   healAmount: 2
   healSound: {fileID: 8300000, guid: 3ec25b31219214aedb0eb071a2bfd56a, type: 3}
+  pickupSound: {fileID: 0}
+  openPicture: {fileID: 0}
+  openSound: {fileID: 0}
 --- !u!1 &1900009019
 GameObject:
   m_ObjectHideFlags: 0
@@ -50818,8 +51033,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b251173f4db94d7c948c45049267474c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelObject
+  objectType: 0
   healAmount: 2
   healSound: {fileID: 8300000, guid: 3ec25b31219214aedb0eb071a2bfd56a, type: 3}
+  pickupSound: {fileID: 0}
+  openPicture: {fileID: 0}
+  openSound: {fileID: 0}
 --- !u!1 &1900009025
 GameObject:
   m_ObjectHideFlags: 0
@@ -50982,8 +51201,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b251173f4db94d7c948c45049267474c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelObject
+  objectType: 0
   healAmount: 2
   healSound: {fileID: 8300000, guid: 3ec25b31219214aedb0eb071a2bfd56a, type: 3}
+  pickupSound: {fileID: 0}
+  openPicture: {fileID: 0}
+  openSound: {fileID: 0}
 --- !u!1 &1900009031
 GameObject:
   m_ObjectHideFlags: 0
@@ -51146,8 +51369,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b251173f4db94d7c948c45049267474c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelObject
+  objectType: 0
   healAmount: 2
   healSound: {fileID: 8300000, guid: 3ec25b31219214aedb0eb071a2bfd56a, type: 3}
+  pickupSound: {fileID: 0}
+  openPicture: {fileID: 0}
+  openSound: {fileID: 0}
 --- !u!1 &1900009037
 GameObject:
   m_ObjectHideFlags: 0
@@ -51310,8 +51537,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b251173f4db94d7c948c45049267474c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelObject
+  objectType: 0
   healAmount: 2
   healSound: {fileID: 8300000, guid: 3ec25b31219214aedb0eb071a2bfd56a, type: 3}
+  pickupSound: {fileID: 0}
+  openPicture: {fileID: 0}
+  openSound: {fileID: 0}
 --- !u!1 &1900009043
 GameObject:
   m_ObjectHideFlags: 0
@@ -51474,8 +51705,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b251173f4db94d7c948c45049267474c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelObject
+  objectType: 0
   healAmount: 2
   healSound: {fileID: 8300000, guid: 3ec25b31219214aedb0eb071a2bfd56a, type: 3}
+  pickupSound: {fileID: 0}
+  openPicture: {fileID: 0}
+  openSound: {fileID: 0}
 --- !u!1 &1900009049
 GameObject:
   m_ObjectHideFlags: 0
@@ -51638,8 +51873,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b251173f4db94d7c948c45049267474c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelObject
+  objectType: 0
   healAmount: 2
   healSound: {fileID: 8300000, guid: 3ec25b31219214aedb0eb071a2bfd56a, type: 3}
+  pickupSound: {fileID: 0}
+  openPicture: {fileID: 0}
+  openSound: {fileID: 0}
 --- !u!1 &1903991603
 GameObject:
   m_ObjectHideFlags: 0
@@ -52411,17 +52650,17 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 9476cb9de1cfb492c9d15d1e22b637f3, type: 3}
-    m_FontSize: 16
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 22
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_MinSize: 14
+    m_MaxSize: 54
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 1
-    m_VerticalOverflow: 0
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: 
 --- !u!1 &1932909182
@@ -53169,17 +53408,17 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 9476cb9de1cfb492c9d15d1e22b637f3, type: 3}
-    m_FontSize: 32
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 43
     m_FontStyle: 0
     m_BestFit: 1
-    m_MinSize: 10
-    m_MaxSize: 32
+    m_MinSize: 14
+    m_MaxSize: 43
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
-    m_VerticalOverflow: 0
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: 50
 --- !u!222 &1960002800
@@ -53971,10 +54210,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fea9a22fec78f42fba569ee9e99a791b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneAudio
+  isSoundZone: 0
   music: {fileID: 1258593013}
   ambience: {fileID: 801812701}
   clickSound: {fileID: 8300000, guid: 5d80a4372558849ba8332d319c701beb, type: 3}
   fadeTime: 1.5
+  sound: {fileID: 0}
+  newMusic: {fileID: 0}
+  newAmbience: {fileID: 0}
 --- !u!4 &1989314825
 Transform:
   m_ObjectHideFlags: 0
@@ -56019,17 +56262,17 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 9476cb9de1cfb492c9d15d1e22b637f3, type: 3}
-    m_FontSize: 32
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 43
     m_FontStyle: 0
     m_BestFit: 1
-    m_MinSize: 10
-    m_MaxSize: 32
+    m_MinSize: 14
+    m_MaxSize: 43
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
-    m_VerticalOverflow: 0
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: 100
 --- !u!222 &2069080146

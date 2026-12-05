@@ -91,11 +91,11 @@ public class Ending : MonoBehaviour
         // The last caption is bigger.
         if (current == captions.Length - 1)
         {
-            caption.fontSize = 30;
+            caption.fontSize = 40;
         }
         else
         {
-            caption.fontSize = 18;
+            caption.fontSize = 24;
         }
 
         for (int i = 0; i < fireworks.Length; i++)

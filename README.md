@@ -54,7 +54,6 @@ Level 2 unlocks after Level 1 is finished, and Level 3 unlocks after Level 2.
 - `Assets/DataHeist/Scripts` - C# scripts
 - `Assets/DataHeist/Sprites` - images and sprites
 - `Assets/DataHeist/Audio` - music and sound effects
-- `Assets/DataHeist/Fonts` - game font
 - `Assets/DataHeist/Prefabs` - prefabs
 
 More information about the scripts is in `DEVELOPER_GUIDE.md`.
@@ -77,5 +76,4 @@ More information about the scripts is in `DEVELOPER_GUIDE.md`.
 - Background sounds from OpenGameArt.org: "Scifi City - Ambient Loop" by tinyworlds and "Sci-fi ambience SFX" by fun-gi-development
 - Sound effects by Kenney (kenney.nl)
 - All music and sound effects are free to use (CC0). The full list is in `Assets/DataHeist/Audio/CREDITS.txt`.
-- Font: Press Start 2P (SIL Open Font License)
 - We used AI to help build some of the game's assets.
