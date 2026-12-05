@@ -6,8 +6,7 @@ using UnityEngine.UI;
 // Runs the level: coins, Data Shard, camera, health bars, sounds, pause, game over and level complete.
 public class GameManager : MonoBehaviour
 {
-    // Any script can reach the GameManager with GameManager.instance.
-    public static GameManager instance;
+    public static GameManager instance;   // any script can use GameManager.instance
 
     [Header("Level")]
     public PlayerController player;
@@ -58,13 +57,14 @@ public class GameManager : MonoBehaviour
     float cameraHeight;                   // the camera stays at this height
     float noticeTimer;                    // seconds the notice stays on screen
 
-    // Awake runs before Start.
+    // Lets other scripts find this one and makes sure the game is not paused.
     void Awake()
     {
         instance = this;
-        Time.timeScale = 1f;              // make sure the game isn't still paused
+        Time.timeScale = 1f;
     }
 
+    // Hides the screens and moves the player to the checkpoint after a Retry.
     void Start()
     {
         pausePanel.SetActive(false);
@@ -75,15 +75,12 @@ public class GameManager : MonoBehaviour
         noticeText.gameObject.SetActive(false);
         bossBar.SetActive(false);
 
-        // Retry after reaching a checkpoint in this level: start at the checkpoint.
         if (checkpointScene == SceneManager.GetActiveScene().name)
         {
             player.transform.position = new Vector3(checkpointX, player.transform.position.y + 1f, 0f);
             ShowNotice("CHECKPOINT", new Color(0.55f, 1f, 1f));
         }
     }
-
-    // ---------- Notices and the boss bar (any script can use these) ----------
 
     // Shows a short message in the middle of the screen for 2.5 seconds.
     public void ShowNotice(string message, Color color)
@@ -102,9 +99,10 @@ public class GameManager : MonoBehaviour
         bossBarFill.localScale = new Vector3(Mathf.Clamp01(health / (float)maxHealth), 1f, 1f);
     }
 
+    // Hides the boss bar.
     public void HideBossBar() { bossBar.SetActive(false); }
 
-    // Called by a Checkpoint when Kai runs past it.
+    // Called by a Checkpoint when the player runs past it.
     public void SaveCheckpoint(float x)
     {
         if (checkpointScene == SceneManager.GetActiveScene().name && checkpointX >= x) return;   // already saved
@@ -113,8 +111,10 @@ public class GameManager : MonoBehaviour
         ShowNotice("CHECKPOINT", new Color(0.55f, 1f, 1f));
     }
 
+    // Forgets the checkpoint (when the level is finished or left).
     static void ClearCheckpoint() { checkpointScene = ""; }
 
+    // Updates the HUD, the escape timer and pause, and checks the finish line.
     void Update()
     {
         // The notice fades out at the end of its time.
@@ -127,7 +127,6 @@ public class GameManager : MonoBehaviour
             if (noticeTimer <= 0f) noticeText.gameObject.SetActive(false);
         }
 
-        // Text and health bars
         statusText.text = "Coins: " + coinCount + "     Data Shard: " + (hasDataShard ? "1/1" : "0/1");
         itemsText.text = "";
         if (player.hasMagnet) itemsText.text += "MAGNET  ";
@@ -159,7 +158,7 @@ public class GameManager : MonoBehaviour
             if (escapeTimer <= 0f) GameOver("Security caught you!");
         }
 
-        // Escape = pause / resume
+        // The Esc key pauses and resumes.
         if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
         {
             if (Time.timeScale == 0f) ResumeGame(); else PauseGame();
@@ -170,14 +169,13 @@ public class GameManager : MonoBehaviour
         if (hasDataShard) LevelComplete(); else GameOver("You missed the Data Shard!");
     }
 
-    // LateUpdate runs after the player has moved: follow the player, 4 units ahead, at a fixed height.
+    // Moves the camera after the player has moved: 4 units ahead, at a fixed height.
     void LateUpdate()
     {
         gameCamera.position = new Vector3(player.transform.position.x + 4f, cameraHeight, -10f);
     }
 
-    // ---------- Called by PlayerController ----------
-
+    // Adds a coin and announces the double jump at 30 coins.
     public void AddCoin()
     {
         coinCount++;
@@ -189,13 +187,13 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    // Collects the Data Shard. In Level 2 this also starts the escape.
     public void CollectDataShard()
     {
         hasDataShard = true;
         PlaySound(dataShardSound);
         ShowNotice("DATA SHARD SECURED", new Color(1f, 0.25f, 0.65f));
 
-        // Level 2: start the escape (timer, red alarm light, escape music).
         if (escapeTime > 0f)
         {
             escaping = true;
@@ -205,10 +203,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    // ---------- Sounds (any script can use this) ----------
-
-    // Plays a sound effect once. "!= null" means a sound was given.
-    // The pitch changes a tiny bit every time, so repeated sounds (steps, coins, punches) never sound copy-pasted.
+    // Plays a sound effect once. The pitch changes a tiny bit every time, so repeated sounds don't sound copy-pasted.
     public void PlaySound(AudioClip clip)
     {
         if (clip == null) return;
@@ -216,15 +211,14 @@ public class GameManager : MonoBehaviour
         soundEffects.PlayOneShot(clip);
     }
 
-    // ---------- End of the run ----------
-
+    // Ends the run, saves the coins and shows the Game Over screen.
     public void GameOver(string reason)
     {
-        if (isGameOver) return;           // only once
+        if (isGameOver) return;
         isGameOver = true;
         StopAlarm();
         SaveManager.AddCoins(coinCount);
-        SaveManager.UseUpItems();         // things bought in the Shop last one run
+        SaveManager.UseUpItems();         // Shop items last one run
         StopMusic();
         PlaySound(gameOverSound);
         gameOverReasonText.text = reason;
@@ -233,6 +227,7 @@ public class GameManager : MonoBehaviour
         gameOverPanel.SetActive(true);
     }
 
+    // Saves the Data Shard and coins and shows the Level Complete screen (or the shutdown in Level 3).
     void LevelComplete()
     {
         isGameOver = true;
@@ -244,7 +239,6 @@ public class GameManager : MonoBehaviour
         StopMusic();
         HideBossBar();
 
-        // Level 3: the shutdown sequence plays instead of the Level Complete screen.
         if (shutdown != null) { shutdown.Play(); return; }
 
         PlaySound(levelCompleteSound);
@@ -257,35 +251,39 @@ public class GameManager : MonoBehaviour
         levelCompletePanel.SetActive(true);
     }
 
+    // Stops the escape timer and the red alarm light.
     void StopAlarm()
     {
         escaping = false;
         if (alarmLight != null) alarmLight.color = Color.clear;
     }
 
+    // Fades the music out while the jingle plays.
     void StopMusic()
     {
-        SceneAudio.instance.FadeOutMusic();   // the music fades out while the jingle plays
+        SceneAudio.instance.FadeOutMusic();
     }
 
-    // ---------- Buttons ----------
-
+    // Pauses the game and muffles the music.
     public void PauseGame()
     {
-        Time.timeScale = 0f;              // 0 = frozen
+        Time.timeScale = 0f;
         pausePanel.SetActive(true);
-        SceneAudio.instance.Muffle(true); // muffled music while paused
+        SceneAudio.instance.Muffle(true);
     }
 
+    // Resumes the game.
     public void ResumeGame()
     {
-        Time.timeScale = 1f;              // 1 = normal speed
+        Time.timeScale = 1f;
         pausePanel.SetActive(false);
         SceneAudio.instance.Muffle(false);
     }
 
+    // Retry button: loads the level again.
     public void RetryLevel() { SceneManager.LoadScene(SceneManager.GetActiveScene().name); }
-    // Next Level: back to the menu's character page for the next mission (no loading screen).
+
+    // Next Level button: opens the menu's character page for the next mission.
     public void LoadNextLevel()
     {
         ClearCheckpoint();
@@ -293,9 +291,10 @@ public class GameManager : MonoBehaviour
         SceneManager.LoadScene("MainMenu");
     }
 
+    // Main Menu button.
     public void LoadMainMenu()
     {
-        Time.timeScale = 1f;              // unpause first
+        Time.timeScale = 1f;
         ClearCheckpoint();
         SceneManager.LoadScene("MainMenu");
     }

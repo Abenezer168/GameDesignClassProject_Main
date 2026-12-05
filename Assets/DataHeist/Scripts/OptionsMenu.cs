@@ -7,9 +7,9 @@ public class OptionsMenu : MonoBehaviour
     public Slider musicSlider, soundSlider;
     public AudioSource music;             // the menu music, so the change is heard right away
 
+    // Shows the saved volumes on the sliders.
     void Start()
     {
-        // Show the saved volumes (without calling the Set functions below).
         musicSlider.SetValueWithoutNotify(SaveManager.GetMusicVolume());
         soundSlider.SetValueWithoutNotify(SaveManager.GetSoundVolume());
     }
@@ -21,8 +21,7 @@ public class OptionsMenu : MonoBehaviour
         music.volume = volume;
     }
 
-    // Called by the sound slider when it moves. The new volume is used by the button clicks
-    // and in the next scene that loads.
+    // Called by the sound slider when it moves.
     public void SetSoundVolume(float volume)
     {
         SaveManager.SetSoundVolume(volume);

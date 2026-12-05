@@ -1,7 +1,7 @@
 using UnityEngine;
 
-// A glass panel over a gap between two roofs (Level 2). It cracks when Kai lands on it
-// and breaks a moment later, so jump off it quickly (or jump over it).
+// A glass panel over a gap between two roofs (Level 2). It cracks when the player lands on it
+// and breaks a moment later.
 public class GlassFloor : MonoBehaviour
 {
     public float breakDelay = 0.4f;       // seconds between cracking and breaking
@@ -10,7 +10,7 @@ public class GlassFloor : MonoBehaviour
     bool cracked;
     float timer;
 
-    // Unity calls this when something lands on the glass (it has a solid collider).
+    // Cracks the glass when the player lands on it.
     void OnCollisionEnter2D(Collision2D other)
     {
         if (cracked || !other.gameObject.CompareTag("Player")) return;
@@ -19,6 +19,7 @@ public class GlassFloor : MonoBehaviour
         GameManager.instance.PlaySound(crackSound);
     }
 
+    // Breaks the glass a moment after it cracked.
     void Update()
     {
         if (!cracked) return;
@@ -26,6 +27,6 @@ public class GlassFloor : MonoBehaviour
         if (timer < breakDelay) return;
 
         GameManager.instance.PlaySound(breakSound);
-        Destroy(gameObject);              // gone: anyone still on it falls
+        Destroy(gameObject);
     }
 }

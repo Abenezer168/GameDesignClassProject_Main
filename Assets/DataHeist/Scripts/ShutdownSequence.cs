@@ -21,11 +21,13 @@ public class ShutdownSequence : MonoBehaviour
     bool merged, finished;
     Vector2[] startPositions;
 
+    // Hides the shutdown screen until it is needed.
     void Start()
     {
         panel.SetActive(false);
     }
 
+    // Called by the GameManager when Level 3 is complete.
     public void Play()
     {
         playing = true;
@@ -39,6 +41,7 @@ public class ShutdownSequence : MonoBehaviour
         progressFill.localScale = new Vector3(0f, 1f, 1f);
     }
 
+    // Plays the shards joining, the upload and the success message, then loads the ending.
     void Update()
     {
         if (!playing) return;

@@ -42,8 +42,6 @@ public static class SaveManager
 
     // ---------- Campaign (saved after the network shutdown in Level 3) ----------
 
-    public static bool IsGameComplete() { return PlayerPrefs.GetInt("GameComplete", 0) == 1; }
-
     public static void SaveGameComplete() { PlayerPrefs.SetInt("GameComplete", 1); PlayerPrefs.Save(); }
 
     // ---------- Characters (picked on the character page) ----------

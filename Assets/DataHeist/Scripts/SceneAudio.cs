@@ -8,51 +8,49 @@ using UnityEngine.UI;
 //   - A click sound on every button.
 public class SceneAudio : MonoBehaviour
 {
-    // Any script can reach it with SceneAudio.instance.
-    public static SceneAudio instance;
+    public static SceneAudio instance;   // any script can use SceneAudio.instance
 
     public AudioSource music;
     public AudioSource ambience;          // optional: empty in the menus
     public AudioClip clickSound;
     public float fadeTime = 1.5f;         // seconds a music fade takes
 
-    // Plays the clicks. "static" = shared and kept when a new scene loads.
-    static AudioSource clickPlayer;
+    static AudioSource clickPlayer;       // kept when a new scene loads, so clicks are not cut off
 
     bool fadingOut;                       // true when the music should go silent
     AudioClip nextMusic;                  // music to start after the old music has faded out
     AudioLowPassFilter muffle;            // cuts the high sounds, for the "muffled" pause effect
 
+    // Lets other scripts find this one.
     void Awake()
     {
         instance = this;
     }
 
+    // Starts the music silent, sets the ambience volume and adds the click sound to every button.
     void Start()
     {
-        music.volume = 0f;                // start silent, then fade in (see Update)
+        music.volume = 0f;
         muffle = music.gameObject.AddComponent<AudioLowPassFilter>();
         muffle.cutoffFrequency = 22000f;  // 22000 = not muffled
 
         if (ambience != null) ambience.volume = 0.5f * SaveManager.GetSoundVolume();
 
-        // Find every button in the scene (also hidden ones, like on the Pause screen) and add the click.
+        // Also hidden buttons, like the ones on the Pause screen.
         foreach (Button button in FindObjectsByType<Button>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             button.onClick.AddListener(PlayClick);
     }
 
+    // Fades the music in or out, and starts the next music once the old one is silent.
     void Update()
     {
-        // The volume the music should have right now.
         float target = SaveManager.GetMusicVolume();
         if (fadingOut || nextMusic != null) target = 0f;
 
-        // Move the volume a little towards the target every frame, so a full fade takes fadeTime seconds.
         // "unscaled" time keeps working while the game is paused.
         float step = SaveManager.GetMusicVolume() / fadeTime * Time.unscaledDeltaTime;
         music.volume = Mathf.MoveTowards(music.volume, target, step);
 
-        // Changing music: once the old music is silent, start the new one (it then fades in).
         if (nextMusic != null && music.volume == 0f)
         {
             music.clip = nextMusic;
@@ -61,12 +59,13 @@ public class SceneAudio : MonoBehaviour
         }
     }
 
-    // ---------- Called by other scripts ----------
-
+    // Fades the music out (when the run ends).
     public void FadeOutMusic() { fadingOut = true; }
 
+    // Fades out the current music and then plays this one.
     public void ChangeMusic(AudioClip clip) { nextMusic = clip; }
 
+    // Switches to another background loop.
     public void ChangeAmbience(AudioClip clip)
     {
         if (ambience == null) return;
@@ -81,10 +80,9 @@ public class SceneAudio : MonoBehaviour
         else muffle.cutoffFrequency = 22000f;
     }
 
+    // Plays the button click sound.
     void PlayClick()
     {
-        // The first time: make an object that plays the clicks. DontDestroyOnLoad keeps it when a new scene
-        // loads, so the click of a button like Play is not cut off.
         if (clickPlayer == null)
         {
             clickPlayer = new GameObject("ClickSoundPlayer").AddComponent<AudioSource>();

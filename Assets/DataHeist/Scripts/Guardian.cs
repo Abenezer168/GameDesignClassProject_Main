@@ -1,17 +1,17 @@
 using UnityEngine;
 
 // The Central Security Guardian, the final boss of Level 3. It stands still behind an energy shield
-// (a solid wall that stops Kai) and repeats three attacks:
+// (a solid wall that stops the player) and repeats three attacks:
 //   1. Low shot      - its low cannon flashes orange, then fires along the floor.   JUMP over it.
 //   2. Overhead laser - a dashed line shows where the laser will be, then it fires. SLIDE under it.
 //   3. Core open     - the shield drops and the cyan core glows.                    Run in and PUNCH it (F).
-// After the core phase the shield comes back and pushes Kai back. Beat it to get the final Data Shard.
+// After the core phase the shield comes back and pushes the player back. Beat it to get the final Data Shard.
 public class Guardian : MonoBehaviour
 {
     public string bossName = "CENTRAL SECURITY GUARDIAN";
     public int health = 9;                // punches on the open core needed to beat it
     public int hitsPerOpening = 3;        // the core closes again after this many punches
-    public float startRange = 13f;        // the fight starts when Kai is this close
+    public float startRange = 13f;        // the fight starts when the player is this close
 
     [Header("Timing (seconds)")]
     public float warningTime = 0.9f;      // how long each attack is shown before it happens
@@ -41,21 +41,22 @@ public class Guardian : MonoBehaviour
     bool warned;                          // the current attack has been shown
     float flashTimer;
 
+    // Hides the laser and waits a moment before the first attack.
     void Start()
     {
         picture = GetComponent<SpriteRenderer>();
         maxHealth = health;
         laser.SetActive(false);
         laserPreview.SetActive(false);
-        timer = 1.5f;                     // a short wait before the first attack
+        timer = 1.5f;
     }
 
+    // Starts the fight when the player is close, then runs the current attack.
     void Update()
     {
         if (GameManager.instance.isGameOver) return;
         PlayerController player = GameManager.instance.player;
 
-        // Start the fight when Kai gets close.
         if (!fighting)
         {
             if (transform.position.x - player.transform.position.x > startRange) { picture.sprite = idleFrames[0]; return; }
@@ -74,10 +75,9 @@ public class Guardian : MonoBehaviour
         else CoreOpen(player);
     }
 
-    // ---------- 1. Low shot ----------
+    // Attack 1: the low cannon flashes, then fires along the floor (jump over it).
     void LowShot()
     {
-        // Warning: the low cannon flashes.
         if (!warned)
         {
             if (timer > 0f) { picture.sprite = idleFrames[(int)(Time.time * 4f) % idleFrames.Length]; return; }
@@ -87,7 +87,6 @@ public class Guardian : MonoBehaviour
         }
         if (timer > 0f) { picture.sprite = (int)(Time.time * 10f) % 2 == 0 ? lowWarningPicture : idleFrames[0]; return; }
 
-        // Fire along the floor.
         GameObject bullet = Instantiate(bulletPrefab, lowCannon.position, Quaternion.identity);
         bullet.GetComponent<Rigidbody2D>().linearVelocity = new Vector2(-8f, 0f);
         Destroy(bullet, 3f);
@@ -95,7 +94,7 @@ public class Guardian : MonoBehaviour
         NextStep(1, pause);
     }
 
-    // ---------- 2. Overhead laser ----------
+    // Attack 2: a dashed line shows where the laser will be, then it fires (slide under it).
     void Laser()
     {
         if (!warned)
@@ -125,7 +124,7 @@ public class Guardian : MonoBehaviour
         NextStep(2, pause);
     }
 
-    // ---------- 3. Core open ----------
+    // Attack 3: the shield drops and the core can be punched, then the shield comes back.
     void CoreOpen(PlayerController player)
     {
         if (!warned)
@@ -140,7 +139,7 @@ public class Guardian : MonoBehaviour
         picture.sprite = openFrames[(int)(Time.time * 6f) % openFrames.Length];
         if (timer > 0f && hitsThisOpening < hitsPerOpening) return;
 
-        // Close up: the shield comes back and pushes Kai back in front of it.
+        // The shield comes back and pushes the player back in front of it.
         shield.SetActive(true);
         GameManager.instance.PlaySound(shieldSound);
         float wallX = shield.transform.position.x - 0.8f;
@@ -149,6 +148,7 @@ public class Guardian : MonoBehaviour
         NextStep(0, pause);
     }
 
+    // Moves on to the next attack after a short wait.
     void NextStep(int next, float wait)
     {
         step = next;
@@ -156,7 +156,7 @@ public class Guardian : MonoBehaviour
         timer = wait;
     }
 
-    // Kai's punch calls this. It only hurts while the core is open.
+    // Called by the player's punch. It only hurts while the core is open.
     public void TakeHit()
     {
         if (step != 2 || shield.activeSelf || hitsThisOpening >= hitsPerOpening) return;

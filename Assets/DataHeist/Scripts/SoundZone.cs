@@ -8,12 +8,13 @@ public class SoundZone : MonoBehaviour
     public AudioClip newMusic;            // optional
     public AudioClip newAmbience;         // optional
 
-    bool done;                            // only do it once
+    bool done;
 
+    // Does its job once, when the player runs past.
     void Update()
     {
         if (done) return;
-        if (GameManager.instance.player.transform.position.x < transform.position.x) return;   // not here yet
+        if (GameManager.instance.player.transform.position.x < transform.position.x) return;
 
         done = true;
         GameManager.instance.PlaySound(sound);

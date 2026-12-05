@@ -6,9 +6,9 @@ public class SimpleAnimation : MonoBehaviour
     public Sprite[] frames;               // the pictures, in order
     public float framesPerSecond = 8f;
 
+    // Shows the picture for the current time. "%" starts again from the first picture after the last.
     void Update()
     {
-        // Which picture to show now. "%" starts again from the first picture after the last.
         int frame = (int)(Time.time * framesPerSecond) % frames.Length;
         GetComponent<SpriteRenderer>().sprite = frames[frame];
     }

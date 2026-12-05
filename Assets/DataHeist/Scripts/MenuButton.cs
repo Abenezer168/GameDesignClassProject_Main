@@ -21,6 +21,7 @@ public class MenuButton : MonoBehaviour, IPointerEnterHandler
         if (GetComponent<Button>().interactable) EventSystem.current.SetSelectedGameObject(gameObject);
     }
 
+    // Colors the button for selected, normal or locked.
     void Update()
     {
         bool selected = EventSystem.current != null && EventSystem.current.currentSelectedGameObject == gameObject;
