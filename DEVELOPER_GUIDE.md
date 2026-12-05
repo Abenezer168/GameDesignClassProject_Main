@@ -13,7 +13,6 @@ Everything the game uses is inside `Assets/DataHeist/`:
 ```
 Assets/DataHeist/
 ├── Audio/       Music, SFX, Ambience and CREDITS.txt
-├── Fonts/       PressStart2P pixel font and its license
 ├── Prefabs/     Bolt (bullet), Bomb, NoFriction (the player's physics material)
 ├── Scenes/      MainMenu (first scene), Level1, Level2, Level3, Ending, Shop, Options
 ├── Scripts/     all game scripts (see the table below)

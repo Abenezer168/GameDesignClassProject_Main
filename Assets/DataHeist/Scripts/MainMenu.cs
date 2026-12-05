@@ -32,8 +32,6 @@ public class MainMenu : MonoBehaviour
         public Sprite[] runFrames;
     }
 
-    public Text coinsText;
-
     [Header("Pages")]
     public GameObject homePage;
     public GameObject missionsPage;
@@ -84,10 +82,9 @@ public class MainMenu : MonoBehaviour
     string chosenScene;
     int openedFrame;
 
-    // Shows the coins and opens the right page.
+    // Opens the right page.
     void Start()
     {
-        coinsText.text = "COINS  " + SaveManager.GetTotalCoins();
         ShowMainButtons();
         if (nextMission != "")
         {
