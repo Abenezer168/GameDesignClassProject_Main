@@ -47,7 +47,7 @@ There are 15 scripts. Some scripts are used for a few similar objects; a drop-do
 | `SceneAudio.cs` | Music, ambience and button clicks, and (with Is Sound Zone ticked) the spots that play a sound or change the music |
 | `MainMenu.cs` | The home page, the Missions page and the Character page, loading scenes and quitting |
 | `MenuButton.cs` | The colors of the main menu buttons |
-| `ShopAndOptions.cs` | The Shop scene and the Options scene |
+| `ShopAndOptions.cs` | The Shop scene, and the Options scene with its Controls, Audio and Display tabs |
 | `ShutdownSequence.cs` | The shutdown screen at the end of The Final Shutdown |
 | `Ending.cs` | The ending and the credits |
 | `SimpleAnimation.cs` | Flip-book animation for coins, drones and bullets |

@@ -27,7 +27,7 @@ Level 2 unlocks after Level 1 is finished, and Level 3 unlocks after Level 2.
 - Coins, health coins and a double jump that unlocks after 30 coins
 - A Shop where coins can be spent on power-ups for the next run
 - Pause menu, Game Over and Level Complete screens
-- Options menu with music and sound volume
+- Options menu with three tabs: Controls (the keys), Audio (music and sound volume) and Display (fullscreen and screen size)
 - An ending with credits after Level 3
 
 ## Controls
