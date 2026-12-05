@@ -54,24 +54,47 @@ public class Guardian : MonoBehaviour
     // Starts the fight when the player is close, then runs the current attack.
     void Update()
     {
-        if (GameManager.instance.isGameOver) return;
+        if (GameManager.instance.isGameOver)
+        {
+            return;
+        }
         PlayerController player = GameManager.instance.player;
 
         if (!fighting)
         {
-            if (transform.position.x - player.transform.position.x > startRange) { picture.sprite = idleFrames[0]; return; }
+            if (transform.position.x - player.transform.position.x > startRange)
+            {
+                picture.sprite = idleFrames[0];
+                return;
+            }
             fighting = true;
         }
         GameManager.instance.ShowBossBar(bossName, health, maxHealth);
 
         flashTimer -= Time.deltaTime;
-        picture.color = flashTimer > 0f ? new Color(1f, 0.5f, 0.6f) : Color.white;
+        if (flashTimer > 0f)
+        {
+            picture.color = new Color(1f, 0.5f, 0.6f);
+        }
+        else
+        {
+            picture.color = Color.white;
+        }
 
         timer -= Time.deltaTime;
 
-        if (step == 0) LowShot();
-        else if (step == 1) Laser();
-        else CoreOpen(player);
+        if (step == 0)
+        {
+            LowShot();
+        }
+        else if (step == 1)
+        {
+            Laser();
+        }
+        else
+        {
+            CoreOpen(player);
+        }
     }
 
     // Attack 1: the low cannon flashes, then fires along the floor (jump over it).
@@ -79,12 +102,27 @@ public class Guardian : MonoBehaviour
     {
         if (!warned)
         {
-            if (timer > 0f) { picture.sprite = idleFrames[(int)(Time.time * 4f) % idleFrames.Length]; return; }
+            if (timer > 0f)
+            {
+                picture.sprite = idleFrames[(int)(Time.time * 4f) % idleFrames.Length];
+                return;
+            }
             warned = true;
             timer = warningTime;
             GameManager.instance.PlaySound(warningSound);
         }
-        if (timer > 0f) { picture.sprite = (int)(Time.time * 10f) % 2 == 0 ? lowWarningPicture : idleFrames[0]; return; }
+        if (timer > 0f)
+        {
+            if ((int)(Time.time * 10f) % 2 == 0)
+            {
+                picture.sprite = lowWarningPicture;
+            }
+            else
+            {
+                picture.sprite = idleFrames[0];
+            }
+            return;
+        }
 
         GameObject bullet = Instantiate(bulletPrefab, lowCannon.position, Quaternion.identity);
         bullet.GetComponent<Rigidbody2D>().linearVelocity = new Vector2(-8f, 0f);
@@ -98,7 +136,11 @@ public class Guardian : MonoBehaviour
     {
         if (!warned)
         {
-            if (timer > 0f) { picture.sprite = idleFrames[(int)(Time.time * 4f) % idleFrames.Length]; return; }
+            if (timer > 0f)
+            {
+                picture.sprite = idleFrames[(int)(Time.time * 4f) % idleFrames.Length];
+                return;
+            }
             warned = true;
             timer = warningTime;
             laserPreview.SetActive(true);
@@ -117,7 +159,10 @@ public class Guardian : MonoBehaviour
             laser.SetActive(true);
             GameManager.instance.PlaySound(laserSound);
         }
-        if (timer > -laserTime) return;
+        if (timer > -laserTime)
+        {
+            return;
+        }
         laser.SetActive(false);
         NextStep(2, pause);
     }
@@ -127,7 +172,11 @@ public class Guardian : MonoBehaviour
     {
         if (!warned)
         {
-            if (timer > 0f) { picture.sprite = idleFrames[(int)(Time.time * 4f) % idleFrames.Length]; return; }
+            if (timer > 0f)
+            {
+                picture.sprite = idleFrames[(int)(Time.time * 4f) % idleFrames.Length];
+                return;
+            }
             warned = true;
             timer = coreTime;
             hitsThisOpening = 0;
@@ -135,13 +184,18 @@ public class Guardian : MonoBehaviour
             GameManager.instance.PlaySound(shieldSound);
         }
         picture.sprite = openFrames[(int)(Time.time * 6f) % openFrames.Length];
-        if (timer > 0f && hitsThisOpening < hitsPerOpening) return;
+        if (timer > 0f && hitsThisOpening < hitsPerOpening)
+        {
+            return;
+        }
 
         shield.SetActive(true);
         GameManager.instance.PlaySound(shieldSound);
         float wallX = shield.transform.position.x - 0.8f;
         if (player.transform.position.x > wallX)
+        {
             player.transform.position = new Vector3(wallX, player.transform.position.y, 0f);
+        }
         NextStep(0, pause);
     }
 
@@ -156,12 +210,18 @@ public class Guardian : MonoBehaviour
     // Called by the player's punch. It only hurts while the core is open.
     public void TakeHit()
     {
-        if (step != 2 || shield.activeSelf || hitsThisOpening >= hitsPerOpening) return;
+        if (step != 2 || shield.activeSelf || hitsThisOpening >= hitsPerOpening)
+        {
+            return;
+        }
         health -= 1;
         hitsThisOpening += 1;
         flashTimer = 0.15f;
         GameManager.instance.PlaySound(hitSound);
-        if (health > 0) return;
+        if (health > 0)
+        {
+            return;
+        }
 
         GameManager.instance.PlaySound(defeatedSound);
         GameManager.instance.HideBossBar();

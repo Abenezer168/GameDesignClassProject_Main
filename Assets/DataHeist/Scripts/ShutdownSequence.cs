@@ -10,15 +10,19 @@ public class ShutdownSequence : MonoBehaviour
     public GameObject panel;
     public RectTransform[] shardIcons;
     public RectTransform keyIcon;
-    public Text titleText, progressText;
+    public Text titleText;
+    public Text progressText;
     public RectTransform progressFill;
-    public AudioClip mergeSound, beepSound, successSound;
+    public AudioClip mergeSound;
+    public AudioClip beepSound;
+    public AudioClip successSound;
     public string endingScene = "Ending";
 
     bool playing;
     float time;
     float beepTimer;
-    bool merged, finished;
+    bool merged;
+    bool finished;
     Vector2[] startPositions;
 
     // Hides the shutdown screen until it is needed.
@@ -35,7 +39,10 @@ public class ShutdownSequence : MonoBehaviour
         panel.SetActive(true);
         keyIcon.gameObject.SetActive(false);
         startPositions = new Vector2[shardIcons.Length];
-        for (int i = 0; i < shardIcons.Length; i++) startPositions[i] = shardIcons[i].anchoredPosition;
+        for (int i = 0; i < shardIcons.Length; i++)
+        {
+            startPositions[i] = shardIcons[i].anchoredPosition;
+        }
         titleText.text = "DATA SHARDS SECURED  3 / 3";
         progressText.text = "";
         progressFill.localScale = new Vector3(0f, 1f, 1f);
@@ -44,7 +51,10 @@ public class ShutdownSequence : MonoBehaviour
     // Plays the shards joining, the upload and the success message, then loads the ending.
     void Update()
     {
-        if (!playing) return;
+        if (!playing)
+        {
+            return;
+        }
         time += Time.deltaTime;
 
         float join = Mathf.Clamp01((time - 0.6f) / 1.4f);
@@ -57,12 +67,18 @@ public class ShutdownSequence : MonoBehaviour
         if (time >= 2f && !merged)
         {
             merged = true;
-            foreach (RectTransform icon in shardIcons) icon.gameObject.SetActive(false);
+            foreach (RectTransform icon in shardIcons)
+            {
+                icon.gameObject.SetActive(false);
+            }
             keyIcon.gameObject.SetActive(true);
             titleText.text = "SHUTDOWN KEY ASSEMBLED";
             GameManager.instance.PlaySound(mergeSound);
         }
-        if (merged) keyIcon.localScale = Vector3.one * (1f + 0.08f * Mathf.Sin(time * 6f));
+        if (merged)
+        {
+            keyIcon.localScale = Vector3.one * (1f + 0.08f * Mathf.Sin(time * 6f));
+        }
 
         float upload = Mathf.Clamp01((time - 2.6f) / 3f);
         if (time >= 2.6f && !finished)
@@ -70,7 +86,11 @@ public class ShutdownSequence : MonoBehaviour
             progressFill.localScale = new Vector3(upload, 1f, 1f);
             progressText.text = "UPLOADING SHUTDOWN KEY...  " + Mathf.RoundToInt(upload * 100f) + "%";
             beepTimer -= Time.deltaTime;
-            if (beepTimer <= 0f) { beepTimer = 0.25f; GameManager.instance.PlaySound(beepSound); }
+            if (beepTimer <= 0f)
+            {
+                beepTimer = 0.25f;
+                GameManager.instance.PlaySound(beepSound);
+            }
         }
 
         if (upload >= 1f && !finished)
@@ -83,6 +103,9 @@ public class ShutdownSequence : MonoBehaviour
             SaveManager.SaveGameComplete();
         }
 
-        if (time >= 8.5f) SceneManager.LoadScene(endingScene);
+        if (time >= 8.5f)
+        {
+            SceneManager.LoadScene(endingScene);
+        }
     }
 }

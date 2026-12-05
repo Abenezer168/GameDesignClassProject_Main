@@ -463,6 +463,12 @@ MonoBehaviour:
   - {fileID: 8300000, guid: d84716b064c2347009728cebe337923d, type: 3}
   - {fileID: 8300000, guid: 493e233c62a5042efb2810edd6bbb384, type: 3}
   - {fileID: 8300000, guid: 811390d1fb1634185b4ef7eed58cb16f, type: 3}
+  shield: {fileID: 1945600786}
+  shieldTimerText: {fileID: 1421105015}
+  shieldTime: 5
+  shieldCooldownTime: 15
+  shieldOnSound: {fileID: 8300000, guid: 848bd5bd996814260b7bd9d48fc101a7, type: 3}
+  shieldOffSound: {fileID: 8300000, guid: 0874b0c0ddfc4495a19f8cde868089f4, type: 3}
 --- !u!61 &13088894
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3565,11 +3571,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 157603231}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cb0587c19558d4d17a2232b92ea4a1ec, type: 3}
+  m_Script: {fileID: 11500000, guid: 7a4fa014151504022bf9ee68f83e563e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GateWarning
+  m_EditorClassIdentifier: Assembly-CSharp::CoinGate
   gate: {fileID: 1303780028}
   warningText: {fileID: 1626924563}
+  isWarning: 1
 --- !u!61 &157603234
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -27941,11 +27948,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 1050131814}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cb0587c19558d4d17a2232b92ea4a1ec, type: 3}
+  m_Script: {fileID: 11500000, guid: 7a4fa014151504022bf9ee68f83e563e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GateWarning
+  m_EditorClassIdentifier: Assembly-CSharp::CoinGate
   gate: {fileID: 258417637}
   warningText: {fileID: 1626924563}
+  isWarning: 1
 --- !u!61 &1050131817
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -48472,12 +48480,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 1900002001}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0862278e5c92419595347aba9e6d1517, type: 3}
+  m_Script: {fileID: 11500000, guid: 44c96831cc75c4c8893db7e2d2629e53, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FallingObstacle
+  m_EditorClassIdentifier: Assembly-CSharp::Obstacle
   dropDistance: 4.5
   fallHeight: 4.5
   fallSpeed: 20
+  obstacleType: 1
 --- !u!1 &1900003001
 GameObject:
   m_ObjectHideFlags: 0
@@ -48628,12 +48637,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 1900003001}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0862278e5c92419595347aba9e6d1517, type: 3}
+  m_Script: {fileID: 11500000, guid: 44c96831cc75c4c8893db7e2d2629e53, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FallingObstacle
+  m_EditorClassIdentifier: Assembly-CSharp::Obstacle
   dropDistance: 4.5
   fallHeight: 4.5
   fallSpeed: 20
+  obstacleType: 1
 --- !u!1 &1900003006
 GameObject:
   m_ObjectHideFlags: 0
@@ -48784,12 +48794,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 1900003006}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0862278e5c92419595347aba9e6d1517, type: 3}
+  m_Script: {fileID: 11500000, guid: 44c96831cc75c4c8893db7e2d2629e53, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FallingObstacle
+  m_EditorClassIdentifier: Assembly-CSharp::Obstacle
   dropDistance: 4.5
   fallHeight: 4.5
   fallSpeed: 20
+  obstacleType: 1
 --- !u!1 &1900004001
 GameObject:
   m_ObjectHideFlags: 0
@@ -50150,7 +50161,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b251173f4db94d7c948c45049267474c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HealthCoin
+  m_EditorClassIdentifier: Assembly-CSharp::LevelObject
   healAmount: 2
   healSound: {fileID: 8300000, guid: 3ec25b31219214aedb0eb071a2bfd56a, type: 3}
 --- !u!1 &1900009001
@@ -50314,7 +50325,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b251173f4db94d7c948c45049267474c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HealthCoin
+  m_EditorClassIdentifier: Assembly-CSharp::LevelObject
   healAmount: 2
   healSound: {fileID: 8300000, guid: 3ec25b31219214aedb0eb071a2bfd56a, type: 3}
 --- !u!1 &1900009007
@@ -50478,7 +50489,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b251173f4db94d7c948c45049267474c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HealthCoin
+  m_EditorClassIdentifier: Assembly-CSharp::LevelObject
   healAmount: 2
   healSound: {fileID: 8300000, guid: 3ec25b31219214aedb0eb071a2bfd56a, type: 3}
 --- !u!1 &1900009013
@@ -50642,7 +50653,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b251173f4db94d7c948c45049267474c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HealthCoin
+  m_EditorClassIdentifier: Assembly-CSharp::LevelObject
   healAmount: 2
   healSound: {fileID: 8300000, guid: 3ec25b31219214aedb0eb071a2bfd56a, type: 3}
 --- !u!1 &1900009019
@@ -50806,7 +50817,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b251173f4db94d7c948c45049267474c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HealthCoin
+  m_EditorClassIdentifier: Assembly-CSharp::LevelObject
   healAmount: 2
   healSound: {fileID: 8300000, guid: 3ec25b31219214aedb0eb071a2bfd56a, type: 3}
 --- !u!1 &1900009025
@@ -50970,7 +50981,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b251173f4db94d7c948c45049267474c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HealthCoin
+  m_EditorClassIdentifier: Assembly-CSharp::LevelObject
   healAmount: 2
   healSound: {fileID: 8300000, guid: 3ec25b31219214aedb0eb071a2bfd56a, type: 3}
 --- !u!1 &1900009031
@@ -51134,7 +51145,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b251173f4db94d7c948c45049267474c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HealthCoin
+  m_EditorClassIdentifier: Assembly-CSharp::LevelObject
   healAmount: 2
   healSound: {fileID: 8300000, guid: 3ec25b31219214aedb0eb071a2bfd56a, type: 3}
 --- !u!1 &1900009037
@@ -51298,7 +51309,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b251173f4db94d7c948c45049267474c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HealthCoin
+  m_EditorClassIdentifier: Assembly-CSharp::LevelObject
   healAmount: 2
   healSound: {fileID: 8300000, guid: 3ec25b31219214aedb0eb071a2bfd56a, type: 3}
 --- !u!1 &1900009043
@@ -51462,7 +51473,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b251173f4db94d7c948c45049267474c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HealthCoin
+  m_EditorClassIdentifier: Assembly-CSharp::LevelObject
   healAmount: 2
   healSound: {fileID: 8300000, guid: 3ec25b31219214aedb0eb071a2bfd56a, type: 3}
 --- !u!1 &1900009049
@@ -51626,7 +51637,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b251173f4db94d7c948c45049267474c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HealthCoin
+  m_EditorClassIdentifier: Assembly-CSharp::LevelObject
   healAmount: 2
   healSound: {fileID: 8300000, guid: 3ec25b31219214aedb0eb071a2bfd56a, type: 3}
 --- !u!1 &1903991603
@@ -53959,7 +53970,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fea9a22fec78f42fba569ee9e99a791b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ButtonSounds
+  m_EditorClassIdentifier: Assembly-CSharp::SceneAudio
   music: {fileID: 1258593013}
   ambience: {fileID: 801812701}
   clickSound: {fileID: 8300000, guid: 5d80a4372558849ba8332d319c701beb, type: 3}
@@ -54984,57 +54995,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!1 &2036600400
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2036600402}
-  - component: {fileID: 2036600401}
-  m_Layer: 0
-  m_Name: ShieldManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &2036600401
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2036600400}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ee8b43800a42047b78ef857c1c0a72be, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerShieldAbility
-  player: {fileID: 13088893}
-  shield: {fileID: 1945600786}
-  shieldTimerText: {fileID: 1421105015}
-  shieldTime: 5
-  cooldownTime: 15
-  shieldOnSound: {fileID: 8300000, guid: 848bd5bd996814260b7bd9d48fc101a7, type: 3}
-  shieldOffSound: {fileID: 8300000, guid: 0874b0c0ddfc4495a19f8cde868089f4, type: 3}
---- !u!4 &2036600402
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2036600400}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2040569264
 GameObject:
   m_ObjectHideFlags: 0
@@ -57252,5 +57212,4 @@ SceneRoots:
   - {fileID: 1989314825}
   - {fileID: 801812702}
   - {fileID: 1945600789}
-  - {fileID: 2036600402}
   - {fileID: 1750912844}
