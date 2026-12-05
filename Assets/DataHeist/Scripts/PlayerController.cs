@@ -7,7 +7,7 @@ using UnityEngine.UI;
 // Cipher and Titan also have an ability on the W key.
 public class PlayerController : MonoBehaviour
 {
-    // The pictures of one character. [System.Serializable] lets the Inspector show and edit the list.
+    // The pictures of one character. [System.Serializable] lets the Inspector show the list.
     [System.Serializable]
     public class CharacterLook
     {
@@ -29,7 +29,7 @@ public class PlayerController : MonoBehaviour
     public float waterGravity = 1.5f;    // gravity in water (lower = sink slower)
 
     [Header("Punching (F key)")]
-    public float punchRange = 0.8f;      // size of the punch (a circle in front of Kai)
+    public float punchRange = 0.8f;      // size of the punch (a circle in front of the player)
     public float punchTime = 0.3f;       // how long the punch pictures show
 
     [Header("Health")]
@@ -43,7 +43,7 @@ public class PlayerController : MonoBehaviour
     public bool shieldActive;            // true while the force field is on: no damage
     public bool hasMagnet;               // pulls nearby coins
     public bool hasBoots;                // double jump from the start
-    public float magnetRange = 4f;       // how close a coin must be to fly to Kai
+    public float magnetRange = 4f;       // how close a coin must be to fly to the player
 
     [Header("Character (picked in the menu)")]
     public string characterName = "Kai";
@@ -69,7 +69,6 @@ public class PlayerController : MonoBehaviour
     public AudioClip jumpSound, doubleJumpSound, slideSound, punchSound, hurtSound, shieldSound, landSound;
     public AudioClip[] footstepSounds;   // a few different steps, one is picked at random
 
-    // Private: only this script uses these.
     Rigidbody2D rb;                      // physics body
     BoxCollider2D box;                   // hit box
     SpriteRenderer picture;              // draws the player
@@ -82,6 +81,7 @@ public class PlayerController : MonoBehaviour
     float overrideTimer;                 // > 0 while Cipher's pulse is on
     float effectTimer;                   // > 0 while Titan's shockwave ring shows
 
+    // Sets up health, Shop items and the chosen character's pictures.
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -114,6 +114,7 @@ public class PlayerController : MonoBehaviour
         abilityText.color = characterName == "Cipher" ? new Color(0.14f, 0.86f, 0.91f) : new Color(1f, 0.54f, 0.3f);
     }
 
+    // Reads the keys, updates the timers and checks for falling off the roofs.
     void Update()
     {
         // Run over: freeze the player.
@@ -148,8 +149,7 @@ public class PlayerController : MonoBehaviour
         // Stand up when the slide is over and there is room.
         if (sliding && slideTimer <= 0f && CanStandUp()) StopSlide();
 
-        // Coin Magnet: every coin close to Kai flies towards him.
-        // Cipher's pulse also pulls in coins.
+        // The Coin Magnet and Cipher's pulse pull in nearby coins.
         if (hasMagnet || overrideTimer > 0f) PullCoins();
 
         ShowAbility();
@@ -160,7 +160,7 @@ public class PlayerController : MonoBehaviour
         Animate();
     }
 
-    // Physics step: always move to the right (slower in water).
+    // Always moves to the right (slower in water).
     void FixedUpdate()
     {
         if (GameManager.instance.isGameOver) return;
@@ -169,8 +169,7 @@ public class PlayerController : MonoBehaviour
         rb.linearVelocity = new Vector2(speed, rb.linearVelocity.y);
     }
 
-    // ---------- Moves ----------
-
+    // Jumps, double jumps, or swims up in water.
     void Jump()
     {
         // In water a jump is a swim stroke (as many as you like).
@@ -193,17 +192,18 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    // Shrinks the hit box so the player fits under things.
     void StartSlide()
     {
         if (!onGround || sliding) return;
         sliding = true;
         slideTimer = slideTime;
-        // Shrink the hit box to 45% height so the player fits under things.
         box.size = new Vector2(standSize.x, standSize.y * 0.45f);
         box.offset = new Vector2(0f, box.size.y / 2f);
         GameManager.instance.PlaySound(slideSound);
     }
 
+    // Puts the hit box back to standing size.
     void StopSlide()
     {
         sliding = false;
@@ -218,33 +218,31 @@ public class PlayerController : MonoBehaviour
         return !Physics2D.OverlapBox(above, new Vector2(standSize.x * 0.9f, standSize.y * 0.5f), 0f, ceilingLayers);
     }
 
-    // Punch: hits every bodyguard (and the Level 3 Guardian) inside a small circle just in front of Kai.
+    // Hits every bodyguard (and the Level 3 Guardian) inside a small circle in front of the player.
     void Punch()
     {
         if (punchTimer > 0f || sliding) return;   // one punch at a time
         punchTimer = punchTime;
         GameManager.instance.PlaySound(punchSound);
 
-        Vector2 fist = (Vector2)transform.position + new Vector2(0.7f, 0.7f);   // in front of Kai, at chest height
+        Vector2 fist = (Vector2)transform.position + new Vector2(0.7f, 0.7f);   // in front, at chest height
         foreach (Collider2D thing in Physics2D.OverlapCircleAll(fist, punchRange))
         {
             Bodyguard guard = thing.GetComponent<Bodyguard>();
             if (guard != null) guard.TakeHit();
-            Guardian guardian = thing.GetComponent<Guardian>();   // Level 3 boss: only hurt while its core is open
+            Guardian guardian = thing.GetComponent<Guardian>();
             if (guardian != null) guardian.TakeHit();
         }
     }
 
-    // ---------- Abilities (W) ----------
-
+    // The W key: Cipher's System Override or Titan's Power Strike.
     void UseAbility()
     {
         if (abilityRecharge > 0f) return;   // still recharging
 
         if (characterName == "Cipher")
         {
-            // System Override: for a few seconds, nearby drones, turrets and lasers stop working
-            // (EnemyController and LaserBeam ask IsSwitchedOff() every frame).
+            // EnemyController and LaserBeam ask IsSwitchedOff() every frame.
             overrideTimer = overrideTime;
             abilityRecharge = overrideCooldown;
             GameManager.instance.PlaySound(overrideSound);
@@ -253,7 +251,7 @@ public class PlayerController : MonoBehaviour
     }
 
     // Titan's Power Strike: a punch that counts twice, with a shockwave that knocks out drones and
-    // gunners and breaks trash cans and barriers in front of him.
+    // guards and breaks trash cans and barriers in front.
     void PowerStrike()
     {
         abilityRecharge = strikeCooldown;
@@ -270,7 +268,7 @@ public class PlayerController : MonoBehaviour
             Guardian guardian = thing.GetComponent<Guardian>();
             if (guardian != null) { guardian.TakeHit(); guardian.TakeHit(); }   // only counts while its core is open
             if (thing.GetComponent<EnemyController>() != null) Destroy(thing.gameObject);
-            if (thing.name == "TrashCan" || thing.name == "Barrier")    // the barriers it can break
+            if (thing.name == "TrashCan" || thing.name == "Barrier")
             {
                 Destroy(thing.gameObject);
                 GameManager.instance.PlaySound(breakSound);
@@ -284,12 +282,12 @@ public class PlayerController : MonoBehaviour
         return overrideTimer > 0f && Vector2.Distance(position, transform.position) < overrideRange;
     }
 
-    // The ring picture and the HUD line for the ability.
+    // Shows the ability's ring picture and its HUD line.
     void ShowAbility()
     {
         if (characterName == "Kai") return;
 
-        // Cipher: a cyan ring the size of the pulse. Titan: an orange ring that grows in front of him.
+        // Cipher: a cyan ring the size of the pulse. Titan: an orange ring that grows in front.
         if (overrideTimer > 0f)
         {
             abilityEffect.gameObject.SetActive(true);
@@ -314,7 +312,7 @@ public class PlayerController : MonoBehaviour
         else abilityText.text = ability + " READY  [W]";
     }
 
-    // Coin Magnet: move each coin that is close a little closer to Kai every frame.
+    // Moves each nearby coin a little closer to the player every frame.
     void PullCoins()
     {
         Vector3 chest = transform.position + new Vector3(0f, 0.6f, 0f);
@@ -325,9 +323,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    // ---------- Touching things ----------
-
-    // Unity calls this when the player touches a trigger. The tag says what it is.
+    // Called when the player touches a trigger. The tag says what it is.
     void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Coin")) { Destroy(other.gameObject); GameManager.instance.AddCoin(); }
@@ -340,14 +336,14 @@ public class PlayerController : MonoBehaviour
         if (other.gameObject.layer == LayerMask.NameToLayer("Water")) { inWater = true; rb.gravityScale = waterGravity; }
     }
 
-    // Unity calls this when the player stops touching a trigger.
+    // Stops swimming when the player leaves the water.
     void OnTriggerExit2D(Collider2D other)
     {
         if (other.gameObject.layer == LayerMask.NameToLayer("Water")) { inWater = false; rb.gravityScale = normalGravity; }
     }
 
-    // A bodyguard's punch. It does not use the health bar: each bodyguard counts his own punches
-    // (5 = Kai is knocked out). Returns false if the Shield blocked the punch.
+    // A bodyguard's punch. It does not use the health bar: each bodyguard counts his own punches.
+    // Returns false if the Shield blocked the punch.
     public bool HitByBodyguard()
     {
         if (shieldActive) { GameManager.instance.PlaySound(shieldSound); return false; }
@@ -370,9 +366,7 @@ public class PlayerController : MonoBehaviour
         if (playerHealth <= 0) GameManager.instance.GameOver("Out of health!");
     }
 
-    // ---------- Pictures ----------
-
-    // Pick the pictures for what the player is doing, then flip through them like a flip book.
+    // Picks the pictures for what the player is doing and flips through them like a flip book.
     void Animate()
     {
         Sprite[] frames = runFrames;

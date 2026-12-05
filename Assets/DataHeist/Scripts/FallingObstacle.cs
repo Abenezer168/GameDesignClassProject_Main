@@ -10,20 +10,21 @@ public class FallingObstacle : MonoBehaviour
 
     Vector3 startPosition;
 
+    // Remembers where the block starts.
     void Start()
     {
         startPosition = transform.position;
     }
 
+    // Drops the block when the player gets close.
     void Update()
     {
-        // Wait until the player is close.
         float playerX = GameManager.instance.player.transform.position.x;
         float distance = transform.position.x - playerX;
         if (distance >= dropDistance) return;
 
         // Let go of the cable (a child object), so it stays hanging.
-        transform.DetachChildren();   // built-in Unity function: unhooks the cable so it stays up while the block falls
+        transform.DetachChildren();
 
         // Fall a little each frame; MoveTowards stops exactly on the roof.
         Vector3 roof = startPosition + new Vector3(0f, -fallHeight, 0f);

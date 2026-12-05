@@ -20,6 +20,7 @@ public class EnemyController : MonoBehaviour
     float shootTimer;
     SpriteRenderer picture;
 
+    // Remembers the start position.
     void Start()
     {
         startPosition = transform.position;
@@ -27,17 +28,15 @@ public class EnemyController : MonoBehaviour
         shootTimer = 0.5f;                // the first shot also gets its red warning flash
     }
 
+    // Moves the enemy and shoots at the player when they are in range.
     void Update()
     {
-        // Where the player is, and how far the player is in front of this enemy.
         float playerX = GameManager.instance.player.transform.position.x;
         float distance = transform.position.x - playerX;
 
-        // ---------- Move ----------
-        // A scout drone floats left/right (1 unit) and up/down (0.15 units). Mathf.Sin goes smoothly from -1 to 1.
+        // Only the scout drone moves: it floats left/right and a little up/down.
         if (enemyType == EnemyType.ScoutDrone)
             transform.position = startPosition + new Vector3(Mathf.Sin(Time.time * 2f), Mathf.Sin(Time.time * 3f) * 0.15f, 0f);
-        // GUNNER (Guard): no move line, so the gunner stands still. The bomber also stays in place.
 
         // Switched off by Cipher's System Override: no shooting, shown in dim cyan.
         if (GameManager.instance.player.IsSwitchedOff(transform.position))
@@ -47,10 +46,7 @@ public class EnemyController : MonoBehaviour
             return;
         }
 
-        // ---------- Shoot ----------
-        // GUNNER (Guard): everything below is the gunner's shooting code. It is the "normal" shooter,
-        // so it uses these shared lines with no extra gunner-only code.
-        // Shoot while the player is 6 to 13 units in front (on screen). The bomber: 0 to 12.
+        // Shoot while the player is 6 to 13 units in front (on screen). Bombers and turrets: 0 to 12.
         float nearest = 6f;
         float farthest = 13f;
         if (enemyType == EnemyType.Bomber || enemyType == EnemyType.Turret) { nearest = 0f; farthest = 12f; }
@@ -60,16 +56,14 @@ public class EnemyController : MonoBehaviour
         bool aboutToShoot = shootTimer < 0.4f && (int)(Time.time * 12f) % 2 == 0;
         picture.color = aboutToShoot ? new Color(1f, 0.35f, 0.35f) : Color.white;
 
-        // Wait for the timer (the gunner's Shoot Interval is 2 seconds in the Inspector).
         shootTimer -= Time.deltaTime;
         if (shootTimer > 0f) return;
         shootTimer = shootInterval;
 
-        // Make a copy of the bullet at the fire point (for the gunner: a Bolt at chest height).
         GameObject bullet = Instantiate(bulletPrefab, firePoint.position, Quaternion.identity);
         GameManager.instance.PlaySound(shootSound);
 
-        // Normal bullets (gunner and scout drone) fly straight left. Bombs fall straight down and vanish at the roof.
+        // Bullets fly straight left. Bombs and turret shots go straight down and vanish above the roof.
         Vector2 velocity = new Vector2(-7.5f, 0f);
         float lifetime = 4f;
         if (enemyType == EnemyType.Bomber) { velocity = new Vector2(0f, -6f); lifetime = 0.32f; }

@@ -40,7 +40,7 @@ public class CharacterSelect : MonoBehaviour
     int index;                            // the chosen card
     int openedFrame;                      // the frame the page opened (its keys wait one frame)
 
-    // Called by MainMenu. Starts on the character picked last time (if it is unlocked).
+    // Opens the page for a mission. Starts on the character picked last time (if it is unlocked).
     public void Open(string level, string missionTitle)
     {
         sceneName = level;
@@ -52,8 +52,10 @@ public class CharacterSelect : MonoBehaviour
         Refresh();
     }
 
+    // True if character number i can be played.
     bool IsUnlocked(int i) { return SaveManager.IsCharacterUnlocked(characters[i].name); }
 
+    // Handles the keys and animates the chosen character's card.
     void Update()
     {
         Keyboard key = Keyboard.current;
@@ -74,15 +76,16 @@ public class CharacterSelect : MonoBehaviour
         }
     }
 
-    // Clicking a card (its Button sends the card number), the arrow keys, BACK and PLAY GAME.
+    // Clicking a card (its Button sends the card number), the arrow keys and BACK.
     public void Choose(int i) { index = i; Refresh(); }
     public void Previous() { if (index > 0) { index--; Refresh(); } }
     public void Next() { if (index < characters.Length - 1) { index++; Refresh(); } }
     public void Back() { mainMenu.ShowMissionsAt(sceneName); }
 
+    // PLAY GAME: saves the character and loads the mission.
     public void Play()
     {
-        if (!IsUnlocked(index)) return;   // a locked character can't start a mission
+        if (!IsUnlocked(index)) return;
         SaveManager.SetCharacter(characters[index].name);
         buttonManager.LoadGameScene(sceneName);
     }

@@ -1,9 +1,9 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-// A security gate that only lets Kai through with enough coins collected in this run.
+// A security gate that only lets the player through with enough coins collected in this run.
 // Enough coins: the gate opens. Not enough: Game Over.
-// The force field is red while Kai doesn't have enough coins and turns green when he does.
+// The force field is red without enough coins and green with enough.
 public class CoinGate : MonoBehaviour
 {
     public int requiredCoins = 50;
@@ -16,19 +16,19 @@ public class CoinGate : MonoBehaviour
     bool opened;
     float openTimer;                      // the field fades out after opening
 
+    // Shows the price on the sign.
     void Start()
     {
         priceText.text = requiredCoins.ToString();
     }
 
+    // Colors the gate red or green, and fades it out after it opens.
     void Update()
     {
-        // Red or green, depending on the coins collected so far.
         bool enough = GameManager.instance.coinCount >= requiredCoins;
         Color color = enough ? green : red;
         priceText.color = color;
 
-        // After opening, fade the field out over half a second.
         if (opened)
         {
             openTimer += Time.deltaTime;
@@ -38,6 +38,7 @@ public class CoinGate : MonoBehaviour
         foreach (SpriteRenderer part in glowParts) part.color = color;
     }
 
+    // Opens the gate, or ends the run if there are not enough coins.
     void OnTriggerEnter2D(Collider2D other)
     {
         if (opened || !other.CompareTag("Player")) return;

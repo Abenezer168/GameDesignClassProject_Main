@@ -2,13 +2,12 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-// The Shield bought in the Shop. Press E during a run: a force field covers Kai for 5 seconds
+// The Shield bought in the Shop. Press E during a run: a force field covers the player for 5 seconds
 // and blocks every hit. After that it needs 15 seconds to recharge before E works again.
-// The text under the health bar shows the seconds left, the recharge, or "READY".
 public class PlayerShieldAbility : MonoBehaviour
 {
     public PlayerController player;
-    public GameObject shield;             // the bubble picture that covers Kai
+    public GameObject shield;             // the bubble picture that covers the player
     public Text shieldTimerText;          // "SHIELD 4s" on the HUD
 
     public float shieldTime = 5f;         // seconds the shield stays on
@@ -19,18 +18,18 @@ public class PlayerShieldAbility : MonoBehaviour
     float timer;                          // seconds of shield left
     float cooldown;                       // seconds of recharge left
 
+    // Hides the bubble, and the HUD text if no Shield was bought.
     void Start()
     {
         shield.SetActive(false);
-        // No Shield bought: hide the text, this script has nothing to do.
         shieldTimerText.gameObject.SetActive(player.hasShield);
     }
 
+    // Switches the shield on with E, counts it down and recharges it.
     void Update()
     {
         if (!player.hasShield) return;
 
-        // Recharge
         if (cooldown > 0f) cooldown -= Time.deltaTime;
 
         // E: switch the shield on (only when it is off and recharged).
@@ -59,7 +58,7 @@ public class PlayerShieldAbility : MonoBehaviour
         UpdateText();
     }
 
-    // LateUpdate runs after Kai has moved, so the bubble stays exactly on him.
+    // Keeps the bubble on the player (LateUpdate runs after the player has moved).
     void LateUpdate()
     {
         if (!shield.activeSelf) return;
@@ -70,17 +69,18 @@ public class PlayerShieldAbility : MonoBehaviour
         shield.GetComponent<SpriteRenderer>().enabled = !blink;
     }
 
+    // Shows the seconds left, the recharge or READY on the HUD.
     void UpdateText()
     {
         if (shield.activeSelf)
         {
             shieldTimerText.text = "SHIELD ON  " + Mathf.CeilToInt(timer) + "s";
-            shieldTimerText.color = new Color(0.55f, 1f, 1f);          // light blue
+            shieldTimerText.color = new Color(0.55f, 1f, 1f);
         }
         else if (cooldown > 0f)
         {
             shieldTimerText.text = "SHIELD RECHARGING  " + Mathf.CeilToInt(cooldown) + "s";
-            shieldTimerText.color = new Color(0.6f, 0.6f, 0.7f);       // grey
+            shieldTimerText.color = new Color(0.6f, 0.6f, 0.7f);
         }
         else
         {

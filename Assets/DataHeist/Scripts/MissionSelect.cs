@@ -42,27 +42,28 @@ public class MissionSelect : MonoBehaviour
     int index;                            // the mission in the middle
     int openedFrame;                      // the frame the page opened (its keys wait one frame)
 
-    // Called by PLAY GAME: start on the newest mission the player can play,
+    // Called by PLAY GAME: always starts on Mission 1,
     // or on startScene when coming back from the character page.
     public void Open(string startScene)
     {
         openedFrame = Time.frameCount;
         index = 0;
         for (int i = 0; i < missions.Length; i++)
-            if (IsUnlocked(i)) index = i;
-        for (int i = 0; i < missions.Length; i++)
             if (missions[i].sceneName == startScene) index = i;
         Refresh();
     }
 
+    // A mission unlocks when the one before it is complete.
     bool IsUnlocked(int i)
     {
         if (i == 0) return true;
         return SaveManager.HasDataShard(missions[i - 1].sceneName);
     }
 
+    // A mission is complete when its Data Shard is saved.
     bool IsComplete(int i) { return SaveManager.HasDataShard(missions[i].sceneName); }
 
+    // Handles the keys and makes the START tab pulse.
     void Update()
     {
         Keyboard key = Keyboard.current;
@@ -120,9 +121,9 @@ public class MissionSelect : MonoBehaviour
         shardsBarFill.localScale = new Vector3(shards / (float)missions.Length, 1f, 1f);
     }
 
+    // Fills in a small card next to the middle one, or hides it if there is no mission there.
     void ShowSideCard(int i, GameObject card, Text title, Text number, Text info, Image picture, GameObject lockIcon)
     {
-        // No mission on this side (the first or last one is in the middle): hide the card.
         if (i < 0 || i >= missions.Length) { card.SetActive(false); return; }
         card.SetActive(true);
         title.text = missions[i].title;

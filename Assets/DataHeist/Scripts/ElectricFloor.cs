@@ -1,8 +1,7 @@
 using UnityEngine;
 
 // A strip of electrified floor in the data center (Level 3). It repeats:
-//   off  -> sparks (a warning) -> on (hurts if Kai is standing on it) -> off ...
-// Jump over it while it is sparking or on.
+//   off  -> sparks (a warning) -> on (hurts the player standing on it) -> off ...
 public class ElectricFloor : MonoBehaviour
 {
     public float offTime = 1.4f;
@@ -18,12 +17,14 @@ public class ElectricFloor : MonoBehaviour
     float timer;
     bool playerOnIt;
 
+    // Sets the start delay, so strips next to each other are out of step.
     void Start()
     {
         picture = GetComponent<SpriteRenderer>();
         timer = -startDelay;
     }
 
+    // Moves through off, warning and on, and hurts the player while it is on.
     void Update()
     {
         // One full cycle lasts offTime + warningTime + onTime. "%" starts the count again after each cycle.
@@ -36,7 +37,7 @@ public class ElectricFloor : MonoBehaviour
         else if (!on) picture.sprite = warningFrames[(int)(Time.time * 12f) % warningFrames.Length];
         else picture.sprite = onFrames[(int)(Time.time * 16f) % onFrames.Length];
 
-        // Live and Kai is touching it: 1 damage (PlayerController's safe time stops it hurting every frame).
+        // PlayerController's safe time stops it hurting every frame.
         if (on && playerOnIt && !GameManager.instance.isGameOver)
         {
             PlayerController player = GameManager.instance.player;
@@ -46,6 +47,7 @@ public class ElectricFloor : MonoBehaviour
         }
     }
 
+    // Remembers whether the player is standing on the strip.
     void OnTriggerEnter2D(Collider2D other) { if (other.CompareTag("Player")) playerOnIt = true; }
     void OnTriggerExit2D(Collider2D other) { if (other.CompareTag("Player")) playerOnIt = false; }
 }

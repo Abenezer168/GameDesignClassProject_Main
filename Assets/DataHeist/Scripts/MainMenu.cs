@@ -21,6 +21,7 @@ public class MainMenu : MonoBehaviour
     // "static" keeps the value when the new scene loads.
     public static string nextMission = "";
 
+    // Shows the coins and opens the right page.
     void Start()
     {
         coinsText.text = "COINS  " + SaveManager.GetTotalCoins();
@@ -28,10 +29,9 @@ public class MainMenu : MonoBehaviour
         if (nextMission != "") { ShowCharacters(nextMission); nextMission = ""; }
     }
 
+    // Selects PLAY GAME again if nothing is selected, so the arrow keys always work on the home page.
     void Update()
     {
-        // If nothing is selected (for example after clicking the background), select PLAY GAME again,
-        // so the arrow keys always work on the home page.
         if (homePage.activeSelf && EventSystem.current.currentSelectedGameObject == null)
             EventSystem.current.SetSelectedGameObject(firstButton);
     }
@@ -39,7 +39,7 @@ public class MainMenu : MonoBehaviour
     // PLAY GAME button
     public void ShowMissions() { ShowMissionsAt(""); }
 
-    // The Missions page, with this mission in the middle ("" = the newest one). BACK on the character page uses it.
+    // The Missions page, with this mission in the middle ("" = Mission 1). BACK on the character page uses it.
     public void ShowMissionsAt(string sceneName)
     {
         homePage.SetActive(false);

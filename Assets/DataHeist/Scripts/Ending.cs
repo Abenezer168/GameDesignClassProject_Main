@@ -39,11 +39,11 @@ public class Ending : MonoBehaviour
     Color dawn = new Color(1f, 0.82f, 0.75f);
     float time;
 
+    // Plays the ending: fades, sunrise, captions, fireworks and credits. Any skip key returns to the menu.
     void Update()
     {
         time += Time.deltaTime;
 
-        // Skip
         Keyboard key = Keyboard.current;
         bool skip = key != null && (key.escapeKey.wasPressedThisFrame || key.enterKey.wasPressedThisFrame || key.spaceKey.wasPressedThisFrame);
         if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame) skip = true;
@@ -83,7 +83,7 @@ public class Ending : MonoBehaviour
             {
                 fireworks[i].localScale = Vector3.one * (0.3f + t);
                 Image burst = fireworks[i].GetComponent<Image>();
-                Color c = burst.color;            // keep its colour, only fade it
+                Color c = burst.color;
                 c.a = 1f - t / 1.2f;
                 burst.color = c;
             }
