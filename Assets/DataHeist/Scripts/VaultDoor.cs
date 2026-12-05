@@ -4,7 +4,7 @@ using UnityEngine;
 // without the keycard. Then it opens by itself.
 public class VaultDoor : MonoBehaviour
 {
-    public Sprite openPicture;            // the picture of the open door
+    public Sprite openPicture;
     public AudioClip openSound;
 
     bool isOpen;

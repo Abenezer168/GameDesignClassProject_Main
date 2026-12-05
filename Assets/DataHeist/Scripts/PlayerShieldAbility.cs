@@ -7,16 +7,16 @@ using UnityEngine.UI;
 public class PlayerShieldAbility : MonoBehaviour
 {
     public PlayerController player;
-    public GameObject shield;             // the bubble picture that covers the player
-    public Text shieldTimerText;          // "SHIELD 4s" on the HUD
+    public GameObject shield;
+    public Text shieldTimerText;
 
-    public float shieldTime = 5f;         // seconds the shield stays on
-    public float cooldownTime = 15f;      // seconds before it can be used again
+    public float shieldTime = 5f;
+    public float cooldownTime = 15f;
 
     public AudioClip shieldOnSound, shieldOffSound;
 
-    float timer;                          // seconds of shield left
-    float cooldown;                       // seconds of recharge left
+    float timer;
+    float cooldown;
 
     // Hides the bubble, and the HUD text if no Shield was bought.
     void Start()
@@ -32,7 +32,6 @@ public class PlayerShieldAbility : MonoBehaviour
 
         if (cooldown > 0f) cooldown -= Time.deltaTime;
 
-        // E: switch the shield on (only when it is off and recharged).
         bool pressedE = Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame;
         if (pressedE && !shield.activeSelf && cooldown <= 0f && !GameManager.instance.isGameOver)
         {
@@ -42,7 +41,6 @@ public class PlayerShieldAbility : MonoBehaviour
             GameManager.instance.PlaySound(shieldOnSound);
         }
 
-        // Shield is on: count down, then switch it off and start the recharge.
         if (shield.activeSelf)
         {
             timer -= Time.deltaTime;
@@ -64,7 +62,6 @@ public class PlayerShieldAbility : MonoBehaviour
         if (!shield.activeSelf) return;
         shield.transform.position = player.transform.position + new Vector3(0f, 0.75f, 0f);
 
-        // Blink during the last 1.5 seconds, so the player knows it is about to end.
         bool blink = timer < 1.5f && (int)(Time.time * 10f) % 2 == 0;
         shield.GetComponent<SpriteRenderer>().enabled = !blink;
     }

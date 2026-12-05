@@ -8,19 +8,18 @@ using UnityEngine.UI;
 // Keys: Left/Right = change mission, Enter/Space = start, Escape = back.
 public class MissionSelect : MonoBehaviour
 {
-    // One mission. [System.Serializable] lets the Inspector show and edit the list.
     [System.Serializable]
     public class Mission
     {
-        public string title;              // "NEON ROOFTOPS"
-        public string sceneName;          // "Level1"
+        public string title;
+        public string sceneName;
         [TextArea] public string description;
-        public int difficulty;            // 0 = easy, 1 = normal, 2 = hard
+        public int difficulty;
         public Sprite picture;
     }
 
     public Mission[] missions;
-    public MainMenu mainMenu;                   // for the back button
+    public MainMenu mainMenu;
 
     [Header("Middle card")]
     public Text titleText;
@@ -39,8 +38,8 @@ public class MissionSelect : MonoBehaviour
     public Text shardsText;
     public RectTransform shardsBarFill;
 
-    int index;                            // the mission in the middle
-    int openedFrame;                      // the frame the page opened (its keys wait one frame)
+    int index;
+    int openedFrame;
 
     // Called by PLAY GAME: always starts on Mission 1,
     // or on startScene when coming back from the character page.
@@ -67,13 +66,12 @@ public class MissionSelect : MonoBehaviour
     void Update()
     {
         Keyboard key = Keyboard.current;
-        if (key == null || Time.frameCount == openedFrame) return;   // ignore the key press that opened the page
+        if (key == null || Time.frameCount == openedFrame) return;
         if (key.leftArrowKey.wasPressedThisFrame || key.aKey.wasPressedThisFrame) Previous();
         if (key.rightArrowKey.wasPressedThisFrame || key.dKey.wasPressedThisFrame) Next();
         if (key.enterKey.wasPressedThisFrame || key.spaceKey.wasPressedThisFrame) StartMission();
         if (key.escapeKey.wasPressedThisFrame) mainMenu.ShowMainButtons();
 
-        // The START tab pulses gently on a mission you can play.
         if (IsUnlocked(index)) startText.color = Color.Lerp(Color.white, new Color(1f, 0.85f, 0.95f), (Mathf.Sin(Time.time * 4f) + 1f) / 2f);
     }
 
@@ -114,7 +112,6 @@ public class MissionSelect : MonoBehaviour
         ShowSideCard(index - 1, leftCard, leftTitle, leftNumber, leftInfo, leftPicture, leftLock);
         ShowSideCard(index + 1, rightCard, rightTitle, rightNumber, rightInfo, rightPicture, rightLock);
 
-        // Data Shards collected across the campaign.
         int shards = 0;
         for (int i = 0; i < missions.Length; i++) if (IsComplete(i)) shards++;
         shardsText.text = shards + " / " + missions.Length;

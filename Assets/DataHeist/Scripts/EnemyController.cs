@@ -11,10 +11,10 @@ public enum EnemyType { ScoutDrone, Guard, Bomber, Turret }
 public class EnemyController : MonoBehaviour
 {
     public EnemyType enemyType;
-    public GameObject bulletPrefab;       // Bolt (or Bomb for the bomber)
-    public Transform firePoint;           // where bullets appear
-    public float shootInterval = 1.45f;   // seconds between shots
-    public AudioClip shootSound;          // played for each shot
+    public GameObject bulletPrefab;
+    public Transform firePoint;
+    public float shootInterval = 1.45f;
+    public AudioClip shootSound;
 
     Vector3 startPosition;
     float shootTimer;
@@ -25,7 +25,7 @@ public class EnemyController : MonoBehaviour
     {
         startPosition = transform.position;
         picture = GetComponent<SpriteRenderer>();
-        shootTimer = 0.5f;                // the first shot also gets its red warning flash
+        shootTimer = 0.5f;
     }
 
     // Moves the enemy and shoots at the player when they are in range.
@@ -34,25 +34,21 @@ public class EnemyController : MonoBehaviour
         float playerX = GameManager.instance.player.transform.position.x;
         float distance = transform.position.x - playerX;
 
-        // Only the scout drone moves: it floats left/right and a little up/down.
         if (enemyType == EnemyType.ScoutDrone)
             transform.position = startPosition + new Vector3(Mathf.Sin(Time.time * 2f), Mathf.Sin(Time.time * 3f) * 0.15f, 0f);
 
-        // Switched off by Cipher's System Override: no shooting, shown in dim cyan.
         if (GameManager.instance.player.IsSwitchedOff(transform.position))
         {
             picture.color = new Color(0.3f, 0.8f, 0.9f, 0.6f);
-            shootTimer = Mathf.Max(shootTimer, 0.5f);   // a warning flash again before the next shot
+            shootTimer = Mathf.Max(shootTimer, 0.5f);
             return;
         }
 
-        // Shoot while the player is 6 to 13 units in front (on screen). Bombers and turrets: 0 to 12.
         float nearest = 6f;
         float farthest = 13f;
         if (enemyType == EnemyType.Bomber || enemyType == EnemyType.Turret) { nearest = 0f; farthest = 12f; }
         if (distance < nearest || distance > farthest || GameManager.instance.isGameOver) { picture.color = Color.white; return; }
 
-        // Warning: flash red for the last 0.4 seconds before each shot, so the player can react.
         bool aboutToShoot = shootTimer < 0.4f && (int)(Time.time * 12f) % 2 == 0;
         picture.color = aboutToShoot ? new Color(1f, 0.35f, 0.35f) : Color.white;
 
@@ -63,13 +59,12 @@ public class EnemyController : MonoBehaviour
         GameObject bullet = Instantiate(bulletPrefab, firePoint.position, Quaternion.identity);
         GameManager.instance.PlaySound(shootSound);
 
-        // Bullets fly straight left. Bombs and turret shots go straight down and vanish above the roof.
         Vector2 velocity = new Vector2(-7.5f, 0f);
         float lifetime = 4f;
         if (enemyType == EnemyType.Bomber) { velocity = new Vector2(0f, -6f); lifetime = 0.32f; }
         if (enemyType == EnemyType.Turret) { velocity = new Vector2(0f, -9f); lifetime = 0.23f; bullet.transform.Rotate(0f, 0f, 90f); }
 
         bullet.GetComponent<Rigidbody2D>().linearVelocity = velocity;
-        Destroy(bullet, lifetime);        // remove it later so missed bullets don't pile up
+        Destroy(bullet, lifetime);
     }
 }

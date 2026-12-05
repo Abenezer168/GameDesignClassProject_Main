@@ -4,9 +4,9 @@ using UnityEngine;
 // change the music (the boss fight) and change the background ambience (inside the tower).
 public class SoundZone : MonoBehaviour
 {
-    public AudioClip sound;               // optional
-    public AudioClip newMusic;            // optional
-    public AudioClip newAmbience;         // optional
+    public AudioClip sound;
+    public AudioClip newMusic;
+    public AudioClip newAmbience;
 
     bool done;
 

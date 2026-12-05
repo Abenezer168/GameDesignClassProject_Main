@@ -12,7 +12,6 @@ public class HealthCoin : MonoBehaviour
         if (!other.CompareTag("Player")) return;
         PlayerController player = other.GetComponent<PlayerController>();
 
-        // Never more than the main bar can hold.
         if (player.playerHealth < player.maxHealth)
             player.playerHealth = Mathf.Min(player.playerHealth + healAmount, player.maxHealth);
 

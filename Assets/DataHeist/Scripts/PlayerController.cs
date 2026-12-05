@@ -7,79 +7,78 @@ using UnityEngine.UI;
 // Cipher and Titan also have an ability on the W key.
 public class PlayerController : MonoBehaviour
 {
-    // The pictures of one character. [System.Serializable] lets the Inspector show the list.
     [System.Serializable]
     public class CharacterLook
     {
-        public string name;               // "Kai", "Cipher" or "Titan"
+        public string name;
         public Sprite[] runFrames, jumpFrames, fallFrames, slideFrames, punchFrames;
     }
 
     [Header("Running and jumping")]
-    public float moveSpeed = 7.5f;       // running speed (units per second)
-    public float jumpForce = 15.5f;      // upward speed of a jump
-    public float doubleJumpForce = 14f;  // upward speed of the double jump
-    public int coinsForDoubleJump = 30;  // coins needed to unlock the double jump
-    public bool canDoubleJump;           // true once enough coins are collected
-    public float slideTime = 0.6f;       // how long a slide lasts (seconds)
+    public float moveSpeed = 7.5f;
+    public float jumpForce = 15.5f;
+    public float doubleJumpForce = 14f;
+    public int coinsForDoubleJump = 30;
+    public bool canDoubleJump;
+    public float slideTime = 0.6f;
 
     [Header("Swimming")]
-    public float swimSpeed = 4f;         // speed in water
-    public float swimForce = 8f;         // upward speed of one swim stroke
-    public float waterGravity = 1.5f;    // gravity in water (lower = sink slower)
+    public float swimSpeed = 4f;
+    public float swimForce = 8f;
+    public float waterGravity = 1.5f;
 
     [Header("Punching (F key)")]
-    public float punchRange = 0.8f;      // size of the punch (a circle in front of the player)
-    public float punchTime = 0.3f;       // how long the punch pictures show
+    public float punchRange = 0.8f;
+    public float punchTime = 0.3f;
 
     [Header("Health")]
-    public int maxHealth = 3;            // health in one bar
-    public int healthBars = 1;           // 1, or 2 with the bar bought in the Shop
-    public int playerHealth;             // health right now
-    public float safeTime = 1.25f;       // can't be hurt again for this long after a hit
+    public int maxHealth = 3;
+    public int healthBars = 1;
+    public int playerHealth;
+    public float safeTime = 1.25f;
 
     [Header("Shop items (bought in the Shop, last one run)")]
-    public bool hasShield;               // E switches on a force field (see PlayerShieldAbility)
-    public bool shieldActive;            // true while the force field is on: no damage
-    public bool hasMagnet;               // pulls nearby coins
-    public bool hasBoots;                // double jump from the start
-    public float magnetRange = 4f;       // how close a coin must be to fly to the player
+    public bool hasShield;
+    public bool shieldActive;
+    public bool hasMagnet;
+    public bool hasBoots;
+    public float magnetRange = 4f;
 
     [Header("Character (picked in the menu)")]
     public string characterName = "Kai";
-    public CharacterLook[] looks;        // the pictures of each character
+    public CharacterLook[] looks;
 
     [Header("Abilities (W key)")]
-    public float overrideTime = 3f;      // Cipher's System Override: seconds the pulse lasts
-    public float overrideCooldown = 15f; // seconds before it can be used again
-    public float overrideRange = 8f;     // drones, turrets and lasers this close are switched off
-    public float strikeCooldown = 12f;   // Titan's Power Strike: seconds before it can be used again
-    public float strikeRange = 2.2f;     // size of the shockwave
-    public SpriteRenderer abilityEffect; // the cyan pulse / orange shockwave ring (a child of the player)
-    public Text abilityText;             // HUD line: "SYSTEM OVERRIDE  [W]  READY"
+    public float overrideTime = 3f;
+    public float overrideCooldown = 15f;
+    public float overrideRange = 8f;
+    public float strikeCooldown = 12f;
+    public float strikeRange = 2.2f;
+    public SpriteRenderer abilityEffect;
+    public Text abilityText;
     public AudioClip overrideSound, strikeSound, breakSound;
 
     [Header("Ground check")]
-    public Transform groundCheck;        // empty object at the player's feet
-    public LayerMask groundLayer;        // what counts as ground (the rooftops)
-    public LayerMask ceilingLayers;      // what can block standing up after a slide
+    public Transform groundCheck;
+    public LayerMask groundLayer;
+    public LayerMask ceilingLayers;
 
     [Header("Pictures and sounds")]
     public Sprite[] runFrames, jumpFrames, fallFrames, slideFrames, punchFrames;
     public AudioClip jumpSound, doubleJumpSound, slideSound, punchSound, hurtSound, shieldSound, landSound;
-    public AudioClip[] footstepSounds;   // a few different steps, one is picked at random
+    public AudioClip[] footstepSounds;
 
-    Rigidbody2D rb;                      // physics body
-    BoxCollider2D box;                   // hit box
-    SpriteRenderer picture;              // draws the player
-    Vector2 standSize;                   // hit box size when standing
-    float normalGravity;                 // gravity on the roof
+    Rigidbody2D rb;
+    BoxCollider2D box;
+    SpriteRenderer picture;
+    Vector2 standSize;
+    float normalGravity;
     bool onGround, usedDoubleJump, sliding, inWater;
     float airTimer, slideTimer, hurtTimer, punchTimer, animationTimer, redFlashTimer;
-    int lastFrame;                       // the picture shown last frame (for the footsteps)
-    float abilityRecharge;               // seconds until W works again
-    float overrideTimer;                 // > 0 while Cipher's pulse is on
-    float effectTimer;                   // > 0 while Titan's shockwave ring shows
+    int lastFrame;
+    float abilityRecharge;
+    float overrideTimer;
+    float effectTimer;
 
     // Sets up health, Shop items and the chosen character's pictures.
     void Start()
@@ -90,17 +89,14 @@ public class PlayerController : MonoBehaviour
         standSize = box.size;
         normalGravity = rb.gravityScale;
 
-        // 1 health bar, plus 1 if one was bought in the Shop.
         healthBars = 1;
         if (SaveManager.HasItem("HealthBar")) healthBars = 2;
         playerHealth = maxHealth * healthBars;
 
-        // The other things bought in the Shop.
         hasShield = SaveManager.HasItem("Shield");
         hasMagnet = SaveManager.HasItem("Magnet");
         hasBoots = SaveManager.HasItem("Boots");
 
-        // The character picked in the menu (Kai if that one is still locked): use its pictures.
         characterName = SaveManager.GetCharacter();
         if (!SaveManager.IsCharacterUnlocked(characterName)) characterName = "Kai";
         foreach (CharacterLook look in looks)
@@ -110,23 +106,20 @@ public class PlayerController : MonoBehaviour
             slideFrames = look.slideFrames; punchFrames = look.punchFrames;
         }
         abilityEffect.gameObject.SetActive(false);
-        abilityText.gameObject.SetActive(characterName != "Kai");   // Kai has no W ability
+        abilityText.gameObject.SetActive(characterName != "Kai");
         abilityText.color = characterName == "Cipher" ? new Color(0.14f, 0.86f, 0.91f) : new Color(1f, 0.54f, 0.3f);
     }
 
     // Reads the keys, updates the timers and checks for falling off the roofs.
     void Update()
     {
-        // Run over: freeze the player.
         if (GameManager.instance.isGameOver) { rb.simulated = false; return; }
 
-        // Standing on a roof? (ground under the feet and not moving up)
         bool wasOnGround = onGround;
         onGround = Physics2D.OverlapBox(groundCheck.position, new Vector2(0.5f, 0.1f), 0f, groundLayer) && rb.linearVelocity.y <= 0.1f;
-        if (onGround && !wasOnGround && airTimer > 0.3f) GameManager.instance.PlaySound(landSound);   // landed after a jump
+        if (onGround && !wasOnGround && airTimer > 0.3f) GameManager.instance.PlaySound(landSound);
         if (onGround) { airTimer = 0f; usedDoubleJump = false; }
 
-        // Timers
         airTimer += Time.deltaTime;
         slideTimer -= Time.deltaTime;
         hurtTimer -= Time.deltaTime;
@@ -136,25 +129,20 @@ public class PlayerController : MonoBehaviour
         overrideTimer -= Time.deltaTime;
         effectTimer -= Time.deltaTime;
 
-        // Double jump: with Rocket Boots, or after collecting 30 coins.
         canDoubleJump = hasBoots || GameManager.instance.coinCount >= coinsForDoubleJump;
 
-        // Keys: Space/Up = jump, S/Down = slide, F = punch
         Keyboard key = Keyboard.current;
         if (key != null && (key.spaceKey.wasPressedThisFrame || key.upArrowKey.wasPressedThisFrame)) Jump();
         if (key != null && (key.sKey.wasPressedThisFrame || key.downArrowKey.wasPressedThisFrame)) StartSlide();
         if (key != null && key.fKey.wasPressedThisFrame) Punch();
         if (key != null && key.wKey.wasPressedThisFrame) UseAbility();
 
-        // Stand up when the slide is over and there is room.
         if (sliding && slideTimer <= 0f && CanStandUp()) StopSlide();
 
-        // The Coin Magnet and Cipher's pulse pull in nearby coins.
         if (hasMagnet || overrideTimer > 0f) PullCoins();
 
         ShowAbility();
 
-        // Fell into a gap between the roofs.
         if (transform.position.y < -9f) { playerHealth = 0; GameManager.instance.GameOver("You fell!"); }
 
         Animate();
@@ -172,19 +160,18 @@ public class PlayerController : MonoBehaviour
     // Jumps, double jumps, or swims up in water.
     void Jump()
     {
-        // In water a jump is a swim stroke (as many as you like).
         if (inWater) { rb.linearVelocity = new Vector2(swimSpeed, swimForce); GameManager.instance.PlaySound(jumpSound); return; }
 
-        if (sliding && !CanStandUp()) return;   // stuck under something
+        if (sliding && !CanStandUp()) return;
         StopSlide();
 
-        if (airTimer < 0.1f)   // on the ground (or just ran off an edge)
+        if (airTimer < 0.1f)
         {
             rb.linearVelocity = new Vector2(moveSpeed, jumpForce);
             airTimer = 1f;
             GameManager.instance.PlaySound(jumpSound);
         }
-        else if (canDoubleJump && !usedDoubleJump)   // in the air: double jump
+        else if (canDoubleJump && !usedDoubleJump)
         {
             rb.linearVelocity = new Vector2(moveSpeed, doubleJumpForce);
             usedDoubleJump = true;
@@ -221,11 +208,11 @@ public class PlayerController : MonoBehaviour
     // Hits every bodyguard (and the Level 3 Guardian) inside a small circle in front of the player.
     void Punch()
     {
-        if (punchTimer > 0f || sliding) return;   // one punch at a time
+        if (punchTimer > 0f || sliding) return;
         punchTimer = punchTime;
         GameManager.instance.PlaySound(punchSound);
 
-        Vector2 fist = (Vector2)transform.position + new Vector2(0.7f, 0.7f);   // in front, at chest height
+        Vector2 fist = (Vector2)transform.position + new Vector2(0.7f, 0.7f);
         foreach (Collider2D thing in Physics2D.OverlapCircleAll(fist, punchRange))
         {
             Bodyguard guard = thing.GetComponent<Bodyguard>();
@@ -238,11 +225,10 @@ public class PlayerController : MonoBehaviour
     // The W key: Cipher's System Override or Titan's Power Strike.
     void UseAbility()
     {
-        if (abilityRecharge > 0f) return;   // still recharging
+        if (abilityRecharge > 0f) return;
 
         if (characterName == "Cipher")
         {
-            // EnemyController and LaserBeam ask IsSwitchedOff() every frame.
             overrideTimer = overrideTime;
             abilityRecharge = overrideCooldown;
             GameManager.instance.PlaySound(overrideSound);
@@ -255,18 +241,18 @@ public class PlayerController : MonoBehaviour
     void PowerStrike()
     {
         abilityRecharge = strikeCooldown;
-        punchTimer = punchTime;              // shows the punch pictures
-        effectTimer = 0.35f;                 // shows the orange ring
+        punchTimer = punchTime;
+        effectTimer = 0.35f;
         GameManager.instance.PlaySound(strikeSound);
 
         Vector2 center = (Vector2)transform.position + new Vector2(1.2f, 0.7f);
         foreach (Collider2D thing in Physics2D.OverlapCircleAll(center, strikeRange))
         {
-            if (thing == null) continue;     // already destroyed by this strike
+            if (thing == null) continue;
             Bodyguard guard = thing.GetComponent<Bodyguard>();
-            if (guard != null) { guard.TakeHit(); if (guard.health > 0) guard.TakeHit(); }   // double damage
+            if (guard != null) { guard.TakeHit(); if (guard.health > 0) guard.TakeHit(); }
             Guardian guardian = thing.GetComponent<Guardian>();
-            if (guardian != null) { guardian.TakeHit(); guardian.TakeHit(); }   // only counts while its core is open
+            if (guardian != null) { guardian.TakeHit(); guardian.TakeHit(); }
             if (thing.GetComponent<EnemyController>() != null) Destroy(thing.gameObject);
             if (thing.name == "TrashCan" || thing.name == "Barrier")
             {
@@ -287,12 +273,11 @@ public class PlayerController : MonoBehaviour
     {
         if (characterName == "Kai") return;
 
-        // Cipher: a cyan ring the size of the pulse. Titan: an orange ring that grows in front.
         if (overrideTimer > 0f)
         {
             abilityEffect.gameObject.SetActive(true);
             abilityEffect.transform.position = transform.position + new Vector3(0f, 0.7f, 0f);
-            float grow = Mathf.Clamp01((overrideTime - overrideTimer) / 0.3f);   // grows in 0.3 seconds
+            float grow = Mathf.Clamp01((overrideTime - overrideTimer) / 0.3f);
             abilityEffect.transform.localScale = Vector3.one * overrideRange * grow;
             abilityEffect.color = new Color(0.14f, 0.86f, 0.91f, 0.55f + 0.2f * Mathf.Sin(Time.time * 10f));
         }
@@ -329,10 +314,9 @@ public class PlayerController : MonoBehaviour
         if (other.CompareTag("Coin")) { Destroy(other.gameObject); GameManager.instance.AddCoin(); }
         if (other.CompareTag("DataShard")) { Destroy(other.gameObject); GameManager.instance.CollectDataShard(); }
         if (other.CompareTag("Bullet")) { Destroy(other.gameObject); TakeDamage(); }
-        if (other.CompareTag("Enemy") && IsSwitchedOff(other.transform.position)) return;   // switched off by Cipher: harmless
+        if (other.CompareTag("Enemy") && IsSwitchedOff(other.transform.position)) return;
         if (other.CompareTag("Enemy") || other.CompareTag("Obstacle")) TakeDamage();
 
-        // The pool is on Unity's "Water" layer: start swimming.
         if (other.gameObject.layer == LayerMask.NameToLayer("Water")) { inWater = true; rb.gravityScale = waterGravity; }
     }
 
@@ -358,7 +342,6 @@ public class PlayerController : MonoBehaviour
         if (hurtTimer > 0f || GameManager.instance.isGameOver) return;
         hurtTimer = safeTime;
 
-        // While the Shield's force field is on, every hit is blocked.
         if (shieldActive) { GameManager.instance.PlaySound(shieldSound); return; }
 
         playerHealth -= 1;
@@ -372,20 +355,18 @@ public class PlayerController : MonoBehaviour
         Sprite[] frames = runFrames;
         if (punchTimer > 0f) frames = punchFrames;
         else if (sliding) frames = slideFrames;
-        else if (inWater) frames = jumpFrames;                                 // swim strokes
-        else if (!onGround && rb.linearVelocity.y > 0) frames = jumpFrames;   // going up
-        else if (!onGround) frames = fallFrames;                               // coming down
+        else if (inWater) frames = jumpFrames;
+        else if (!onGround && rb.linearVelocity.y > 0) frames = jumpFrames;
+        else if (!onGround) frames = fallFrames;
 
         animationTimer += Time.deltaTime;
-        int frame = (int)(animationTimer * 12f) % frames.Length;   // 12 pictures per second
+        int frame = (int)(animationTimer * 12f) % frames.Length;
         picture.sprite = frames[frame];
 
-        // Footsteps: a quiet step each time a foot touches the roof (run pictures 0 and 4).
         if (frames == runFrames && onGround && frame != lastFrame && (frame == 0 || frame == 4) && footstepSounds.Length > 0)
             GameManager.instance.PlaySound(footstepSounds[Random.Range(0, footstepSounds.Length)]);
         lastFrame = frame;
 
-        // Red for a moment after a bodyguard's punch.
         if (redFlashTimer > 0f) picture.color = new Color(1f, 0.4f, 0.4f);
         else picture.color = Color.white;
     }

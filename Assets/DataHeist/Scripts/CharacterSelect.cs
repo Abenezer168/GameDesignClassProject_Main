@@ -8,21 +8,20 @@ using UnityEngine.UI;
 // Keys: Left/Right = change character, Enter/Space = play, Escape = back to the missions.
 public class CharacterSelect : MonoBehaviour
 {
-    // One character. [System.Serializable] lets the Inspector show and edit the list.
     [System.Serializable]
     public class Character
     {
-        public string name;               // "Cipher" (the same name is saved and used by PlayerController)
-        public string ability;            // "SYSTEM OVERRIDE"
+        public string name;
+        public string ability;
         [TextArea] public string description;
-        public string unlockText;         // "COMPLETE MISSION 01"
-        public Color color;               // frame colour of the chosen card
-        public Sprite[] runFrames;        // the running pictures shown on the card
+        public string unlockText;
+        public Color color;
+        public Sprite[] runFrames;
     }
 
     public Character[] characters;
-    public ButtonManagerScript buttonManager;   // loads the scene
-    public MainMenu mainMenu;                   // for the back button
+    public ButtonManagerScript buttonManager;
+    public MainMenu mainMenu;
 
     [Header("Cards (one per character, in the same order)")]
     public Image[] cardFrames;
@@ -31,14 +30,14 @@ public class CharacterSelect : MonoBehaviour
     public GameObject[] cardLocks;
 
     [Header("Text")]
-    public Text missionText;              // "MISSION 03  -  THE FINAL SHUTDOWN"
-    public Text infoTitle;                // "CIPHER  /  SYSTEM OVERRIDE"
-    public Text infoText;                 // what the ability does
-    public Text playText;                 // "PLAY GAME" or "LOCKED"
+    public Text missionText;
+    public Text infoTitle;
+    public Text infoText;
+    public Text playText;
 
-    string sceneName;                     // the mission to load
-    int index;                            // the chosen card
-    int openedFrame;                      // the frame the page opened (its keys wait one frame)
+    string sceneName;
+    int index;
+    int openedFrame;
 
     // Opens the page for a mission. Starts on the character picked last time (if it is unlocked).
     public void Open(string level, string missionTitle)
@@ -59,7 +58,7 @@ public class CharacterSelect : MonoBehaviour
     void Update()
     {
         Keyboard key = Keyboard.current;
-        if (key != null && Time.frameCount != openedFrame)   // ignore the key press that opened the page
+        if (key != null && Time.frameCount != openedFrame)
         {
             if (key.leftArrowKey.wasPressedThisFrame || key.aKey.wasPressedThisFrame) Previous();
             if (key.rightArrowKey.wasPressedThisFrame || key.dKey.wasPressedThisFrame) Next();
@@ -67,7 +66,6 @@ public class CharacterSelect : MonoBehaviour
             if (key.escapeKey.wasPressedThisFrame) Back();
         }
 
-        // The chosen character runs on its card, the others stand still.
         for (int i = 0; i < characters.Length; i++)
         {
             int frame = 0;
