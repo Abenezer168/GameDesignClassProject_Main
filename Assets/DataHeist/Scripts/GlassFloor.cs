@@ -4,7 +4,7 @@ using UnityEngine;
 // and breaks a moment later.
 public class GlassFloor : MonoBehaviour
 {
-    public float breakDelay = 0.4f;       // seconds between cracking and breaking
+    public float breakDelay = 0.4f;
     public AudioClip crackSound, breakSound;
 
     bool cracked;
@@ -15,7 +15,7 @@ public class GlassFloor : MonoBehaviour
     {
         if (cracked || !other.gameObject.CompareTag("Player")) return;
         cracked = true;
-        GetComponent<SpriteRenderer>().color = new Color(1f, 0.6f, 0.6f);   // turns red: about to break
+        GetComponent<SpriteRenderer>().color = new Color(1f, 0.6f, 0.6f);
         GameManager.instance.PlaySound(crackSound);
     }
 

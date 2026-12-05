@@ -10,15 +10,13 @@ public class MainMenu : MonoBehaviour
     public Text coinsText;
 
     [Header("Pages")]
-    public GameObject homePage;           // title and PLAY GAME, SHOP, OPTIONS, EXIT
-    public GameObject missionsPage;       // the mission cards
+    public GameObject homePage;
+    public GameObject missionsPage;
     public MissionSelect missionSelect;
-    public GameObject charactersPage;     // Kai, Cipher and Titan
+    public GameObject charactersPage;
     public CharacterSelect characterSelect;
-    public GameObject firstButton;        // PLAY GAME, selected when the home page opens
+    public GameObject firstButton;
 
-    // Set by Next Level in a level: open the character page for this mission instead of the home page.
-    // "static" keeps the value when the new scene loads.
     public static string nextMission = "";
 
     // Shows the coins and opens the right page.
@@ -45,7 +43,7 @@ public class MainMenu : MonoBehaviour
         homePage.SetActive(false);
         charactersPage.SetActive(false);
         missionsPage.SetActive(true);
-        EventSystem.current.SetSelectedGameObject(null);   // the Missions page uses its own keys
+        EventSystem.current.SetSelectedGameObject(null);
         missionSelect.Open(sceneName);
     }
 
@@ -55,7 +53,7 @@ public class MainMenu : MonoBehaviour
         homePage.SetActive(false);
         missionsPage.SetActive(false);
         charactersPage.SetActive(true);
-        EventSystem.current.SetSelectedGameObject(null);   // the character page uses its own keys
+        EventSystem.current.SetSelectedGameObject(null);
         characterSelect.Open(sceneName, missionSelect.TitleOf(sceneName));
     }
 

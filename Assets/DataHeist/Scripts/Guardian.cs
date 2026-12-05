@@ -9,23 +9,23 @@ using UnityEngine;
 public class Guardian : MonoBehaviour
 {
     public string bossName = "CENTRAL SECURITY GUARDIAN";
-    public int health = 9;                // punches on the open core needed to beat it
-    public int hitsPerOpening = 3;        // the core closes again after this many punches
-    public float startRange = 13f;        // the fight starts when the player is this close
+    public int health = 9;
+    public int hitsPerOpening = 3;
+    public float startRange = 13f;
 
     [Header("Timing (seconds)")]
-    public float warningTime = 0.9f;      // how long each attack is shown before it happens
-    public float laserTime = 0.7f;        // how long the laser stays on
-    public float coreTime = 3f;           // how long the core stays open
-    public float pause = 1.1f;            // rest between attacks
+    public float warningTime = 0.9f;
+    public float laserTime = 0.7f;
+    public float coreTime = 3f;
+    public float pause = 1.1f;
 
     [Header("Parts")]
-    public GameObject shield;             // solid energy wall in front of the Guardian
-    public GameObject laser;              // the overhead laser (an "Obstacle" that hurts)
-    public GameObject laserPreview;       // dashed line shown before the laser fires
-    public GameObject bulletPrefab;       // Bolt
-    public Transform lowCannon;           // where the low shot starts
-    public GameObject dropOnDefeat;       // the final Data Shard
+    public GameObject shield;
+    public GameObject laser;
+    public GameObject laserPreview;
+    public GameObject bulletPrefab;
+    public Transform lowCannon;
+    public GameObject dropOnDefeat;
 
     [Header("Pictures and sounds")]
     public Sprite[] idleFrames, openFrames;
@@ -36,9 +36,9 @@ public class Guardian : MonoBehaviour
     int maxHealth;
     int hitsThisOpening;
     bool fighting;
-    int step;                             // 0 = low shot, 1 = laser, 2 = core open
-    float timer;                          // counts down to the next thing
-    bool warned;                          // the current attack has been shown
+    int step;
+    float timer;
+    bool warned;
     float flashTimer;
 
     // Hides the laser and waits a moment before the first attack.
@@ -64,7 +64,6 @@ public class Guardian : MonoBehaviour
         }
         GameManager.instance.ShowBossBar(bossName, health, maxHealth);
 
-        // Red flash after a punch.
         flashTimer -= Time.deltaTime;
         picture.color = flashTimer > 0f ? new Color(1f, 0.5f, 0.6f) : Color.white;
 
@@ -108,11 +107,10 @@ public class Guardian : MonoBehaviour
         if (timer > 0f)
         {
             picture.sprite = laserWarningPicture;
-            laserPreview.SetActive((int)(Time.time * 10f) % 2 == 0);   // the dashed line blinks
+            laserPreview.SetActive((int)(Time.time * 10f) % 2 == 0);
             return;
         }
 
-        // Fire: the laser stays on for laserTime, then turns off.
         if (!laser.activeSelf && timer > -laserTime)
         {
             laserPreview.SetActive(false);
@@ -133,13 +131,12 @@ public class Guardian : MonoBehaviour
             warned = true;
             timer = coreTime;
             hitsThisOpening = 0;
-            shield.SetActive(false);      // the way to the core is open
+            shield.SetActive(false);
             GameManager.instance.PlaySound(shieldSound);
         }
         picture.sprite = openFrames[(int)(Time.time * 6f) % openFrames.Length];
         if (timer > 0f && hitsThisOpening < hitsPerOpening) return;
 
-        // The shield comes back and pushes the player back in front of it.
         shield.SetActive(true);
         GameManager.instance.PlaySound(shieldSound);
         float wallX = shield.transform.position.x - 0.8f;
@@ -166,7 +163,6 @@ public class Guardian : MonoBehaviour
         GameManager.instance.PlaySound(hitSound);
         if (health > 0) return;
 
-        // Beaten: drop the final Data Shard and clear the way.
         GameManager.instance.PlaySound(defeatedSound);
         GameManager.instance.HideBossBar();
         GameManager.instance.ShowNotice("GUARDIAN DOWN", new Color(0.55f, 1f, 1f));

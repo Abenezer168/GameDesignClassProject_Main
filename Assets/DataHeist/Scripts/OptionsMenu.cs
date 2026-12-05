@@ -5,7 +5,7 @@ using UnityEngine.UI;
 public class OptionsMenu : MonoBehaviour
 {
     public Slider musicSlider, soundSlider;
-    public AudioSource music;             // the menu music, so the change is heard right away
+    public AudioSource music;
 
     // Shows the saved volumes on the sliders.
     void Start()

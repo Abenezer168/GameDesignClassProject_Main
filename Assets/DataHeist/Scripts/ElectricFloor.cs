@@ -7,7 +7,7 @@ public class ElectricFloor : MonoBehaviour
     public float offTime = 1.4f;
     public float warningTime = 0.7f;
     public float onTime = 1.1f;
-    public float startDelay = 0f;         // so strips next to each other are not all on together
+    public float startDelay = 0f;
 
     public Sprite offPicture;
     public Sprite[] warningFrames, onFrames;
@@ -27,7 +27,6 @@ public class ElectricFloor : MonoBehaviour
     // Moves through off, warning and on, and hurts the player while it is on.
     void Update()
     {
-        // One full cycle lasts offTime + warningTime + onTime. "%" starts the count again after each cycle.
         timer += Time.deltaTime;
         float cycle = offTime + warningTime + onTime;
         float t = ((timer % cycle) + cycle) % cycle;
@@ -37,13 +36,12 @@ public class ElectricFloor : MonoBehaviour
         else if (!on) picture.sprite = warningFrames[(int)(Time.time * 12f) % warningFrames.Length];
         else picture.sprite = onFrames[(int)(Time.time * 16f) % onFrames.Length];
 
-        // PlayerController's safe time stops it hurting every frame.
         if (on && playerOnIt && !GameManager.instance.isGameOver)
         {
             PlayerController player = GameManager.instance.player;
             int healthBefore = player.playerHealth;
             player.TakeDamage();
-            if (player.playerHealth < healthBefore) GameManager.instance.PlaySound(zapSound);   // only when it really hurt
+            if (player.playerHealth < healthBefore) GameManager.instance.PlaySound(zapSound);
         }
     }
 

@@ -14,10 +14,10 @@ public class ButtonManagerScript : MonoBehaviour
     // Called by the Exit button.
     public void QuitGame()
     {
-        Application.Quit();               // works in the built game
+        Application.Quit();
 
         #if UNITY_EDITOR
-            UnityEditor.EditorApplication.isPlaying = false;   // stops Play mode in the editor
+            UnityEditor.EditorApplication.isPlaying = false;
         #endif
     }
 }

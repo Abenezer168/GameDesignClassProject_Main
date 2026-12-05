@@ -6,56 +6,55 @@ using UnityEngine.UI;
 // Runs the level: coins, Data Shard, camera, health bars, sounds, pause, game over and level complete.
 public class GameManager : MonoBehaviour
 {
-    public static GameManager instance;   // any script can use GameManager.instance
+    public static GameManager instance;
 
     [Header("Level")]
     public PlayerController player;
-    public Transform finishLine;          // reaching this x ends the level
+    public Transform finishLine;
     public Transform gameCamera;
-    public string nextLevelName = "";     // empty = no next level
-    public string nextMissionTitle = "";  // shown on the Level Complete screen, e.g. "MISSION 02: HALCYON TOWER"
+    public string nextLevelName = "";
+    public string nextMissionTitle = "";
 
     [Header("Screen")]
-    public Text statusText;                               // "Coins: 25     Data Shard: 0/1"
-    public RectTransform healthBarFill, healthBarFill2;   // red parts of the health bars
-    public GameObject healthBar2;                         // second bar (only if bought)
+    public Text statusText;
+    public RectTransform healthBarFill, healthBarFill2;
+    public GameObject healthBar2;
     public GameObject pausePanel, gameOverPanel, levelCompletePanel, nextLevelButton;
     public Text gameOverReasonText, gameOverCoinsText;
     public Text levelCompleteCoinsText, levelCompleteTotalText, levelCompleteShardText;
-    public Text nextMissionText;                          // "UNLOCKED: MISSION 02: HALCYON TOWER"
-    public Text itemsText;                                // Shop items still active, under the health bars
-    public Text lowHealthText;                            // "LOW HEALTH!" when only 1 health is left
-    public Text noticeText;                               // short messages like "DATA SHARD SECURED"
-    public GameObject bossBar;                            // boss name and health bar at the bottom
+    public Text nextMissionText;
+    public Text itemsText;
+    public Text lowHealthText;
+    public Text noticeText;
+    public GameObject bossBar;
     public Text bossNameText;
     public RectTransform bossBarFill;
 
     [Header("Sounds")]
-    public AudioSource soundEffects;                      // plays all the sound effects
+    public AudioSource soundEffects;
     public AudioClip coinSound, dataShardSound, gameOverSound, levelCompleteSound, unlockSound;
 
     [Header("This run")]
     public int coinCount;
     public bool hasDataShard;
-    public bool isGameOver;               // other scripts stop when this is true
-    public bool hasKeycard;               // Level 2: opens the vault door
+    public bool isGameOver;
+    public bool hasKeycard;
 
     [Header("Escape (Level 2)")]
-    public float escapeTime = 0f;         // seconds to reach the exit after taking the Data Shard (0 = no escape)
+    public float escapeTime = 0f;
     public AudioClip escapeMusic;
-    public Image alarmLight;              // a red picture over the whole screen that flashes during the escape
+    public Image alarmLight;
     float escapeTimer;
     bool escaping;
 
     [Header("Level 3")]
-    public ShutdownSequence shutdown;     // Level 3 only: plays the network shutdown instead of the Level Complete screen
+    public ShutdownSequence shutdown;
 
-    // Checkpoint: "static" values are kept when the scene reloads (Retry), so the run can restart there.
     static string checkpointScene = "";
     static float checkpointX;
 
-    float cameraHeight;                   // the camera stays at this height
-    float noticeTimer;                    // seconds the notice stays on screen
+    float cameraHeight;
+    float noticeTimer;
 
     // Lets other scripts find this one and makes sure the game is not paused.
     void Awake()
@@ -105,7 +104,7 @@ public class GameManager : MonoBehaviour
     // Called by a Checkpoint when the player runs past it.
     public void SaveCheckpoint(float x)
     {
-        if (checkpointScene == SceneManager.GetActiveScene().name && checkpointX >= x) return;   // already saved
+        if (checkpointScene == SceneManager.GetActiveScene().name && checkpointX >= x) return;
         checkpointScene = SceneManager.GetActiveScene().name;
         checkpointX = x;
         ShowNotice("CHECKPOINT", new Color(0.55f, 1f, 1f));
@@ -117,7 +116,6 @@ public class GameManager : MonoBehaviour
     // Updates the HUD, the escape timer and pause, and checks the finish line.
     void Update()
     {
-        // The notice fades out at the end of its time.
         if (noticeTimer > 0f)
         {
             noticeTimer -= Time.deltaTime;
@@ -133,38 +131,32 @@ public class GameManager : MonoBehaviour
         if (player.hasBoots) itemsText.text += "BOOTS  ";
         if (hasKeycard) itemsText.text += "KEYCARD";
 
-        // Escape: show the seconds left and flash the red alarm light.
         if (escaping)
         {
             statusText.text = "Coins: " + coinCount + "     ESCAPE: " + Mathf.CeilToInt(escapeTimer);
             alarmLight.color = new Color(1f, 0f, 0f, 0.12f + 0.12f * Mathf.Sin(Time.time * 8f));
         }
         int health = player.playerHealth, perBar = player.maxHealth;
-        healthBarFill.localScale = new Vector3(Mathf.Clamp(health, 0, perBar) / (float)perBar, 1f, 1f);   // 1 = full, 0 = empty
-        //healthBarFill2.localScale = new Vector3(Mathf.Clamp(health - perBar, 0, perBar) / (float)perBar, 1f, 1f);
+        healthBarFill.localScale = new Vector3(Mathf.Clamp(health, 0, perBar) / (float)perBar, 1f, 1f);
         healthBar2.SetActive(player.healthBars == 2);
 
-        // Low health warning: blinks while only 1 health is left.
         bool lowHealth = health == 1 && !isGameOver;
         lowHealthText.gameObject.SetActive(lowHealth);
         if (lowHealth) lowHealthText.enabled = (int)(Time.time * 3f) % 2 == 0;
 
         if (isGameOver) return;
 
-        // Escape timer: out of time = caught.
         if (escaping)
         {
             escapeTimer -= Time.deltaTime;
             if (escapeTimer <= 0f) GameOver("Security caught you!");
         }
 
-        // The Esc key pauses and resumes.
         if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
         {
             if (Time.timeScale == 0f) ResumeGame(); else PauseGame();
         }
 
-        // At the finish line: win with the Data Shard, lose without it.
         if (player.transform.position.x < finishLine.position.x) return;
         if (hasDataShard) LevelComplete(); else GameOver("You missed the Data Shard!");
     }
@@ -180,7 +172,7 @@ public class GameManager : MonoBehaviour
     {
         coinCount++;
         PlaySound(coinSound);
-        if (coinCount == player.coinsForDoubleJump && !player.hasBoots)   // double jump unlocked
+        if (coinCount == player.coinsForDoubleJump && !player.hasBoots)
         {
             PlaySound(unlockSound);
             ShowNotice("DOUBLE JUMP UNLOCKED", new Color(0.55f, 1f, 1f));
@@ -218,7 +210,7 @@ public class GameManager : MonoBehaviour
         isGameOver = true;
         StopAlarm();
         SaveManager.AddCoins(coinCount);
-        SaveManager.UseUpItems();         // Shop items last one run
+        SaveManager.UseUpItems();
         StopMusic();
         PlaySound(gameOverSound);
         gameOverReasonText.text = reason;

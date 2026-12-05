@@ -4,9 +4,9 @@ using UnityEngine;
 // It is an obstacle (tag "Obstacle"): touching it costs 1 health, and it blocks the player until they jump.
 public class FallingObstacle : MonoBehaviour
 {
-    public float dropDistance = 4.5f;   // drop when the player is this close
-    public float fallHeight = 4.5f;     // how far it falls (down to the roof)
-    public float fallSpeed = 20f;       // units per second
+    public float dropDistance = 4.5f;
+    public float fallHeight = 4.5f;
+    public float fallSpeed = 20f;
 
     Vector3 startPosition;
 
@@ -23,10 +23,8 @@ public class FallingObstacle : MonoBehaviour
         float distance = transform.position.x - playerX;
         if (distance >= dropDistance) return;
 
-        // Let go of the cable (a child object), so it stays hanging.
         transform.DetachChildren();
 
-        // Fall a little each frame; MoveTowards stops exactly on the roof.
         Vector3 roof = startPosition + new Vector3(0f, -fallHeight, 0f);
         transform.position = Vector3.MoveTowards(transform.position, roof, fallSpeed * Time.deltaTime);
     }

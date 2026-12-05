@@ -7,14 +7,14 @@ using UnityEngine.UI;
 public class CoinGate : MonoBehaviour
 {
     public int requiredCoins = 50;
-    public SpriteRenderer[] glowParts;    // the field and the two emitters (tinted red or green)
-    public Text priceText;                // the number on the sign above the gate
+    public SpriteRenderer[] glowParts;
+    public Text priceText;
     public AudioClip openSound;
 
     Color red = new Color(1f, 0.3f, 0.35f);
     Color green = new Color(0.35f, 1f, 0.6f);
     bool opened;
-    float openTimer;                      // the field fades out after opening
+    float openTimer;
 
     // Shows the price on the sign.
     void Start()

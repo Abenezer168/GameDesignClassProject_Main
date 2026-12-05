@@ -8,18 +8,18 @@ using UnityEngine.UI;
 //   - A click sound on every button.
 public class SceneAudio : MonoBehaviour
 {
-    public static SceneAudio instance;   // any script can use SceneAudio.instance
+    public static SceneAudio instance;
 
     public AudioSource music;
-    public AudioSource ambience;          // optional: empty in the menus
+    public AudioSource ambience;
     public AudioClip clickSound;
-    public float fadeTime = 1.5f;         // seconds a music fade takes
+    public float fadeTime = 1.5f;
 
-    static AudioSource clickPlayer;       // kept when a new scene loads, so clicks are not cut off
+    static AudioSource clickPlayer;
 
-    bool fadingOut;                       // true when the music should go silent
-    AudioClip nextMusic;                  // music to start after the old music has faded out
-    AudioLowPassFilter muffle;            // cuts the high sounds, for the "muffled" pause effect
+    bool fadingOut;
+    AudioClip nextMusic;
+    AudioLowPassFilter muffle;
 
     // Lets other scripts find this one.
     void Awake()
@@ -32,11 +32,10 @@ public class SceneAudio : MonoBehaviour
     {
         music.volume = 0f;
         muffle = music.gameObject.AddComponent<AudioLowPassFilter>();
-        muffle.cutoffFrequency = 22000f;  // 22000 = not muffled
+        muffle.cutoffFrequency = 22000f;
 
         if (ambience != null) ambience.volume = 0.5f * SaveManager.GetSoundVolume();
 
-        // Also hidden buttons, like the ones on the Pause screen.
         foreach (Button button in FindObjectsByType<Button>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             button.onClick.AddListener(PlayClick);
     }
@@ -47,7 +46,6 @@ public class SceneAudio : MonoBehaviour
         float target = SaveManager.GetMusicVolume();
         if (fadingOut || nextMusic != null) target = 0f;
 
-        // "unscaled" time keeps working while the game is paused.
         float step = SaveManager.GetMusicVolume() / fadeTime * Time.unscaledDeltaTime;
         music.volume = Mathf.MoveTowards(music.volume, target, step);
 
