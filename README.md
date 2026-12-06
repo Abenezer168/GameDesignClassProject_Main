@@ -1,63 +1,78 @@
 # The Data Heist
 
-The Data Heist is a 2D auto runner game we developed in Unity for our Game Design and Development class.
+The Data Heist is a 2D side-scrolling runner game we developed using Unity and C# for our Game Design and Development class.
 
 ## About the Game
 
-The Data Heist is an auto runner game made in Unity. The character runs forward on their own, and the player has to jump, slide and punch to get past drones, guards and obstacles.
+The game takes place in Sector 7, a city controlled by a technology company called Halcyon. A group called the Resistance is working to free the city.
 
-The game takes place in a futuristic city run by a large company. The player's goal is to collect three Data Shards, one in each level, to shut down the company's computer network. A level is finished by reaching the end with its Data Shard. After all three shards are collected, the network shuts down and the game ends.
+The player must complete three levels and collect three Data Shards to shut down Halcyon's control network. The character runs automatically while the player jumps, slides, fights enemies, and collects coins.
 
 ## Characters
 
-- **Kai:** available from the start. No special ability.
-- **Cipher:** unlocked after Level 1. Ability: System Override, which turns off nearby enemies and lasers for 3 seconds.
-- **Titan:** unlocked after Level 2. Ability: Power Strike, a strong punch that breaks obstacles and drones.
+- **Kai:** Available from the start with basic movement and fighting abilities.
+- **Cipher:** Unlocked after Level 1. Uses System Override to temporarily disable nearby enemies and lasers.
+- **Titan:** Unlocked after Level 2. Uses Power Strike to deliver a stronger punch and break obstacles.
 
-## Levels
+Once unlocked, characters remain available even after closing the game.
 
-1. **Neon Rooftops:** the first level on the city rooftops, with coin gates and a water pool.
-2. **Halcyon Tower:** glass bridges, lasers and bodyguards, a boss fight and a timed escape.
-3. **The Final Shutdown:** electric floors, more bodyguards and the final boss.
+## Game Levels
 
-Level 2 unlocks after Level 1 is finished, and Level 3 unlocks after Level 2.
+- **Level 1 – Neon Rooftops:** Rooftop obstacles, drones, security gates, and a water pool.
+- **Level 2 – Halcyon Tower:** Glass bridges, lasers, bodyguards, a boss fight, and a timed escape.
+- **Level 3 – The Final Shutdown:** Electric floors, more difficult enemies, and the final boss.
 
-## Other Features
+Each level becomes more challenging as the player progresses.
 
-- Coins, health coins and a double jump that unlocks after 30 coins
-- A Shop where coins can be spent on power-ups for the next run
-- Pause menu, Game Over and Level Complete screens
-- Options menu with three tabs: Controls (the keys), Audio (music and sound volume) and Display (fullscreen and screen size)
-- A short ending after Level 3 with a congratulations screen
-- Progress is saved automatically: finished levels, unlocked characters, coins, unused Shop items and settings are kept after closing the game
+## Game Features
+
+- Three playable characters.
+- Double jump unlocked after collecting 30 coins during a run.
+- Different enemies, obstacles, and boss fights.
+- Shop items purchased using saved coins.
+- A checkpoint before the final boss.
+- Audio and display settings.
+- Automatic saving of levels, characters, coins, unused Shop items, and settings.
+
+## Shop
+
+| Item | Price | Description |
+|---|---|---|
+| Extra Health Bar | 100 coins | Adds extra health. |
+| Shield | 100 coins | Protects the player for 5 seconds. |
+| Coin Magnet | 75 coins | Attracts nearby coins. |
+| Rocket Boots | 60 coins | Allows double jumping from the start. |
+
+Each purchased item lasts for one run.
 
 ## Controls
 
 | Key | Action |
 |---|---|
-| Space or Up Arrow | Jump / Double jump |
+| Space or Up Arrow | Jump / Double Jump (when unlocked) |
 | S or Down Arrow | Slide |
 | F | Punch |
-| W | Special ability (Cipher and Titan) |
-| E | Shield (if bought in the Shop) |
+| W | Special ability |
+| E | Shield (if purchased) |
 | Esc | Pause |
 
 ## How to Run the Game
 
-1. Install **Unity 6000.3.22f1** using Unity Hub.
+1. Install Unity **6000.3.22f1** using Unity Hub.
 2. Download or clone this repository.
-3. In Unity Hub, click **Add** and select the project folder.
-4. Open `Assets/DataHeist/Scenes/MainMenu.unity` and press **Play**.
+3. Add the project folder in Unity Hub.
+4. Open `Assets/DataHeist/Scenes/MainMenu.unity`.
+5. Press Play.
 
-## Project Folders
+## Project Structure
 
-- `Assets/DataHeist/Scenes` - game scenes
-- `Assets/DataHeist/Scripts` - C# scripts
-- `Assets/DataHeist/Sprites` - images and sprites
-- `Assets/DataHeist/Audio` - music and sound effects
-- `Assets/DataHeist/Prefabs` - prefabs
+- `Assets/DataHeist/Scenes` – Levels and menus.
+- `Assets/DataHeist/Scripts` – C# scripts.
+- `Assets/DataHeist/Sprites` – Game images and sprites.
+- `Assets/DataHeist/Audio` – Music and sound effects.
+- `Assets/DataHeist/Prefabs` – Reusable game objects.
 
-More information about the scripts is in `DEVELOPER_GUIDE.md`.
+Additional technical information is available in `DEVELOPER_GUIDE.md`.
 
 ## Tools Used
 
@@ -66,15 +81,30 @@ More information about the scripts is in `DEVELOPER_GUIDE.md`.
 - Visual Studio Code
 - GitHub
 
-## Team Members
+## Team Contributions
 
-- Abenezer Ghiday
-- Annex Maharjan
+### Abenezer Ghiday
 
-## Credits
+- Game design, story, and level development.
+- Characters, special abilities, and level progression.
+- Enemies, obstacles, and boss fights.
+- Menus, settings, and game ending.
+- Visual design and audio integration.
+- Project integration and documentation.
 
-- Music from OpenGameArt.org: "Midnight Drive" by congusbongus, "Cyber Runner" and "Boss Fight 2" by ansimuz, "Cyber March" by iamoneabe, and "Die Hard Battle" by centurionofwar
-- Background sounds from OpenGameArt.org: "Scifi City - Ambient Loop" by tinyworlds and "Sci-fi ambience SFX" by fun-gi-development
-- Sound effects by Kenney (kenney.nl)
-- All music and sound effects used in the game are available under CC0. Although attribution is not required, we acknowledge the original creators and sources. The full list is in `Assets/DataHeist/Audio/CREDITS.txt`.
-- We used AI to help build some of the game's assets.
+### Annex Maharjan
+
+- Shield ability and countdown display.
+- Security gates and warning messages.
+- Low-health warning.
+- Shield purchasing and saved coin integration.
+- Initial player movement and jumping.
+- Earlier loading screen, scene transitions, and looping background setup.
+
+## Asset Credits
+
+- **Music:** Tracks from [OpenGameArt.org](https://opengameart.org/) by congusbongus, ansimuz, iamoneabe, and centurionofwar.
+- **Background Sounds:** Assets from OpenGameArt.org by tinyworlds and fun-gi-development.
+- **Sound Effects:** Audio packs from [Kenney.nl](https://kenney.nl/).
+- **License:** The music and sound effects are available under CC0. Full audio credits are listed in `Assets/DataHeist/Audio/CREDITS.txt`.
+- **AI Assistance:** We used AI tools to help create some of the game's assets.
