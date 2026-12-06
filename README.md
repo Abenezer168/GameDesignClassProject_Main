@@ -72,8 +72,6 @@ Each purchased item lasts for one run.
 - `Assets/DataHeist/Audio` – Music and sound effects.
 - `Assets/DataHeist/Prefabs` – Reusable game objects.
 
-Additional technical information is available in `DEVELOPER_GUIDE.md`.
-
 ## Tools Used
 
 - Unity 6
@@ -106,5 +104,5 @@ Additional technical information is available in `DEVELOPER_GUIDE.md`.
 - **Music:** Tracks from [OpenGameArt.org](https://opengameart.org/) by congusbongus, ansimuz, iamoneabe, and centurionofwar.
 - **Background Sounds:** Assets from OpenGameArt.org by tinyworlds and fun-gi-development.
 - **Sound Effects:** Audio packs from [Kenney.nl](https://kenney.nl/).
-- **License:** The music and sound effects are available under CC0. Full audio credits are listed in `Assets/DataHeist/Audio/CREDITS.txt`.
+- **License:** The music and sound effects are available under CC0 (Creative Commons Zero), which allows us to use them for free.
 - **AI Assistance:** We used AI tools to help create some of the game's assets.
