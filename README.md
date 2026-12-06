@@ -28,7 +28,8 @@ Level 2 unlocks after Level 1 is finished, and Level 3 unlocks after Level 2.
 - A Shop where coins can be spent on power-ups for the next run
 - Pause menu, Game Over and Level Complete screens
 - Options menu with three tabs: Controls (the keys), Audio (music and sound volume) and Display (fullscreen and screen size)
-- An ending with credits after Level 3
+- A short ending after Level 3 with a congratulations screen
+- Progress is saved automatically: finished levels, unlocked characters, coins, unused Shop items and settings are kept after closing the game
 
 ## Controls
 
@@ -75,5 +76,5 @@ More information about the scripts is in `DEVELOPER_GUIDE.md`.
 - Music from OpenGameArt.org: "Midnight Drive" by congusbongus, "Cyber Runner" and "Boss Fight 2" by ansimuz, "Cyber March" by iamoneabe, and "Die Hard Battle" by centurionofwar
 - Background sounds from OpenGameArt.org: "Scifi City - Ambient Loop" by tinyworlds and "Sci-fi ambience SFX" by fun-gi-development
 - Sound effects by Kenney (kenney.nl)
-- All music and sound effects are free to use (CC0). The full list is in `Assets/DataHeist/Audio/CREDITS.txt`.
+- All music and sound effects used in the game are available under CC0. Although attribution is not required, we acknowledge the original creators and sources. The full list is in `Assets/DataHeist/Audio/CREDITS.txt`.
 - We used AI to help build some of the game's assets.

@@ -240,7 +240,7 @@ public class PlayerController : MonoBehaviour
         if (transform.position.y < -9f)
         {
             playerHealth = 0;
-            GameManager.instance.GameOver("You fell!");
+            GameManager.instance.GameOver("You fell.");
         }
 
         Animate();
@@ -624,7 +624,7 @@ public class PlayerController : MonoBehaviour
         GameManager.instance.PlaySound(hurtSound);
         if (playerHealth <= 0)
         {
-            GameManager.instance.GameOver("Out of health!");
+            GameManager.instance.GameOver("You ran out of health.");
         }
     }
 

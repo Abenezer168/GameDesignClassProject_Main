@@ -426,7 +426,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: 'Extra hearts: 0 / 2'
+  m_Text: 'Ready for your next run: none'
 --- !u!1 &372846366
 GameObject:
   m_ObjectHideFlags: 0
@@ -1282,7 +1282,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: Double jump from the start
+  m_Text: Double jump from the start of the level
 --- !u!222 &631772715
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1361,7 +1361,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: A second health bar (3 more health)
+  m_Text: A second health bar with 3 more health
 --- !u!222 &869018459
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2376,7 +2376,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: 'Press E: a force field for 5 seconds'
+  m_Text: Press E for a shield that blocks damage for 5 seconds
 --- !u!222 &1417101797
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -3055,7 +3055,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: Coins near you fly to you
+  m_Text: Nearby coins fly to you
 --- !u!222 &2033792027
 CanvasRenderer:
   m_ObjectHideFlags: 0

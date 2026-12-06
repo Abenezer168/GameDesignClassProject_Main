@@ -1,6 +1,7 @@
 using UnityEngine;
 
 // Saves the player's progress with PlayerPrefs (Unity's simple save system), so it is kept after closing the game.
+// PlayerPrefs.Save() writes each change to disk right away, so nothing is lost if the game is closed suddenly.
 // "static": any script can use it directly, for example SaveManager.GetTotalCoins().
 public static class SaveManager
 {
@@ -14,6 +15,7 @@ public static class SaveManager
     public static void AddCoins(int amount)
     {
         PlayerPrefs.SetInt("TotalCoins", GetTotalCoins() + amount);
+        PlayerPrefs.Save();
     }
 
     // Pays coins. Returns false (and pays nothing) if there are not enough.
@@ -24,6 +26,7 @@ public static class SaveManager
             return false;
         }
         PlayerPrefs.SetInt("TotalCoins", GetTotalCoins() - amount);
+        PlayerPrefs.Save();
         return true;
     }
 
@@ -37,6 +40,7 @@ public static class SaveManager
     public static void SaveDataShard(string level)
     {
         PlayerPrefs.SetInt("DataShard_" + level, 1);
+        PlayerPrefs.Save();
     }
 
     // True if this Shop item was bought for the next run.
@@ -49,6 +53,7 @@ public static class SaveManager
     public static void GiveItem(string item)
     {
         PlayerPrefs.SetInt("Item_" + item, 1);
+        PlayerPrefs.Save();
     }
 
     // Called when a run ends: everything bought in the Shop is used up.
@@ -58,6 +63,7 @@ public static class SaveManager
         PlayerPrefs.SetInt("Item_Shield", 0);
         PlayerPrefs.SetInt("Item_Magnet", 0);
         PlayerPrefs.SetInt("Item_Boots", 0);
+        PlayerPrefs.Save();
     }
 
     // Saves that the whole game was finished.
@@ -104,6 +110,7 @@ public static class SaveManager
     public static void SetMusicVolume(float volume)
     {
         PlayerPrefs.SetFloat("MusicVolume", volume);
+        PlayerPrefs.Save();
     }
 
     // Sound effects volume, from 0 to 1.
@@ -116,5 +123,6 @@ public static class SaveManager
     public static void SetSoundVolume(float volume)
     {
         PlayerPrefs.SetFloat("SoundVolume", volume);
+        PlayerPrefs.Save();
     }
 }

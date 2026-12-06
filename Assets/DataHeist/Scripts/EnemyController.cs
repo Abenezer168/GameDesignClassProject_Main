@@ -200,7 +200,7 @@ public class EnemyController : MonoBehaviour
             hitsOnPlayer += 1;
             if (hitsOnPlayer >= hitsToKnockOut)
             {
-                GameManager.instance.GameOver("The bodyguard knocked you out!");
+                GameManager.instance.GameOver("A bodyguard knocked you out.");
             }
         }
     }

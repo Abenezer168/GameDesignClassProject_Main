@@ -116,7 +116,7 @@ public class ShopAndOptions : MonoBehaviour
         else
         {
             SaveManager.GiveItem(item);
-            messageText.text = "Bought the " + itemName + "!";
+            messageText.text = "You bought the " + itemName + "!";
             soundEffects.PlayOneShot(buySound);
         }
         UpdateShopText();

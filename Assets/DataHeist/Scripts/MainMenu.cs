@@ -266,14 +266,14 @@ public class MainMenu : MonoBehaviour
         }
     }
 
-    // "MISSION 02  -  HALCYON TOWER" for the Character page.
+    // "LEVEL 2: HALCYON TOWER" for the Character page.
     string MissionTitle(string sceneName)
     {
         for (int i = 0; i < missions.Length; i++)
         {
             if (missions[i].sceneName == sceneName)
             {
-                return "MISSION " + (i + 1).ToString("00") + "  -  " + missions[i].title;
+                return "LEVEL " + (i + 1) + ": " + missions[i].title;
             }
         }
         return "";
@@ -287,7 +287,7 @@ public class MainMenu : MonoBehaviour
 
         titleText.text = m.title;
         centerPicture.sprite = m.picture;
-        centerNumber.text = "MISSION " + (missionIndex + 1).ToString("00");
+        centerNumber.text = "LEVEL " + (missionIndex + 1);
         centerInfo.text = Difficulty(m.difficulty);
         centerLock.SetActive(!unlocked);
         startText.color = Color.white;
@@ -296,7 +296,7 @@ public class MainMenu : MonoBehaviour
         {
             startText.text = "LOCKED";
             centerPicture.color = new Color(0.3f, 0.3f, 0.4f);
-            descriptionText.text = "Finish MISSION " + missionIndex.ToString("00") + " to unlock this mission.";
+            descriptionText.text = "Finish Level " + missionIndex + " to unlock this level.";
         }
         else
         {
@@ -502,7 +502,7 @@ public class MainMenu : MonoBehaviour
         }
         else
         {
-            infoText.text = "LOCKED: " + c.unlockText + " to play as " + c.name + ".";
+            infoText.text = "Locked. Finish Level " + characterIndex + " to play as " + c.name + ".";
             playText.text = "LOCKED";
         }
     }

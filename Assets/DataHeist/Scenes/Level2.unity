@@ -16388,7 +16388,7 @@ MonoBehaviour:
   finishLine: {fileID: 396988033}
   gameCamera: {fileID: 559555176}
   nextLevelName: Level3
-  nextMissionTitle: 'MISSION 03: THE FINAL SHUTDOWN'
+  nextMissionTitle: 'LEVEL 3: THE FINAL SHUTDOWN'
   statusText: {fileID: 1662048006}
   healthBarFill: {fileID: 1534381676}
   healthBarFill2: {fileID: 87612407}
@@ -28908,7 +28908,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: 'UNLOCKED:  MISSION 02'
+  m_Text: 'UNLOCKED:  LEVEL 2: HALCYON TOWER'
 --- !u!222 &1170387765
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -46739,7 +46739,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1.5
-  m_Text: '<color=#FF389A>MISSION 02</color>
+  m_Text: '<color=#FF389A>LEVEL 2</color>
 
     HALCYON TOWER'
 --- !u!222 &1840989079

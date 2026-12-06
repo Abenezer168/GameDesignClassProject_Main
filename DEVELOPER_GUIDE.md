@@ -24,14 +24,14 @@ Assets/DataHeist/
     ├── Tiles/       rooftops, building walls, tower hallway
     ├── Decor/       screens, servers, cameras, signs, terminal, fireworks
     ├── Parallax/    sky and city background layers
-    └── UI/          mission pictures, cards and arrows for the menus
+    └── UI/          level pictures, cards and arrows for the menus
 ```
 
 The only other files in `Assets/` are `DefaultVolumeProfile.asset` and `UniversalRenderPipelineGlobalSettings.asset`, which the render pipeline needs.
 
 ## Scripts
 
-There are 15 scripts. Some scripts are used for a few similar objects; a drop-down or a tick box in the Inspector says which kind each object is.
+There are 14 scripts. Some scripts are used for a few similar objects; a drop-down or a tick box in the Inspector says which kind each object is.
 
 | Script | What it does |
 |---|---|
@@ -44,11 +44,10 @@ There are 15 scripts. Some scripts are used for a few similar objects; a drop-do
 | `CoinGate.cs` | The coin gates in Neon Rooftops, and (with Is Warning ticked) the warning area before each gate |
 | `LevelObject.cs` | Object Type: Health Coin, Checkpoint, Keycard or Vault Door |
 | `SceneAudio.cs` | Music, ambience and button clicks, and (with Is Sound Zone ticked) the spots that play a sound or change the music |
-| `MainMenu.cs` | The home page, the Missions page and the Character page, loading scenes and quitting |
+| `MainMenu.cs` | The home page, the Level Selection page and the Character Selection page, loading scenes and quitting |
 | `MenuButton.cs` | The colors of the main menu buttons |
 | `ShopAndOptions.cs` | The Shop scene, and the Options scene with its Controls, Audio and Display tabs |
-| `ShutdownSequence.cs` | The shutdown screen at the end of The Final Shutdown |
-| `Ending.cs` | The ending and the credits |
+| `Ending.cs` | The ending: the city at night, a victory sound and the congratulations box with a Main Menu button |
 | `SimpleAnimation.cs` | Flip-book animation for coins, drones and bullets |
 
 ## Scenes and Objects
@@ -59,10 +58,10 @@ Everything in a level is a normal GameObject you can see in the Hierarchy and ed
 - **Rooftops:** one object per roof with a `BoxCollider2D` on the **Ground** layer. Inside the towers, the `Ceiling` and `FrontWall` are solid too, so the player can't jump over the bodyguards.
 - **Coins**, **Obstacles**, **Enemies**, the **DataShard** and the **FinishLine**.
 - **SoundZones:** empty objects with `SceneAudio` and Is Sound Zone ticked. When the player runs past one, it plays a sound or changes the music or ambience.
-- **Level 3** also has **FinalShutdown** (the checkpoint and the terminal), the `CentralSecurityGuardian` under **Enemies**, the `ElectricFloor` strips and the `ShutdownPanel` in the HUD. Its DataShard starts switched off; the Guardian turns it on when beaten.
+- **Level 3** also has **FinalShutdown** (the checkpoint and the terminal), the `CentralSecurityGuardian` under **Enemies**, and the `ElectricFloor` strips. Its GameManager's `nextLevelName` is `Ending`, so finishing it saves the game as complete and opens the ending. Its DataShard starts switched off; the Guardian turns it on when beaten.
 - **GameManager**, **HUD** (the canvas with text, health bars and screens), **SceneAudio** and **Main Camera** (the background layers are its children).
-- **Menu flow:** Main Menu → Missions page → Character page → the level. All three pages are in the `MainMenu` scene.
-- **Progression:** a mission unlocks when the Data Shard of the one before it is saved. Each level's GameManager has `nextLevelName` and `nextMissionTitle`. Level 3 ends with the `Ending` scene.
+- **Menu flow:** Main Menu → Level Selection page → Character Selection page → the level. All three pages are in the `MainMenu` scene.
+- **Progression:** a level unlocks when the Data Shard of the one before it is saved. Each level's GameManager has `nextLevelName` and `nextMissionTitle`. Level 3 ends with the `Ending` scene.
 
 To add a coin, duplicate an existing coin and move it. The same works for obstacles, enemies, bodyguards and sound zones.
 
@@ -79,4 +78,4 @@ To add a coin, duplicate an existing coin and move it. The same works for obstac
 
 ## Testing
 
-Play the game from `MainMenu` in the editor and watch the Console for errors. Things worth checking after a change: the menu buttons, the Missions and character pages (locked items, Back), coins and the double jump at 30 coins, sliding, punching, the Data Shard, Game Over, Retry, Level Complete and Next Level, each Shop item, both coin gates, the Level 2 bodyguards, Head of Security, vault and escape, the Level 3 electric floor, checkpoint and Guardian, the shutdown screen and the ending, and Cipher's and Titan's abilities.
+Play the game from `MainMenu` in the editor and watch the Console for errors. Things worth checking after a change: the menu buttons, the Level Selection and Character Selection pages (locked items, Back), coins and the double jump at 30 coins, sliding, punching, the Data Shard, Game Over, Retry, Level Complete and Next Level, each Shop item, both coin gates, the Level 2 bodyguards, Head of Security, vault and escape, the Level 3 electric floor, checkpoint and Guardian, the ending, and Cipher's and Titan's abilities.

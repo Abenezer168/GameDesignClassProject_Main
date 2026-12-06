@@ -82,7 +82,7 @@ public class CoinGate : MonoBehaviour
         }
 
         int coins = GameManager.instance.coinCount;
-        warningText.text = "SECURITY GATE AHEAD: " + gate.requiredCoins + " COINS NEEDED  (YOU HAVE " + coins + ")";
+        warningText.text = "SECURITY GATE AHEAD: YOU NEED " + gate.requiredCoins + " COINS  (YOU HAVE " + coins + ")";
 
         if (coins >= gate.requiredCoins)
         {
@@ -124,7 +124,7 @@ public class CoinGate : MonoBehaviour
         }
         else
         {
-            GameManager.instance.GameOver("Not enough coins for the gate!");
+            GameManager.instance.GameOver("You did not have enough coins to open the gate.");
         }
     }
 

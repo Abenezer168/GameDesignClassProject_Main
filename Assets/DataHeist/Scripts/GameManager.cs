@@ -47,9 +47,6 @@ public class GameManager : MonoBehaviour
     float escapeTimer;
     bool escaping;
 
-    [Header("Level 3")]
-    public ShutdownSequence shutdown;
-
     static string checkpointScene = "";
     static float checkpointX;
 
@@ -186,7 +183,7 @@ public class GameManager : MonoBehaviour
             escapeTimer -= Time.deltaTime;
             if (escapeTimer <= 0f)
             {
-                GameOver("Security caught you!");
+                GameOver("Time ran out. Security caught you.");
             }
         }
 
@@ -212,7 +209,7 @@ public class GameManager : MonoBehaviour
         }
         else
         {
-            GameOver("You missed the Data Shard!");
+            GameOver("You reached the end without the Data Shard.");
         }
     }
 
@@ -245,7 +242,7 @@ public class GameManager : MonoBehaviour
         {
             escaping = true;
             escapeTimer = escapeTime;
-            ShowNotice("DATA SHARD SECURED - LOCKDOWN! REACH THE EXIT!", new Color(1f, 0.54f, 0.3f));
+            ShowNotice("DATA SHARD SECURED - ALARM! RUN TO THE EXIT!", new Color(1f, 0.54f, 0.3f));
             SceneAudio.instance.ChangeMusic(escapeMusic);
         }
     }
@@ -280,7 +277,7 @@ public class GameManager : MonoBehaviour
         gameOverPanel.SetActive(true);
     }
 
-    // Saves the Data Shard and coins and shows the Level Complete screen (or the shutdown in Level 3).
+    // Saves the Data Shard and coins and shows the Level Complete screen (Level 3 goes to the ending).
     void LevelComplete()
     {
         isGameOver = true;
@@ -292,10 +289,11 @@ public class GameManager : MonoBehaviour
         StopMusic();
         HideBossBar();
 
-        // In The Final Shutdown, the shutdown screen plays instead.
-        if (shutdown != null)
+        // After the last level, the game is complete and the ending plays.
+        if (nextLevelName == "Ending")
         {
-            shutdown.Play();
+            SaveManager.SaveGameComplete();
+            SceneManager.LoadScene("Ending");
             return;
         }
 

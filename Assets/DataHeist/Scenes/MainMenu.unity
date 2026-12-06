@@ -622,20 +622,22 @@ MonoBehaviour:
   missions:
   - title: NEON ROOFTOPS
     sceneName: Level1
-    description: Cross the neon rooftops of Sector 7. Dodge drones and guards, collect
-      Data Bytes to open the security gates and grab the first Data Shard.
+    description: Halcyon, a tech company, controls Sector 7 through its network.
+      Three Data Shards make a key that can shut it down. Cross the rooftops, collect
+      coins to open the security gates and take the first shard.
     difficulty: 0
     picture: {fileID: 21300000, guid: 3883274b7092c41a0b51fa909d1fec25, type: 3}
   - title: HALCYON TOWER
     sceneName: Level2
-    description: Break into Halcyon Tower. Fight past the bodyguards, take the keycard
-      from the Head of Security and escape with the second Data Shard.
+    description: The second Data Shard is locked in a vault inside Halcyon Tower,
+      the company's building. Beat the Head of Security, take the keycard and escape
+      before time runs out.
     difficulty: 1
     picture: {fileID: 21300000, guid: 8e5e7c93ddfd643f18c93dfe6da3013e, type: 3}
   - title: THE FINAL SHUTDOWN
     sceneName: Level3
-    description: Race to the Central Network Tower. Beat the Guardian, recover the
-      final Data Shard and shut down Halcyon's network to free the city.
+    description: The city is in lockdown. Reach the Central Network Tower, beat the
+      Guardian robot and use all three Data Shards to shut down Halcyon's network.
     difficulty: 2
     picture: {fileID: 21300000, guid: 011c62d73f16641f299d5a9e87cd1abf, type: 3}
   titleText: {fileID: 1151925432}
@@ -661,9 +663,9 @@ MonoBehaviour:
   shardsBarFill: {fileID: 777279451}
   characters:
   - name: Kai
-    ability: DOUBLE JUMP
-    description: The original runner. Every runner unlocks the double jump after
-      30 coins in a run; Kai is the all-rounder with no W ability to worry about.
+    ability: NO SPECIAL ABILITY
+    description: A courier for the Resistance, the group fighting Halcyon. Kai has
+      no special ability, which makes Kai a good choice for learning the levels.
     unlockText: 
     color: {r: 0.60784316, g: 0.48235294, b: 1, a: 1}
     runFrames:
@@ -677,9 +679,9 @@ MonoBehaviour:
     - {fileID: 21300000, guid: f771bda354fbb43f9ab3630317e86ce7, type: 3}
   - name: Cipher
     ability: SYSTEM OVERRIDE
-    description: 'Press W: a 3-second pulse switches off nearby drones, turrets and
-      lasers and pulls in coins. Recharges in 15 seconds.'
-    unlockText: COMPLETE MISSION 01
+    description: A former Halcyon programmer. Press W to switch off nearby lasers
+      and shooting enemies for 3 seconds and pull in coins. Recharges in 15 seconds.
+    unlockText: FINISH LEVEL 1
     color: {r: 0.13725491, g: 0.8627451, b: 0.9098039, a: 1}
     runFrames:
     - {fileID: 21300000, guid: de6ff1c82ba64675beddbc782829de6b, type: 3}
@@ -692,9 +694,10 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 7a2fa1c8d26243478eea27e5b0d077ec, type: 3}
   - name: Titan
     ability: POWER STRIKE
-    description: 'Press W: a punch that counts twice, with a shockwave that knocks
-      out drones and breaks trash cans and barriers. Recharges in 12 seconds.'
-    unlockText: COMPLETE MISSION 02
+    description: A former Halcyon security officer who switched sides. Press W for
+      a punch that counts twice and knocks out nearby drones and guards. Recharges
+      in 12 seconds.
+    unlockText: FINISH LEVEL 2
     color: {r: 1, g: 0.5372549, b: 0.3019608, a: 1}
     runFrames:
     - {fileID: 21300000, guid: e9e34552f9e549478caeb994ac0bb000, type: 3}
@@ -1012,7 +1015,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: MISSION 01
+  m_Text: LEVEL 1
 --- !u!222 &159094433
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1751,7 +1754,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: MISSIONS
+  m_Text: SELECT LEVEL
 --- !u!222 &260937354
 CanvasRenderer:
   m_ObjectHideFlags: 0
