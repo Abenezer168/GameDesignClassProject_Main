@@ -97,7 +97,6 @@ Each purchased item lasts for one run.
 - Low-health warning.
 - Shield purchasing and saved coin integration.
 - Initial player movement and jumping.
-- Earlier loading screen, scene transitions, and looping background setup.
 
 ## Asset Credits
 
