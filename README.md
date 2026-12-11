@@ -73,14 +73,9 @@ Assets/DataHeist/
     Scenes/       Levels and menus
     Scripts/      C# scripts (Player, Enemies, Gameplay, UI, Systems)
     Sprites/      Game images
-Docs/             Game Design Document
 Packages/         Unity packages
 ProjectSettings/  Unity project settings
 ```
-
-## Game Design Document
-
-Read the full [Game Design Document](Docs/The_Data_Heist_Game_Design_Document.pdf).
 
 ## Tools Used
 
