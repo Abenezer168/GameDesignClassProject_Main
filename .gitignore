@@ -55,6 +55,7 @@ crashlytics-build.properties
 *.unitypackage
 *.unitypackage.meta
 *.app
+*_BurstDebugInformation_DoNotShip/
 
 # Packed Addressables and temporary Android assets
 /[Aa]ssets/[Aa]ddressable[Aa]ssets[Dd]ata/*/*.bin*

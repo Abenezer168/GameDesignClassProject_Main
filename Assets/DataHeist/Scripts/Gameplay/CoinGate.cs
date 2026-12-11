@@ -1,10 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-// A security gate that only lets the player through with enough coins collected in this run.
-// Enough coins: the gate opens. Not enough: Game Over. The force field is red or green.
-// The same script is used for the invisible warning area before the gate (tick "Is Warning"):
-// while the player runs through it, the screen says how many coins the gate needs.
+// Controls the security gates and their warnings.
 public class CoinGate : MonoBehaviour
 {
     public bool isWarning;
@@ -25,7 +22,6 @@ public class CoinGate : MonoBehaviour
     float openTimer;
     bool showing;
 
-    // Shows the price on the sign, or hides the warning at the start.
     void Start()
     {
         if (isWarning)
@@ -38,7 +34,6 @@ public class CoinGate : MonoBehaviour
         }
     }
 
-    // Updates the gate colors or the warning text.
     void Update()
     {
         if (isWarning)
@@ -51,7 +46,7 @@ public class CoinGate : MonoBehaviour
         }
     }
 
-    // Colors the gate red or green, and fades it out after it opens.
+    // Updates the gate's color and fades it out after it opens.
     void GateUpdate()
     {
         Color color = red;
@@ -73,7 +68,7 @@ public class CoinGate : MonoBehaviour
         }
     }
 
-    // Updates the warning text while it is showing. It blinks when there are not enough coins.
+    // Updates the coin warning message.
     void WarningUpdate()
     {
         if (!showing)
@@ -98,7 +93,7 @@ public class CoinGate : MonoBehaviour
         }
     }
 
-    // The gate opens or ends the run. The warning area shows its text.
+    // Shows the warning, or opens the gate if the player has enough coins.
     void OnTriggerEnter2D(Collider2D other)
     {
         if (!other.CompareTag("Player"))
@@ -128,7 +123,7 @@ public class CoinGate : MonoBehaviour
         }
     }
 
-    // Hides the warning when the player leaves the warning area.
+    // Hides the warning after the player passes it.
     void OnTriggerExit2D(Collider2D other)
     {
         if (isWarning && other.CompareTag("Player"))

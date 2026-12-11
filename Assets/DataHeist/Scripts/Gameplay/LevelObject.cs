@@ -1,13 +1,8 @@
 using UnityEngine;
 
-// The kinds of level object (a drop-down called "Object Type" in the Inspector).
 public enum LevelObjectType { HealthCoin, Checkpoint, Keycard, VaultDoor }
 
-// Small objects placed in the levels.
-//   HealthCoin - a red coin that gives back health (only on the main health bar, never the Shop bar)
-//   Checkpoint - once the player runs past it, Retry starts the run here (before the final boss)
-//   Keycard    - dropped by the Head of Security. Touching it picks it up.
-//   VaultDoor  - a solid door in front of the Data Shard. It opens once the player has the keycard.
+// Controls health coins, checkpoints, the keycard, and the vault door.
 public class LevelObject : MonoBehaviour
 {
     public LevelObjectType objectType;
@@ -25,7 +20,6 @@ public class LevelObject : MonoBehaviour
 
     bool isOpen;
 
-    // The checkpoint and the vault door check every frame.
     void Update()
     {
         if (objectType == LevelObjectType.Checkpoint)
@@ -38,7 +32,7 @@ public class LevelObject : MonoBehaviour
         }
     }
 
-    // Saves the checkpoint the first time the player passes it.
+    // Saves the checkpoint when the player passes it.
     void CheckpointUpdate()
     {
         if (GameManager.instance.player.transform.position.x >= transform.position.x)
@@ -48,7 +42,7 @@ public class LevelObject : MonoBehaviour
         }
     }
 
-    // Opens the door once the player has the keycard.
+    // Opens the vault when the player has the keycard.
     void VaultDoorUpdate()
     {
         if (isOpen || !GameManager.instance.hasKeycard)
@@ -63,7 +57,7 @@ public class LevelObject : MonoBehaviour
         GameManager.instance.ShowNotice("VAULT UNLOCKED", new Color(1f, 0.85f, 0.2f));
     }
 
-    // Health coins and the keycard are picked up when the player touches them.
+    // Collects health coins and the keycard.
     void OnTriggerEnter2D(Collider2D other)
     {
         if (!other.CompareTag("Player"))

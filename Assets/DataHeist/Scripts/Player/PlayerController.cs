@@ -2,9 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-// The player: runs, jumps, slides, swims, punches, collects coins and gets hurt.
-// It can be Kai, Cipher or Titan (picked on the character page). All three move the same way;
-// Cipher and Titan also have an ability on the W key. The Shield from the Shop is used with E.
+// Controls the player's movement, combat, abilities, and health.
 public class PlayerController : MonoBehaviour
 {
     [System.Serializable]
@@ -118,7 +116,7 @@ public class PlayerController : MonoBehaviour
     float shieldTimer;
     float shieldCooldown;
 
-    // Sets up health, Shop items and the chosen character's pictures.
+    // Sets up health, Shop items, and the selected character.
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -170,7 +168,7 @@ public class PlayerController : MonoBehaviour
         shieldTimerText.gameObject.SetActive(hasShield);
     }
 
-    // Reads the keys, updates the timers and checks for falling off the roofs.
+    // Handles input, timers, and falling.
     void Update()
     {
         UpdateShield();
@@ -246,7 +244,7 @@ public class PlayerController : MonoBehaviour
         Animate();
     }
 
-    // Always moves to the right (slower in water).
+    // Keeps the player running forward, slower in water.
     void FixedUpdate()
     {
         if (GameManager.instance.isGameOver)
@@ -261,7 +259,7 @@ public class PlayerController : MonoBehaviour
         rb.linearVelocity = new Vector2(speed, rb.linearVelocity.y);
     }
 
-    // Keeps the shield bubble on the player (LateUpdate runs after the player has moved).
+    // Keeps the shield on the player and blinks it before it ends.
     void LateUpdate()
     {
         if (!shield.activeSelf)
@@ -270,12 +268,11 @@ public class PlayerController : MonoBehaviour
         }
         shield.transform.position = transform.position + new Vector3(0f, 0.75f, 0f);
 
-        // Blinks during the last 1.5 seconds.
         bool blink = shieldTimer < 1.5f && (int)(Time.time * 10f) % 2 == 0;
         shield.GetComponent<SpriteRenderer>().enabled = !blink;
     }
 
-    // Jumps, double jumps, or swims up in water.
+    // Handles jumping, double jumping, and swimming.
     void Jump()
     {
         if (inWater)
@@ -305,7 +302,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    // Shrinks the hit box so the player fits under things.
+    // Makes the player shorter while sliding.
     void StartSlide()
     {
         if (!onGround || sliding)
@@ -319,7 +316,7 @@ public class PlayerController : MonoBehaviour
         GameManager.instance.PlaySound(slideSound);
     }
 
-    // Puts the hit box back to standing size.
+    // Returns the player to normal height.
     void StopSlide()
     {
         sliding = false;
@@ -327,7 +324,7 @@ public class PlayerController : MonoBehaviour
         box.offset = new Vector2(0f, standSize.y / 2f);
     }
 
-    // True if nothing is above the head.
+    // Checks if there is room to stand up.
     bool CanStandUp()
     {
         Vector2 above = new Vector2(transform.position.x, transform.position.y + standSize.y * 0.75f);
@@ -335,7 +332,7 @@ public class PlayerController : MonoBehaviour
         return !Physics2D.OverlapBox(above, size, 0f, ceilingLayers);
     }
 
-    // Hits every bodyguard (and the final boss) inside a small circle in front of the player.
+    // Hits bodyguards and the final boss in front of the player.
     void Punch()
     {
         if (punchTimer > 0f || sliding)
@@ -361,7 +358,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    // The W key: Cipher's System Override or Titan's Power Strike.
+    // Activates the character's special ability.
     void UseAbility()
     {
         if (abilityRecharge > 0f)
@@ -381,8 +378,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    // Titan's Power Strike: a punch that counts twice, with a shockwave that knocks out drones and
-    // guards and breaks trash cans and barriers in front.
+    // Hits twice, destroys nearby shooters, and breaks trash cans and barriers.
     void PowerStrike()
     {
         abilityRecharge = strikeCooldown;
@@ -427,13 +423,13 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    // True while Cipher's pulse is on and this position is close enough to be switched off.
+    // Checks if Cipher's ability reaches this position.
     public bool IsSwitchedOff(Vector3 position)
     {
         return overrideTimer > 0f && Vector2.Distance(position, transform.position) < overrideRange;
     }
 
-    // Shows the ability's ring picture and its HUD line.
+    // Updates the ability effect and its timer.
     void ShowAbility()
     {
         if (characterName == "Kai")
@@ -482,7 +478,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    // The Shield from the Shop: E switches it on, then it counts down and recharges.
+    // Handles the shield's activation, timer, and recharge.
     void UpdateShield()
     {
         if (!hasShield)
@@ -533,7 +529,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    // Moves each nearby coin a little closer to the player every frame.
+    // Pulls nearby coins toward the player.
     void PullCoins()
     {
         Vector3 chest = transform.position + new Vector3(0f, 0.6f, 0f);
@@ -546,7 +542,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    // Called when the player touches a trigger. The tag says what it is.
+    // Handles pickups, hazards, and entering water.
     void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Coin"))
@@ -591,8 +587,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    // A bodyguard's punch. It does not use the health bar: each bodyguard counts his own punches.
-    // Returns false if the Shield blocked the punch.
+    // Handles a bodyguard's punch. Returns false if the shield blocks it.
     public bool HitByBodyguard()
     {
         if (shieldActive)
@@ -605,7 +600,7 @@ public class PlayerController : MonoBehaviour
         return true;
     }
 
-    // Loses 1 health (not again during the safe time).
+    // Checks and applies player damage.
     public void TakeDamage()
     {
         if (hurtTimer > 0f || GameManager.instance.isGameOver)
@@ -628,7 +623,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    // Picks the pictures for what the player is doing and flips through them like a flip book.
+    // Updates the player's animation.
     void Animate()
     {
         Sprite[] frames = runFrames;
@@ -657,7 +652,6 @@ public class PlayerController : MonoBehaviour
         int frame = (int)(animationTimer * 12f) % frames.Length;
         picture.sprite = frames[frame];
 
-        // A footstep sound on two of the running pictures.
         bool footDown = frame != lastFrame && (frame == 0 || frame == 4);
         if (frames == runFrames && onGround && footDown && footstepSounds.Length > 0)
         {

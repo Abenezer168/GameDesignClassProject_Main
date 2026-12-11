@@ -66,11 +66,21 @@ Each purchased item lasts for one run.
 
 ## Project Structure
 
-- `Assets/DataHeist/Scenes` – Levels and menus.
-- `Assets/DataHeist/Scripts` – C# scripts.
-- `Assets/DataHeist/Sprites` – Game images and sprites.
-- `Assets/DataHeist/Audio` – Music and sound effects.
-- `Assets/DataHeist/Prefabs` – Reusable game objects.
+```text
+Assets/DataHeist/
+    Audio/        Music and sound effects
+    Prefabs/      Reusable game objects
+    Scenes/       Levels and menus
+    Scripts/      C# scripts (Player, Enemies, Gameplay, UI, Systems)
+    Sprites/      Game images
+Docs/             Game Design Document
+Packages/         Unity packages
+ProjectSettings/  Unity project settings
+```
+
+## Game Design Document
+
+Read the full [Game Design Document](Docs/The_Data_Heist_Game_Design_Document.pdf).
 
 ## Tools Used
 

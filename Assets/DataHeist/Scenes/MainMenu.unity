@@ -664,8 +664,6 @@ MonoBehaviour:
   characters:
   - name: Kai
     ability: NO SPECIAL ABILITY
-    description: A courier for the Resistance, the group fighting Halcyon. Kai has
-      no special ability, which makes Kai a good choice for learning the levels.
     unlockText: 
     color: {r: 0.60784316, g: 0.48235294, b: 1, a: 1}
     runFrames:
@@ -679,8 +677,6 @@ MonoBehaviour:
     - {fileID: 21300000, guid: f771bda354fbb43f9ab3630317e86ce7, type: 3}
   - name: Cipher
     ability: SYSTEM OVERRIDE
-    description: A former Halcyon programmer. Press W to switch off nearby lasers
-      and shooting enemies for 3 seconds and pull in coins. Recharges in 15 seconds.
     unlockText: FINISH LEVEL 1
     color: {r: 0.13725491, g: 0.8627451, b: 0.9098039, a: 1}
     runFrames:
@@ -694,9 +690,6 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 7a2fa1c8d26243478eea27e5b0d077ec, type: 3}
   - name: Titan
     ability: POWER STRIKE
-    description: A former Halcyon security officer who switched sides. Press W for
-      a punch that counts twice and knocks out nearby drones and guards. Recharges
-      in 12 seconds.
     unlockText: FINISH LEVEL 2
     color: {r: 1, g: 0.5372549, b: 0.3019608, a: 1}
     runFrames:

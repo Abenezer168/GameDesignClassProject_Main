@@ -1,11 +1,6 @@
 using UnityEngine;
 
-// The Central Security Guardian, the final boss of Level 3. It stands still behind an energy shield
-// (a solid wall that stops the player) and repeats three attacks:
-//   1. Low shot      - its low cannon flashes orange, then fires along the floor.   JUMP over it.
-//   2. Overhead laser - a dashed line shows where the laser will be, then it fires. SLIDE under it.
-//   3. Core open     - the shield drops and the cyan core glows.                    Run in and PUNCH it (F).
-// After the core phase the shield comes back and pushes the player back. Beat it to get the final Data Shard.
+// Controls the final boss and its attacks.
 public class Guardian : MonoBehaviour
 {
     public string bossName = "CENTRAL SECURITY GUARDIAN";
@@ -41,7 +36,6 @@ public class Guardian : MonoBehaviour
     bool warned;
     float flashTimer;
 
-    // Hides the laser and waits a moment before the first attack.
     void Start()
     {
         picture = GetComponent<SpriteRenderer>();
@@ -51,7 +45,7 @@ public class Guardian : MonoBehaviour
         timer = 1.5f;
     }
 
-    // Starts the fight when the player is close, then runs the current attack.
+    // Starts the fight when the player is close and runs the current attack.
     void Update()
     {
         if (GameManager.instance.isGameOver)
@@ -97,7 +91,7 @@ public class Guardian : MonoBehaviour
         }
     }
 
-    // Attack 1: the low cannon flashes, then fires along the floor (jump over it).
+    // Fires a low shot that the player jumps over.
     void LowShot()
     {
         if (!warned)
@@ -131,7 +125,7 @@ public class Guardian : MonoBehaviour
         NextStep(1, pause);
     }
 
-    // Attack 2: a dashed line shows where the laser will be, then it fires (slide under it).
+    // Fires a laser that the player slides under.
     void Laser()
     {
         if (!warned)
@@ -167,7 +161,7 @@ public class Guardian : MonoBehaviour
         NextStep(2, pause);
     }
 
-    // Attack 3: the shield drops and the core can be punched, then the shield comes back.
+    // Drops the shield so the player can hit the core.
     void CoreOpen(PlayerController player)
     {
         if (!warned)
@@ -199,7 +193,7 @@ public class Guardian : MonoBehaviour
         NextStep(0, pause);
     }
 
-    // Moves on to the next attack after a short wait.
+    // Moves on to the next attack.
     void NextStep(int next, float wait)
     {
         step = next;
@@ -207,7 +201,7 @@ public class Guardian : MonoBehaviour
         timer = wait;
     }
 
-    // Called by the player's punch. It only hurts while the core is open.
+    // Damages the boss while its core is open.
     public void TakeHit()
     {
         if (step != 2 || shield.activeSelf || hitsThisOpening >= hitsPerOpening)

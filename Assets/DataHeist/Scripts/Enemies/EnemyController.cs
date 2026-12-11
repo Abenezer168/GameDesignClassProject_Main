@@ -1,16 +1,8 @@
 using UnityEngine;
 
-// The kinds of enemy (a drop-down called "Enemy Type" in the Inspector).
 public enum EnemyType { ScoutDrone, Guard, Bomber, Turret, Bodyguard }
 
-// All the enemies in the game.
-//   ScoutDrone - floats around and shoots left
-//   Guard      - stands still and shoots left
-//   Bomber     - hovers still and drops bombs straight down
-//   Turret     - hangs from the ceiling and shoots straight down (slide under the shots)
-//   Bodyguard  - blocks the hallway, walks up to the player and punches. The player has to punch
-//                him 3 times, and 5 of his punches knock the player out. The Head of Security is a
-//                Bodyguard with more health and a boss name.
+// Controls all enemies, including the Head of Security.
 public class EnemyController : MonoBehaviour
 {
     public EnemyType enemyType;
@@ -46,7 +38,6 @@ public class EnemyController : MonoBehaviour
     float flashTimer;
     float punchPictureTimer;
 
-    // Remembers the start position and the full health.
     void Start()
     {
         picture = GetComponent<SpriteRenderer>();
@@ -55,7 +46,6 @@ public class EnemyController : MonoBehaviour
         maxHealth = health;
     }
 
-    // Runs the right behaviour for this kind of enemy.
     void Update()
     {
         if (enemyType == EnemyType.Bodyguard)
@@ -68,7 +58,7 @@ public class EnemyController : MonoBehaviour
         }
     }
 
-    // Drones, guards, bombers and turrets: move and shoot when the player is in range.
+    // Moves scout drones and makes enemies shoot when the player is in range.
     void ShooterUpdate()
     {
         float playerX = GameManager.instance.player.transform.position.x;
@@ -143,7 +133,7 @@ public class EnemyController : MonoBehaviour
         Destroy(bullet, lifetime);
     }
 
-    // Bodyguards: animate, walk up to the player and punch.
+    // Makes bodyguards walk up to the player and punch.
     void BodyguardUpdate()
     {
         if (GameManager.instance.isGameOver)
@@ -205,7 +195,7 @@ public class EnemyController : MonoBehaviour
         }
     }
 
-    // Called by the player's punch (only bodyguards can be punched).
+    // Damages the bodyguard and gives the reward when defeated.
     public void TakeHit()
     {
         health -= 1;

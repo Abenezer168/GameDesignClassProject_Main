@@ -1,13 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-// Sound for the whole scene (one SceneAudio in every scene):
-//   - Music: fades in at the start, fades out when the run ends, can change to new music (the boss fight),
-//     and sounds muffled while the game is paused.
-//   - Ambience: a quiet background loop (wind and city on the roofs, a machine hum inside the tower).
-//   - A click sound on every button.
-// The same script is also used for sound zones (tick "Is Sound Zone"): empty objects in the level that
-// play a sound and/or change the music or ambience once when the player runs past them.
+// Controls music, background sounds, and sound zones.
 public class SceneAudio : MonoBehaviour
 {
     public static SceneAudio instance;
@@ -32,7 +26,6 @@ public class SceneAudio : MonoBehaviour
     AudioLowPassFilter muffle;
     bool zoneDone;
 
-    // Lets other scripts find the scene's SceneAudio.
     void Awake()
     {
         if (!isSoundZone)
@@ -41,7 +34,7 @@ public class SceneAudio : MonoBehaviour
         }
     }
 
-    // Starts the music silent, sets the ambience volume and adds the click sound to every button.
+    // Sets up the audio and adds a click sound to every button.
     void Start()
     {
         if (isSoundZone)
@@ -64,7 +57,7 @@ public class SceneAudio : MonoBehaviour
         }
     }
 
-    // Fades the music in or out, and starts the next music once the old one is silent.
+    // Fades the music and switches tracks.
     void Update()
     {
         if (isSoundZone)
@@ -90,7 +83,7 @@ public class SceneAudio : MonoBehaviour
         }
     }
 
-    // A sound zone does its job once, when the player runs past.
+    // Changes the sound when the player passes the zone.
     void SoundZoneUpdate()
     {
         if (zoneDone)
@@ -114,19 +107,17 @@ public class SceneAudio : MonoBehaviour
         }
     }
 
-    // Fades the music out (when the run ends).
     public void FadeOutMusic()
     {
         fadingOut = true;
     }
 
-    // Fades out the current music and then plays this one.
+    // Fades to a new music track.
     public void ChangeMusic(AudioClip clip)
     {
         nextMusic = clip;
     }
 
-    // Switches to another background loop.
     public void ChangeAmbience(AudioClip clip)
     {
         if (ambience == null)
@@ -137,7 +128,7 @@ public class SceneAudio : MonoBehaviour
         ambience.Play();
     }
 
-    // Muffled music while paused: only the low sounds get through.
+    // Muffles the music while the game is paused.
     public void Muffle(bool on)
     {
         if (on)
@@ -150,7 +141,7 @@ public class SceneAudio : MonoBehaviour
         }
     }
 
-    // Plays the button click sound.
+    // Keeps the click sound playing when the scene changes.
     void PlayClick()
     {
         if (clickPlayer == null)

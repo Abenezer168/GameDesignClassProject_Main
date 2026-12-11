@@ -2,8 +2,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-// Makes a main menu button light up when it is selected: the mouse is over it,
-// or it was picked with the Up/Down arrow keys. Selected = cyan with dark text and an arrow.
+// Highlights the selected menu button.
 public class MenuButton : MonoBehaviour, IPointerEnterHandler
 {
     public Image fill;
@@ -15,7 +14,7 @@ public class MenuButton : MonoBehaviour, IPointerEnterHandler
     Color cyan = new Color(0f, 0.9f, 1f);
     Color dark = new Color(0.03f, 0.07f, 0.1f);
 
-    // Moving the mouse over a button selects it, so only one button is lit at a time.
+    // Selects the button when the mouse is over it.
     public void OnPointerEnter(PointerEventData eventData)
     {
         if (GetComponent<Button>().interactable)
@@ -24,7 +23,7 @@ public class MenuButton : MonoBehaviour, IPointerEnterHandler
         }
     }
 
-    // Colors the button for selected, normal or locked.
+    // Updates the button's colors.
     void Update()
     {
         bool selected = EventSystem.current != null && EventSystem.current.currentSelectedGameObject == gameObject;

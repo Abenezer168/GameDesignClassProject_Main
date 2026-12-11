@@ -1,13 +1,8 @@
 using UnityEngine;
 
-// The kinds of moving obstacle (a drop-down called "Obstacle Type" in the Inspector).
 public enum ObstacleType { Laser, FallingBlock, GlassFloor, ElectricFloor }
 
-// Obstacles that do something by themselves. Trash cans and barriers don't need a script.
-//   Laser         - a red bar that moves up and down (Halcyon Tower and The Final Shutdown)
-//   FallingBlock  - a steel block that drops in front of the player
-//   GlassFloor    - a glass panel that cracks when the player lands on it and then breaks (Halcyon Tower)
-//   ElectricFloor - a floor strip that goes off -> sparks (warning) -> on (hurts) (The Final Shutdown)
+// Controls lasers, falling blocks, glass floors, and electric floors.
 public class Obstacle : MonoBehaviour
 {
     public ObstacleType obstacleType;
@@ -43,8 +38,6 @@ public class Obstacle : MonoBehaviour
     bool cracked;
     bool playerOnIt;
 
-    // Remembers the start position. The electric floor waits for its start delay,
-    // so strips next to each other are out of step.
     void Start()
     {
         picture = GetComponent<SpriteRenderer>();
@@ -55,7 +48,6 @@ public class Obstacle : MonoBehaviour
         }
     }
 
-    // Runs the right behaviour for this kind of obstacle.
     void Update()
     {
         if (obstacleType == ObstacleType.Laser)
@@ -76,7 +68,7 @@ public class Obstacle : MonoBehaviour
         }
     }
 
-    // Moves the laser up and down, and switches it off while Cipher's System Override is on.
+    // Moves the laser and turns it off during Cipher's ability.
     void LaserUpdate()
     {
         bool off = GameManager.instance.player.IsSwitchedOff(transform.position);
@@ -115,7 +107,7 @@ public class Obstacle : MonoBehaviour
         transform.position = Vector3.MoveTowards(transform.position, roof, fallSpeed * Time.deltaTime);
     }
 
-    // Breaks the glass a moment after it cracked.
+    // Breaks the glass shortly after it cracks.
     void GlassUpdate()
     {
         if (!cracked)
@@ -132,7 +124,7 @@ public class Obstacle : MonoBehaviour
         Destroy(gameObject);
     }
 
-    // Moves through off, warning and on, and hurts the player while it is on.
+    // Switches the electric floor between off, warning, and on.
     void ElectricUpdate()
     {
         timer += Time.deltaTime;
@@ -165,7 +157,7 @@ public class Obstacle : MonoBehaviour
         }
     }
 
-    // The glass cracks when the player lands on it.
+    // Cracks the glass when the player lands on it.
     void OnCollisionEnter2D(Collision2D other)
     {
         if (obstacleType != ObstacleType.GlassFloor || cracked || !other.gameObject.CompareTag("Player"))
@@ -177,7 +169,6 @@ public class Obstacle : MonoBehaviour
         GameManager.instance.PlaySound(crackSound);
     }
 
-    // The electric floor remembers when the player steps on it.
     void OnTriggerEnter2D(Collider2D other)
     {
         if (obstacleType == ObstacleType.ElectricFloor && other.CompareTag("Player"))
@@ -186,7 +177,6 @@ public class Obstacle : MonoBehaviour
         }
     }
 
-    // The electric floor remembers when the player steps off it.
     void OnTriggerExit2D(Collider2D other)
     {
         if (obstacleType == ObstacleType.ElectricFloor && other.CompareTag("Player"))

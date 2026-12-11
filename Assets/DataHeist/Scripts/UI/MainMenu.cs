@@ -4,11 +4,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-// The main menu scene. It has three pages:
-//   1. Home page       - PLAY GAME, SHOP, OPTIONS and EXIT
-//   2. Missions page   - the three missions as cards. A mission unlocks when the one before it is complete.
-//   3. Character page  - Kai, Cipher or Titan. PLAY GAME saves the character and loads the mission.
-// Keys on the Missions and Character pages: Left/Right = change, Enter/Space = choose, Escape = back.
+// Controls the main menu, level selection, and character selection.
 public class MainMenu : MonoBehaviour
 {
     [System.Serializable]
@@ -26,7 +22,6 @@ public class MainMenu : MonoBehaviour
     {
         public string name;
         public string ability;
-        [TextArea] public string description;
         public string unlockText;
         public Color color;
         public Sprite[] runFrames;
@@ -74,7 +69,6 @@ public class MainMenu : MonoBehaviour
     public Text infoText;
     public Text playText;
 
-    // Set by "Next Level" in a level, so the menu opens the character page for that mission.
     public static string nextMission = "";
 
     int missionIndex;
@@ -82,7 +76,7 @@ public class MainMenu : MonoBehaviour
     string chosenScene;
     int openedFrame;
 
-    // Opens the right page.
+    // Opens character selection after the player clicks Next Level.
     void Start()
     {
         ShowMainButtons();
@@ -93,10 +87,9 @@ public class MainMenu : MonoBehaviour
         }
     }
 
-    // Handles the keys for the page that is open.
     void Update()
     {
-        // Selects PLAY GAME again if nothing is selected, so the arrow keys always work on the home page.
+        // Keeps a button selected so the arrow keys always work.
         if (homePage.activeSelf && EventSystem.current.currentSelectedGameObject == null)
         {
             EventSystem.current.SetSelectedGameObject(firstButton);
@@ -112,15 +105,12 @@ public class MainMenu : MonoBehaviour
         }
     }
 
-    // ---------- Home page ----------
-
-    // PLAY GAME button: opens the Missions page on Mission 1.
     public void ShowMissions()
     {
         ShowMissionsAt("");
     }
 
-    // Opens the Missions page with this mission in the middle ("" = Mission 1).
+    // Opens level selection at the chosen level.
     public void ShowMissionsAt(string sceneName)
     {
         homePage.SetActive(false);
@@ -140,7 +130,7 @@ public class MainMenu : MonoBehaviour
         RefreshMissions();
     }
 
-    // Opens the Character page for a mission. Starts on the character picked last time (if it is unlocked).
+    // Opens character selection for the chosen level.
     public void ShowCharacters(string sceneName)
     {
         homePage.SetActive(false);
@@ -162,7 +152,6 @@ public class MainMenu : MonoBehaviour
         RefreshCharacters();
     }
 
-    // Shows the home page (BACK on the Missions page, and Escape).
     public void ShowMainButtons()
     {
         missionsPage.SetActive(false);
@@ -171,13 +160,11 @@ public class MainMenu : MonoBehaviour
         EventSystem.current.SetSelectedGameObject(firstButton);
     }
 
-    // Loads a scene by name, for example LoadGameScene("Shop").
     public void LoadGameScene(string sceneName)
     {
         SceneManager.LoadScene(sceneName);
     }
 
-    // EXIT button.
     public void QuitGame()
     {
         Application.Quit();
@@ -187,9 +174,7 @@ public class MainMenu : MonoBehaviour
         #endif
     }
 
-    // ---------- Missions page ----------
-
-    // Arrow keys, Enter and Escape on the Missions page, and the pulsing START text.
+    // Handles keyboard input for level selection.
     void MissionsPageUpdate()
     {
         Keyboard key = Keyboard.current;
@@ -221,7 +206,7 @@ public class MainMenu : MonoBehaviour
         }
     }
 
-    // A mission unlocks when the one before it is complete.
+    // A level unlocks after the one before it is finished.
     bool IsMissionUnlocked(int i)
     {
         if (i == 0)
@@ -231,13 +216,11 @@ public class MainMenu : MonoBehaviour
         return SaveManager.HasDataShard(missions[i - 1].sceneName);
     }
 
-    // A mission is complete when its Data Shard is saved.
     bool IsMissionComplete(int i)
     {
         return SaveManager.HasDataShard(missions[i].sceneName);
     }
 
-    // Left arrow button (and clicking the left card).
     public void PreviousMission()
     {
         if (missionIndex > 0)
@@ -247,7 +230,6 @@ public class MainMenu : MonoBehaviour
         }
     }
 
-    // Right arrow button (and clicking the right card).
     public void NextMission()
     {
         if (missionIndex < missions.Length - 1)
@@ -257,7 +239,6 @@ public class MainMenu : MonoBehaviour
         }
     }
 
-    // START button: next comes the Character page.
     public void StartMission()
     {
         if (IsMissionUnlocked(missionIndex))
@@ -266,7 +247,6 @@ public class MainMenu : MonoBehaviour
         }
     }
 
-    // "LEVEL 2: HALCYON TOWER" for the Character page.
     string MissionTitle(string sceneName)
     {
         for (int i = 0; i < missions.Length; i++)
@@ -279,7 +259,7 @@ public class MainMenu : MonoBehaviour
         return "";
     }
 
-    // Puts the right mission on each card.
+    // Updates the level cards and Data Shard progress.
     void RefreshMissions()
     {
         Mission m = missions[missionIndex];
@@ -324,7 +304,7 @@ public class MainMenu : MonoBehaviour
         shardsBarFill.localScale = new Vector3(shards / (float)missions.Length, 1f, 1f);
     }
 
-    // Fills in a small card next to the middle one, or hides it if there is no mission there.
+    // Updates a side card, or hides it if there is no level.
     void ShowSideCard(int i, GameObject card, Text title, Text number, Text info, Image picture, GameObject lockIcon)
     {
         if (i < 0 || i >= missions.Length)
@@ -349,7 +329,7 @@ public class MainMenu : MonoBehaviour
         }
     }
 
-    // "EASY | NORMAL | HARD" with the mission's difficulty lit up (rich text colours).
+    // Highlights the level's difficulty.
     string Difficulty(int level)
     {
         string[] names = { "EASY", "NORMAL", "HARD" };
@@ -372,9 +352,7 @@ public class MainMenu : MonoBehaviour
         return text;
     }
 
-    // ---------- Character page ----------
-
-    // Arrow keys, Enter and Escape on the Character page, and the running picture on the chosen card.
+    // Handles keyboard input and animation for character selection.
     void CharactersPageUpdate()
     {
         Keyboard key = Keyboard.current;
@@ -409,20 +387,17 @@ public class MainMenu : MonoBehaviour
         }
     }
 
-    // True if character number i can be played.
     bool IsCharacterUnlocked(int i)
     {
         return SaveManager.IsCharacterUnlocked(characters[i].name);
     }
 
-    // Clicking a card (its Button sends the card number).
     public void ChooseCharacter(int i)
     {
         characterIndex = i;
         RefreshCharacters();
     }
 
-    // Left arrow button.
     public void PreviousCharacter()
     {
         if (characterIndex > 0)
@@ -432,7 +407,6 @@ public class MainMenu : MonoBehaviour
         }
     }
 
-    // Right arrow button.
     public void NextCharacter()
     {
         if (characterIndex < characters.Length - 1)
@@ -442,13 +416,12 @@ public class MainMenu : MonoBehaviour
         }
     }
 
-    // BACK button on the Character page.
     public void BackToMissions()
     {
         ShowMissionsAt(chosenScene);
     }
 
-    // PLAY GAME button on the Character page: saves the character and loads the mission.
+    // Saves the chosen character and starts the level.
     public void PlayGame()
     {
         if (IsCharacterUnlocked(characterIndex))
@@ -458,7 +431,7 @@ public class MainMenu : MonoBehaviour
         }
     }
 
-    // Lights up the chosen card and writes its text.
+    // Updates the character cards and their details.
     void RefreshCharacters()
     {
         Color dim = new Color(0.42f, 0.35f, 0.56f);
@@ -497,7 +470,7 @@ public class MainMenu : MonoBehaviour
 
         if (IsCharacterUnlocked(characterIndex))
         {
-            infoText.text = c.description;
+            infoText.text = "";
             playText.text = "PLAY GAME";
         }
         else
